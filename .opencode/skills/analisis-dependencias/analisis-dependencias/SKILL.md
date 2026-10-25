@@ -1,0 +1,35 @@
+---
+name: analisis-dependencias
+description: Analiza dependencias de un proyecto, detecta vulnerabilidades conocidas, licencias problemáticas y propone actualizaciones seguras.
+license: Propietario
+compatibility: opencode
+---
+
+# Análisis de dependencias
+
+## Cuándo usarme
+Úsame cuando el usuario quiera revisar un proyecto antes de instalarlo,
+actualizarlo, desplegarlo o entregarlo a un cliente.
+
+## Procedimiento
+1. Detecta el gestor de dependencias:
+   - Node.js: package.json y package-lock.json
+   - Python: requirements.txt, pyproject.toml, poetry.lock
+   - PHP: composer.json y composer.lock
+   - Java: pom.xml o build.gradle
+   - Go: go.mod y go.sum
+2. Enumera dependencias directas y, si es posible, transitivas.
+3. Identifica versiones obsoletas, vulnerabilidades conocidas y licencias restrictivas.
+4. Propón actualizaciones priorizadas por riesgo.
+5. No actualices ni instales paquetes sin confirmación.
+
+## Salida
+Devuelve una tabla con:
+- Dependencia
+- Versión actual
+- Versión recomendada
+- Gravedad
+- Riesgo o licencia
+- Acción recomendada
+
+Termina con un plan de actualización seguro y reversible.
