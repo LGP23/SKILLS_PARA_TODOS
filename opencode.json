@@ -1,0 +1,14 @@
+{
+  "permission": {
+    "skill": {
+      "*": "ask",
+      "finding-skills": "ask",
+      "pinescript-trading-bot": "ask",
+      "playwright-web-testing": "ask",
+      "auditoria-repo-github": "ask",
+      "analisis-dependencias": "ask",
+      "revision-automatizacion": "ask",
+      "informe-seguridad-cliente": "ask"
+    }
+  }
+}
