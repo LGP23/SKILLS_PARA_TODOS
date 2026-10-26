@@ -21,13 +21,26 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g
 ```
 skills/
 ├── tradingview/
-│   ├── mcp-connect/
-│   ├── chart-analysis/
-│   ├── replay-practice/
-│   └── replica-skill/
+│   ├── mcp-connect/              # Conexión MCP TradingView (Fase 1)
+│   ├── chart-analysis/           # Análisis técnico de chart
+│   ├── replay-practice/          # Modo replay TradingView
+│   ├── multi-symbol-scan/        # Escáner multi-símbolo
+│   └── replica-skill/            # Skill réplica con subskills
+│       ├── SKILL.md
+│       └── subskills/
+│           ├── replica-architect/
+│           ├── replica-backend/
+│           ├── replica-design/
+│           ├── replica-build/
+│           ├── replica-deploy/
+│           ├── replica-recon/
+│           ├── replica-brand/
+│           ├── replica-entrepreneur/
+│           ├── replica-test/
+│           └── replica-diff/
 └── development/
-    ├── pine-script/
-    └── security-audit/
+    ├── pine-script/              # Desarrollo Pine Script
+    └── security-audit/           # Auditoría de seguridad read-only
 ```
 
 ## Cómo agregar una nueva skill
