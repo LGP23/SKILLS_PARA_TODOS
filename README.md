@@ -183,6 +183,9 @@ Transcripción local en **CPU** (1,58 GB, sin GPU) — los audios de clientes nu
 **Stickman Video Director** (kaomei) — [github.com/kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) · 5K ⭐ · MIT
 Guion → vídeos animados estilo stickman multi-estilo para canales YouTube "faceless": visuales, voz, subtítulos y SFX automatizados. El render que falta para YouTube largo/horizontal (el vertical lo cubre `becario-reels`). Para un cliente con canal faceless: `yt-viral` → `yt-script` → esto → `yt-package`. Ojo: nicho saturado — solo con guiones con criterio.
 
+**Sellbird / Harvey** (ethanplusai) — [github.com/ethanplusai/harvey](https://github.com/ethanplusai/harvey) · MIT
+Agente comercial que corre sobre vuestro plan Claude/Codex: encuentra empresas y decisores, verifica emails, redacta cold emails personalizados y gestiona respuestas con panel de embudo. Por defecto **nada se envía sin aprobación**. Para captación de clientes de GaliciaBot — ANTES de activar: base legal LSSI art. 21.2 (B2B análogo, origen lícito, opt-out visible) + RGPD (interés legítimo documentado, nada de listas compradas), límite diario bajo con calentamiento y **dominio de envío separado** de galiciabot.org para proteger su reputación.
+
 ## Cómo agregar una nueva skill
 
 1. Crear carpeta: `skills/<categoria>/<nombre-skill>/`
