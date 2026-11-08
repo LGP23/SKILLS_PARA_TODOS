@@ -191,6 +191,9 @@ Transcripción local en **CPU** (1,58 GB, sin GPU) — los audios de clientes nu
 **Stickman Video Director** (kaomei) — [github.com/kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) · 5K ⭐ · MIT
 Guion → vídeos animados estilo stickman multi-estilo para canales YouTube "faceless": visuales, voz, subtítulos y SFX automatizados. El render que falta para YouTube largo/horizontal (el vertical lo cubre `becario-reels`). Para un cliente con canal faceless: `yt-viral` → `yt-script` → esto → `yt-package`. Ojo: nicho saturado — solo con guiones con criterio.
 
+**CLI-Anything** (HKUDS, el lab de Vibe-Trading) — [github.com/HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) · 58K+ ⭐ · Apache-2.0
+Generador de CLIs para software de escritorio: le das cualquier programa (`/cli-anything ./gimp`) y fabrica una interfaz de comandos completa para que el agente lo opere. Con **CLI-Hub**, registro comunitario de CLIs listas (`cli-hub install <nombre>`). Hermano filosófico de Agent Desktop (árbol de accesibilidad vs CLI generada — la CLI es más determinista). Para clientes que usen software nativo concreto; si dudáis, buscar primero en CLI-Hub. Requiere Git for Windows (bash) en Windows.
+
 **Sellbird / Harvey** (ethanplusai) — [github.com/ethanplusai/harvey](https://github.com/ethanplusai/harvey) · MIT
 Agente comercial que corre sobre vuestro plan Claude/Codex: encuentra empresas y decisores, verifica emails, redacta cold emails personalizados y gestiona respuestas con panel de embudo. Por defecto **nada se envía sin aprobación**. Para captación de clientes de GaliciaBot — ANTES de activar: base legal LSSI art. 21.2 (B2B análogo, origen lícito, opt-out visible) + RGPD (interés legítimo documentado, nada de listas compradas), límite diario bajo con calentamiento y **dominio de envío separado** de galiciabot.org para proteger su reputación.
 
