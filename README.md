@@ -24,26 +24,48 @@ skills/
 │   ├── mcp-connect/              # Conexión MCP TradingView (Fase 1)
 │   ├── chart-analysis/           # Análisis técnico de chart
 │   ├── replay-practice/          # Modo replay TradingView
-│   ├── multi-symbol-scan/        # Escáner multi-símbolo
-│   └── replica-skill/            # Skill réplica con subskills
-│       ├── SKILL.md
-│       └── subskills/
-│           ├── replica-architect/
-│           ├── replica-backend/
-│           ├── replica-design/
-│           ├── replica-build/
-│           ├── replica-deploy/
-│           ├── replica-recon/
-│           ├── replica-brand/
-│           ├── replica-entrepreneur/
-│           ├── replica-test/
-│           └── replica-diff/
+│   └── multi-symbol-scan/        # Escáner multi-símbolo
+├── replica/
+│   ├── replica-recon/            # Ingeniería inversa de la app objetivo
+│   ├── replica-architect/        # Stack, esquema de BD y API
+│   ├── replica-design/           # Design system como tokens
+│   ├── replica-build/            # Reconstrucción pantalla a pantalla
+│   ├── replica-backend/          # Auth, base de datos, pagos
+│   ├── replica-test/             # Plan de pruebas y specs Playwright
+│   ├── replica-diff/             # Parity score vs el original
+│   ├── replica-entrepreneur/     # Reseñas reales → fixes y posicionamiento
+│   ├── replica-brand/            # Nombre, identidad y sweep anti-copias
+│   ├── replica-launch/           # Landing, pricing y store listing
+│   ├── replica-deploy/           # Preflight y despliegue a tu dominio
+│   ├── tests/                    # Tests de las herramientas Python
+│   └── LICENSE                   # MIT — crédito: Jake Schincariol
 ├── github/
 │   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
 └── development/
     ├── pine-script/              # Desarrollo Pine Script
     └── security-audit/           # Auditoría de seguridad read-only
 ```
+
+## Replica Skill — clona cualquier app con IA (MIT)
+
+Incluimos las 11 skills de [Jakeschincariol/replica-skill](https://github.com/Jakeschincariol/replica-skill) — crédito a su autor, Jake Schincariol ([opusjake.ai](https://opusjake.ai)), licencia MIT.
+
+Se ejecutan en orden; cada una escribe en `replica/` dentro del proyecto y la siguiente lee de ahí:
+
+```
+recon → architect → design → build → backend → test → diff → entrepreneur → brand → launch → deploy
+```
+
+Las herramientas Python (solo librería estándar, Python ≥ 3.8) van junto a cada skill:
+
+```bash
+python3 skills/replica/replica-diff/parity.py replica/features.csv           # parity score del clon
+python3 skills/replica/replica-entrepreneur/reviews.py replica/reviews.csv   # qué odian los usuarios
+python3 skills/replica/replica-brand/sweep.py . --avoid "App Original"       # sweep anti-restos
+python3 -m unittest discover -s skills/replica/tests -v                      # tests de las herramientas
+```
+
+> Clean-room: reconstruyen funcionalidad y flujos, nunca el código, marcas ni contenido del original. Revisa licencias y marcas antes de vender.
 
 ## Cómo agregar una nueva skill
 

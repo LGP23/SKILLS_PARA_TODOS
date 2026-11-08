@@ -9,7 +9,18 @@
       "auditoria-repo-github": "ask",
       "analisis-dependencias": "ask",
       "revision-automatizacion": "ask",
-      "informe-seguridad-cliente": "ask"
+      "informe-seguridad-cliente": "ask",
+      "replica-recon": "ask",
+      "replica-architect": "ask",
+      "replica-design": "ask",
+      "replica-build": "ask",
+      "replica-backend": "ask",
+      "replica-test": "ask",
+      "replica-diff": "ask",
+      "replica-entrepreneur": "ask",
+      "replica-brand": "ask",
+      "replica-launch": "ask",
+      "replica-deploy": "ask"
     }
   }
 }
