@@ -87,6 +87,17 @@ npx ecc-universal install --profile minimal --target opencode
 
 > Usa solo UN método de instalación (apilarlos duplica componentes). Detalles completos en `skills/toolkits/ecc/SKILL.md`.
 
+## Skills de diseño recomendadas (instalación global)
+
+Las dos que pasan el filtro de criterio para que las webs no parezcan "hechas con IA":
+
+| Skill | Qué hace | Instalar |
+|---|---|---|
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Criterio estético "anti-slop": copia con voz propia, fotografía real, micro-interacciones y gate de acabado | `npx skills add Leonxlnx/taste-skill -g` |
+| [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) (Vercel) | Audita la UI construida contra 100+ reglas de accesibilidad, UX y rendimiento | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g` |
+
+Combinadas con las propias (`replica-design` para reconstruir sistemas de diseño y `browser-qa`/`playwright-web-testing` para verificar en navegador): criterio → construir → auditar → mirar.
+
 ## Ecosistema skills.sh — el banco de skills de Vercel
 
 [skills.sh](https://skills.sh) es el directorio oficial de skills para agentes (~700K, con contadores de instalación). Este repo se instala igual que cualquier skill de allí:
