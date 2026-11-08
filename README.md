@@ -38,6 +38,8 @@ skills/
 │           ├── replica-entrepreneur/
 │           ├── replica-test/
 │           └── replica-diff/
+├── github/
+│   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
 └── development/
     ├── pine-script/              # Desarrollo Pine Script
     └── security-audit/           # Auditoría de seguridad read-only

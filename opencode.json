@@ -3,6 +3,7 @@
     "skill": {
       "*": "ask",
       "finding-skills": "ask",
+      "github-url-tricks": "ask",
       "pinescript-trading-bot": "ask",
       "playwright-web-testing": "ask",
       "auditoria-repo-github": "ask",
