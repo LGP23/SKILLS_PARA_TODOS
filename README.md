@@ -120,6 +120,12 @@ opencode mcp add vibe-trading        # o la entrada "mcp" de la config global
 
 El circuito completo: `macro-regime-detector` → análisis con TradingView MCP (chart en vivo) + Vibe-Trading (datos/backtest) → `pre-trade-discipline-gate` → `position-sizer` → `trader-memory-core`.
 
+## YouTube con criterio (pack de Jake Schincariol)
+
+Las 11 skills de [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (MIT, mismo autor que Replica e Instagram): `yt-viral` (qué funciona en tu nicho, rankeado por outlier), `yt-script` (21 fórmulas de gancho puntuadas), `yt-package` (título + miniatura como pareja, con linting), `yt-retention` (lee el export de retención de YouTube Studio y localiza dónde se van los espectadores), `yt-shorts` (corta Shorts de vídeos largos por transcripción), `yt-edit` (lista de decisiones de edición), `yt-seo`, `yt-chapters`, `yt-plan`, `yt-audit`, `yt-comment`.
+
+Con el pack de Instagram completa la trilogía: **Instagram ×13 + TikTok (finales de becario-reels) + YouTube ×11** — un mismo estándar: borrador siempre, nada se publica sin aprobación humana.
+
 ## Instagram con criterio (pack de Jake Schincariol)
 
 Las 13 skills de [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT, mismo autor que Replica), instaladas globalmente: `ig-viral` (investiga qué funciona en tu nicho), `ig-reel` (26 fórmulas de gancho puntuadas), `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile` (rubrica de 100 puntos), `ig-audit` (post-mortem de tus posts), `ig-repurpose` (1 vídeo → semana de contenido), `ig-human` (quitador de "pinta de IA"), `ig-comment`, `ig-reply`, `ig-dm`.
