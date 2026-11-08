@@ -109,6 +109,14 @@ Las 6 skills de [tradermonty/claude-trading-skills](https://github.com/tradermon
 
 **Política:** ninguna de estas skills promete rentabilidad — obligan al proceso que la evidencia asocia a la consistencia (riesgo fijo, diario, disciplina, validación de edge). Las de análisis están sesgadas a bolsa USA; las de proceso son universales. Combinadas con el TradingView MCP local y `pinescript-trading-bot`.
 
+## Auditoría de seguridad adversarial (Cloudflare, oficial)
+
+[`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) (MIT) — la skill que Cloudflare usó para auditar **su propio código** antes de abrirlo. Convierte el agente en auditor de seguridad en 6 fases: reconocimiento → caza guiada por cobertura (12 guías de clases de ataque: web/auth, client-side, supply chain, memoria, cloud, IPC…) → y ningún hallazgo entra al reporte si **un agente independiente no ha intentado refutarlo y ha fallado**. Reporte con severidades + esquema JSON + validadores con tests.
+
+**Política de uso:** solo proyectos propios o autorizados. Modo "guidance" por defecto — el workflow completo solo bajo petición explícita de auditoría. Y el consejo de Cloudflare: **nunca una sola pasada** — una pasada encuentra ~la mitad; se itera hasta que los hallazgos nuevos se agoten.
+
+Circuit con el arsenal: `security-reviewer` (PR) → `security-audit` (auditoría profunda pre-entrega) → `npx ecc-agentshield scan` (configuración del agente) → `verification-loop` (gate).
+
 ## Vibe-Trading — agente personal de análisis y backtesting (HKUDS)
 
 [`HKUDS/Vibe-Trading`](https://github.com/HKUDS/Vibe-Trading) (MIT, 37K+ ⭐, #1 en backtesting de GitHub) instalado como **servidor MCP global**: 81 herramientas — datos de mercado con 28 fuentes gratuitas y provenance (ccxt, yfinance, akshare…), indicadores técnicos, backtesting con validación fuera de muestra, factorías de alfa (Fama-French, Kakushadze 101…), análisis de opciones, sentimiento, paper trading y diarios. **No ejecuta órdenes reales** — análisis y simulación, con cada dato trazado a su origen.
