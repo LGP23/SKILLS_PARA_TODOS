@@ -155,6 +155,18 @@ npx skills add LGP23/SKILLS_PARA_TODOS
 
 Cada instalación ayuda a indexar y rankear el repo en el buscador de Vercel (`find-skills`). Para encontrar la skill correcta para cualquier tarea, usad la skill `finding-skills`: busca en skills.sh + GitHub + local, y solo instala tras auditoría del repo (`auditoria-repo-github`) y aprobación humana.
 
+## Metodología — Spec-Driven Development (Spec Kit, oficial de GitHub)
+
+[`github/spec-kit`](https://github.com/github/spec-kit) (MIT, 148K+ ⭐) — instalado como CLI (`specify` v1.3.2, vía `uv tool install specify-cli`). Con **integración nativa de OpenCode** entre sus ~45 agentes.
+
+Definir el QUÉ antes del código: `constitution → specify → plan → tasks → implement → converge` (bucle hasta convergencia). Las skills se ejecutan en el chat del agente, una a la vez, revisando cada resultado.
+
+```bash
+specify init mi-proyecto --integration opencode   # por proyecto de cliente
+```
+
+**Cuándo usarlo:** proyectos de cliente de verdad (la constitution y los specs son archivos que la pyme puede leer y aprobar en español antes de escribir código). Para decisiones rápidas y ajustes: la skill `intent-driven-development` es la versión mini — se complementan.
+
 ## 📝 Anotadas — herramientas reales, sin caso de uso todavía
 
 El aparcamiento con fecha de caducidad: buenas herramientas anotadas para no olvidarlas, con el criterio de por qué no entran hoy.
