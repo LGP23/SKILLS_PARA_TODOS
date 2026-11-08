@@ -4,3 +4,9 @@ node_modules/
 !.env.example
 .DS_Store
 *.log
+
+# Skill local de terceros sin licencia de redistribución (regalo de @elbecariodemurphy.ia)
+# NO publicar sin permiso del autor
+.opencode/skills/becario-reels/
+*.zip
+
