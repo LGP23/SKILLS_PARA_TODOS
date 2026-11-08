@@ -39,6 +39,8 @@ skills/
 │   ├── replica-deploy/           # Preflight y despliegue a tu dominio
 │   ├── tests/                    # Tests de las herramientas Python
 │   └── LICENSE                   # MIT — crédito: Jake Schincariol
+├── toolkits/
+│   └── ecc/                      # ECC "Everything Claude Code": 63 agentes, 249 skills, AgentShield
 ├── github/
 │   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
 └── development/
@@ -66,6 +68,21 @@ python3 -m unittest discover -s skills/replica/tests -v                      # t
 ```
 
 > Clean-room: reconstruyen funcionalidad y flujos, nunca el código, marcas ni contenido del original. Revisa licencias y marcas antes de vender.
+
+## ECC — Everything Claude Code (toolkit)
+
+63 agentes, 249 skills, 79 comandos y **AgentShield** (red team que encuentra agujeros de seguridad en tu propia configuración antes que un hacker) — MIT, de Affaan Mustafa ([affaan-m/ECC](https://github.com/affaan-m/ECC)). En OpenCode la paridad es menor: 12 agentes y ~37 skills con hooks.
+
+```bash
+# Claude Code
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
+
+# OpenCode / multiplataforma
+npx ecc-universal install --profile minimal --target opencode
+```
+
+> Usa solo UN método de instalación (apilarlos duplica componentes). Detalles completos en `skills/toolkits/ecc/SKILL.md`.
 
 ## Cómo agregar una nueva skill
 
