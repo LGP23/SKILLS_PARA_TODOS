@@ -103,6 +103,12 @@ Combinadas con las propias (`replica-design` para reconstruir sistemas de diseñ
 
 [`supervision`](https://github.com/roboflow/supervision) (MIT, Roboflow) permite construir con pocas líneas: contador de clientes por línea/zona, mapas de calor, tiempo de cola, aparcamiento — con modelos abiertos y procesado local. La skill `vision-pymes` captura el catálogo de servicios vendibles, la receta mínima, el hardware honesto y el **checklist RGPD/AEPD** (cartel, anonimato por diseño, sin biometría) que toda instalación de cámaras en comercio exige en España. Regla de oro: la librería se instala por proyecto, no aquí.
 
+## Trading con proceso (no con señales)
+
+Las 6 skills de [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) que pasan el filtro — son de **proceso**, no de señales mágicas: `position-sizer` (riesgo y tamaño por operación), `pre-trade-discipline-gate` (puerta de disciplina: bloquea entradas sin plan, excesivas o de venganza), `trader-memory-core` (diario/memoria del trader: tesis, postmortems, errores repetidos), `edge-strategy-reviewer` (revisión crítica de estrategias: sobreajuste, muestra, ejecutabilidad), `macro-regime-detector` (régimen macro 1-2 años), `economic-calendar-fetcher` (calendario macro, API FMP con tier gratis).
+
+**Política:** ninguna de estas skills promete rentabilidad — obligan al proceso que la evidencia asocia a la consistencia (riesgo fijo, diario, disciplina, validación de edge). Las de análisis están sesgadas a bolsa USA; las de proceso son universales. Combinadas con el TradingView MCP local y `pinescript-trading-bot`.
+
 ## Instagram con criterio (pack de Jake Schincariol)
 
 Las 13 skills de [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT, mismo autor que Replica), instaladas globalmente: `ig-viral` (investiga qué funciona en tu nicho), `ig-reel` (26 fórmulas de gancho puntuadas), `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile` (rubrica de 100 puntos), `ig-audit` (post-mortem de tus posts), `ig-repurpose` (1 vídeo → semana de contenido), `ig-human` (quitador de "pinta de IA"), `ig-comment`, `ig-reply`, `ig-dm`.
