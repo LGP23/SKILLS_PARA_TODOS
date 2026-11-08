@@ -146,6 +146,19 @@ npx skills add LGP23/SKILLS_PARA_TODOS
 
 Cada instalación ayuda a indexar y rankear el repo en el buscador de Vercel (`find-skills`). Para encontrar la skill correcta para cualquier tarea, usad la skill `finding-skills`: busca en skills.sh + GitHub + local, y solo instala tras auditoría del repo (`auditoria-repo-github`) y aprobación humana.
 
+## 📝 Anotadas — herramientas reales, sin caso de uso todavía
+
+El aparcamiento con fecha de caducidad: buenas herramientas anotadas para no olvidarlas, con el criterio de por qué no entran hoy.
+
+**SolidCraft** (Tangency Labs) — [github.com/tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) · 14,9K ⭐ · Rust · Apache-2.0
+CAD paramétrico 3D (desktop, web y automatización por **MCP nativo**). Diseño de piezas con asistente de IA. Para clientes industriales/manufactura: se activa cuando aparezca ese caso de uso.
+
+**MoneyPrinterTurbo** (harry0703) — [github.com/harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) · 133K ⭐ · Python · MIT
+Pipeline de vídeo corto con LLM + stock + TTS (9:16/16:9/1:1). Como render de **volumen** complementando a `becario-reels` — nunca auto-publicar (política del catálogo), siempre revisión editorial y verificación de licencias de los clips. Despliegue: Docker, media hora cuando haya caso real.
+
+**VibeVoice-ASR-BitNet** (Microsoft) — [github.com/microsoft/VibeVoice](https://github.com/microsoft/VibeVoice) · Python · pesos marcados "research"
+Transcripción local en **CPU** (1,58 GB, sin GPU) — los audios de clientes nunca salen del ordenador. Única pieza viable de la familia VibeVoice: el TTS queda fuera (licencia research + requisito de GPU). Para alimentar `ig-repurpose` con privacidad total.
+
 ## Cómo agregar una nueva skill
 
 1. Crear carpeta: `skills/<categoria>/<nombre-skill>/`
