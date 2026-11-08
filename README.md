@@ -109,6 +109,17 @@ Las 6 skills de [tradermonty/claude-trading-skills](https://github.com/tradermon
 
 **Política:** ninguna de estas skills promete rentabilidad — obligan al proceso que la evidencia asocia a la consistencia (riesgo fijo, diario, disciplina, validación de edge). Las de análisis están sesgadas a bolsa USA; las de proceso son universales. Combinadas con el TradingView MCP local y `pinescript-trading-bot`.
 
+## Vibe-Trading — agente personal de análisis y backtesting (HKUDS)
+
+[`HKUDS/Vibe-Trading`](https://github.com/HKUDS/Vibe-Trading) (MIT, 37K+ ⭐, #1 en backtesting de GitHub) instalado como **servidor MCP global**: 81 herramientas — datos de mercado con 28 fuentes gratuitas y provenance (ccxt, yfinance, akshare…), indicadores técnicos, backtesting con validación fuera de muestra, factorías de alfa (Fama-French, Kakushadze 101…), análisis de opciones, sentimiento, paper trading y diarios. **No ejecuta órdenes reales** — análisis y simulación, con cada dato trazado a su origen.
+
+```bash
+pip install vibe-trading-ai          # Python 3.11+
+opencode mcp add vibe-trading        # o la entrada "mcp" de la config global
+```
+
+El circuito completo: `macro-regime-detector` → análisis con TradingView MCP (chart en vivo) + Vibe-Trading (datos/backtest) → `pre-trade-discipline-gate` → `position-sizer` → `trader-memory-core`.
+
 ## Instagram con criterio (pack de Jake Schincariol)
 
 Las 13 skills de [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT, mismo autor que Replica), instaladas globalmente: `ig-viral` (investiga qué funciona en tu nicho), `ig-reel` (26 fórmulas de gancho puntuadas), `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile` (rubrica de 100 puntos), `ig-audit` (post-mortem de tus posts), `ig-repurpose` (1 vídeo → semana de contenido), `ig-human` (quitador de "pinta de IA"), `ig-comment`, `ig-reply`, `ig-dm`.
