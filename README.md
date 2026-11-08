@@ -120,6 +120,15 @@ opencode mcp add vibe-trading        # o la entrada "mcp" de la config global
 
 El circuito completo: `macro-regime-detector` → análisis con TradingView MCP (chart en vivo) + Vibe-Trading (datos/backtest) → `pre-trade-discipline-gate` → `position-sizer` → `trader-memory-core`.
 
+## Capa de acceso a datos (AgentReach + Reverse API Engineer)
+
+Dos skills que llenan el último hueco del arsenal: leer la web que no tiene API.
+
+- **[AgentReach](https://github.com/Panniantong/Agent-Reach)** (MIT, 1.6.1, instalado) — capa de capacidad para plataformas curadas: GitHub, YouTube (subtítulos/transcripción), Bilibili, V2EX y web activos por defecto; Twitter, Reddit, Instagram, LinkedIn y demás **opt-in con login del propio usuario**. Solo lectura: nunca publica, nunca pide contraseñas, lo público primero con las herramientas del agente y Reach solo cubre el déficit. ⚠️ No instalar nunca el paquete `agent-reach` de PyPI — no es este proyecto (aviso del propio mantenedor).
+- **[Reverse API Engineer](https://github.com/nottelabs/reverse-api-engineer)** (MIT, instalado) — captura el tráfico de red real de cualquier web (tú o un agente navegáis) y genera un **cliente API tipado en 10 lenguajes** de los endpoints que el sitio usa de verdad. Cuatro modos: manual, agente, engineer (regenerar desde captura) y collector (JSON/CSV estructurado). Criterio integrado: si ya hay API oficial, no se usa.
+
+**Política compartida:** solo datos públicos; sesiones de Chrome solo con cuentas propias, nunca de clientes; revisar el código generado antes de ejecutarlo; límites de tasa razonables; sitios con anti-bot agresivo, fuera.
+
 ## YouTube con criterio (pack de Jake Schincariol)
 
 Las 11 skills de [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (MIT, mismo autor que Replica e Instagram): `yt-viral` (qué funciona en tu nicho, rankeado por outlier), `yt-script` (21 fórmulas de gancho puntuadas), `yt-package` (título + miniatura como pareja, con linting), `yt-retention` (lee el export de retención de YouTube Studio y localiza dónde se van los espectadores), `yt-shorts` (corta Shorts de vídeos largos por transcripción), `yt-edit` (lista de decisiones de edición), `yt-seo`, `yt-chapters`, `yt-plan`, `yt-audit`, `yt-comment`.
