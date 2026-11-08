@@ -20,7 +20,7 @@ Sistema de rendimiento de harness de agentes (MIT, OSS gratis; Pro de pago solo 
   /plugin install ecc@ecc
   ```
   Las `rules` NO se distribuyen con el plugin: copiarlas a mano (solo `rules/common` + tu lenguaje) a `~/.claude/rules/ecc/`. Requiere Claude Code CLI ≥ v2.1.0.
-- **OpenCode**: `npx ecc-universal install --profile minimal --target opencode` (soporte nativo vía sistema de plugins, con hooks).
+- **OpenCode (instalado en esta máquina)**: `npx ecc-universal install --profile opencode --target opencode --no-hooks` instala en `~/.config/opencode/`: 26 agentes, ~100 comandos y skills curadas a mano (22 de las ~47; el instalador arrastra módulos enteros — recortar borrando carpetas no deseadas en `~/.config/opencode/skills/`).
 - **PowerShell/Windows**: `.\install.ps1 --profile minimal --target <harness>`.
 
 ## Flujos clave

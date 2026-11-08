@@ -45,6 +45,7 @@ skills/
 │   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
 └── development/
     ├── pine-script/              # Desarrollo Pine Script
+    ├── despliegue-web/           # Deploy, dominio, SSL y rollback para webs de clientes
     └── security-audit/           # Auditoría de seguridad read-only
 ```
 
