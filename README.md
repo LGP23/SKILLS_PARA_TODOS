@@ -43,6 +43,8 @@ skills/
 │   └── ecc/                      # ECC "Everything Claude Code": 63 agentes, 249 skills, AgentShield
 ├── github/
 │   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
+├── meta/
+│   └── finding-skills/           # Buscador de skills: skills.sh + GitHub + local, con auditoría previa
 └── development/
     ├── pine-script/              # Desarrollo Pine Script
     ├── despliegue-web/           # Deploy, dominio, SSL y rollback para webs de clientes
@@ -84,6 +86,16 @@ npx ecc-universal install --profile minimal --target opencode
 ```
 
 > Usa solo UN método de instalación (apilarlos duplica componentes). Detalles completos en `skills/toolkits/ecc/SKILL.md`.
+
+## Ecosistema skills.sh — el banco de skills de Vercel
+
+[skills.sh](https://skills.sh) es el directorio oficial de skills para agentes (~700K, con contadores de instalación). Este repo se instala igual que cualquier skill de allí:
+
+```bash
+npx skills add LGP23/SKILLS_PARA_TODOS
+```
+
+Cada instalación ayuda a indexar y rankear el repo en el buscador de Vercel (`find-skills`). Para encontrar la skill correcta para cualquier tarea, usad la skill `finding-skills`: busca en skills.sh + GitHub + local, y solo instala tras auditoría del repo (`auditoria-repo-github`) y aprobación humana.
 
 ## Cómo agregar una nueva skill
 
