@@ -48,6 +48,7 @@ skills/
 └── development/
     ├── pine-script/              # Desarrollo Pine Script
     ├── despliegue-web/           # Deploy, dominio, SSL y rollback para webs de clientes
+    ├── vision-pymes/             # Visión por computador para pymes (supervision) + checklist RGPD
     └── security-audit/           # Auditoría de seguridad read-only
 ```
 
@@ -97,6 +98,10 @@ Las dos que pasan el filtro de criterio para que las webs no parezcan "hechas co
 | [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) (Vercel) | Audita la UI construida contra 100+ reglas de accesibilidad, UX y rendimiento | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g` |
 
 Combinadas con las propias (`replica-design` para reconstruir sistemas de diseño y `browser-qa`/`playwright-web-testing` para verificar en navegador): criterio → construir → auditar → mirar.
+
+## Visión por computador para pymes (stack abierto)
+
+[`supervision`](https://github.com/roboflow/supervision) (MIT, Roboflow) permite construir con pocas líneas: contador de clientes por línea/zona, mapas de calor, tiempo de cola, aparcamiento — con modelos abiertos y procesado local. La skill `vision-pymes` captura el catálogo de servicios vendibles, la receta mínima, el hardware honesto y el **checklist RGPD/AEPD** (cartel, anonimato por diseño, sin biometría) que toda instalación de cámaras en comercio exige en España. Regla de oro: la librería se instala por proyecto, no aquí.
 
 ## Instagram con criterio (pack de Jake Schincariol)
 
