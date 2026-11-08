@@ -98,6 +98,16 @@ Las dos que pasan el filtro de criterio para que las webs no parezcan "hechas co
 
 Combinadas con las propias (`replica-design` para reconstruir sistemas de diseño y `browser-qa`/`playwright-web-testing` para verificar en navegador): criterio → construir → auditar → mirar.
 
+## Instagram con criterio (pack de Jake Schincariol)
+
+Las 13 skills de [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT, mismo autor que Replica), instaladas globalmente: `ig-viral` (investiga qué funciona en tu nicho), `ig-reel` (26 fórmulas de gancho puntuadas), `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile` (rubrica de 100 puntos), `ig-audit` (post-mortem de tus posts), `ig-repurpose` (1 vídeo → semana de contenido), `ig-human` (quitador de "pinta de IA"), `ig-comment`, `ig-reply`, `ig-dm`.
+
+**Política de uso (obligatoria):**
+- **Nada se publica sin aprobación humana** — todo sale como borrador. Publicar a mano o vía servicio oficial de programación; **jamás con cookies**.
+- Nunca iniciar sesión en cuentas de clientes ni pedir contraseñas: lectura solo de páginas públicas, con el usuario presente.
+- Hashtags: máximo **5 por post** (límite real de Instagram desde diciembre 2025).
+- Fallback cuando Instagram bloquea la lectura: YouTube Shorts (público, sin login).
+
 ## Ecosistema skills.sh — el banco de skills de Vercel
 
 [skills.sh](https://skills.sh) es el directorio oficial de skills para agentes (~700K, con contadores de instalación). Este repo se instala igual que cualquier skill de allí:
