@@ -180,6 +180,9 @@ Pipeline de vídeo corto con LLM + stock + TTS (9:16/16:9/1:1). Como render de *
 **VibeVoice-ASR-BitNet** (Microsoft) — [github.com/microsoft/VibeVoice](https://github.com/microsoft/VibeVoice) · Python · pesos marcados "research"
 Transcripción local en **CPU** (1,58 GB, sin GPU) — los audios de clientes nunca salen del ordenador. Única pieza viable de la familia VibeVoice: el TTS queda fuera (licencia research + requisito de GPU). Para alimentar `ig-repurpose` con privacidad total.
 
+**Stickman Video Director** (kaomei) — [github.com/kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) · 5K ⭐ · MIT
+Guion → vídeos animados estilo stickman multi-estilo para canales YouTube "faceless": visuales, voz, subtítulos y SFX automatizados. El render que falta para YouTube largo/horizontal (el vertical lo cubre `becario-reels`). Para un cliente con canal faceless: `yt-viral` → `yt-script` → esto → `yt-package`. Ojo: nicho saturado — solo con guiones con criterio.
+
 ## Cómo agregar una nueva skill
 
 1. Crear carpeta: `skills/<categoria>/<nombre-skill>/`
