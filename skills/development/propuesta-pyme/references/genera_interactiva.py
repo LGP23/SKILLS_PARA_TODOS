@@ -23,7 +23,11 @@ def build(md_path, video_path=None, marca=("#c8862a", "#7a4a12", "#faf5ec"), tit
         if html_body.count(f'<h2 id="{sid}"') == 0:
             break
 
-    nav = "".join(f'<a href="#{sid}">{re.sub(r"<[^>]+>", "", h)}</a>' for sid, h in zip(ids, secciones))
+    # navegación robusta: scroll suave por JS (funciona también en iframes con sandbox)
+    nav = "".join(
+        f'<a href="#{sid}" onclick="var el=document.getElementById(\'{sid}\');if(el){{el.scrollIntoView({{behavior:\'smooth\'}});}}return false;">{re.sub(r"<[^>]+>", "", h)}</a>'
+        for sid, h in zip(ids, secciones)
+    )
 
     video_tag = ""
     if video_path:
@@ -59,6 +63,9 @@ nav.lateral a:hover {{ background: rgba(255,255,255,.12); }}
   nav.lateral a {{ white-space: nowrap; min-height: 40px; }}
   main {{ margin-left: 0; padding: 24px 18px; }}
 }}
+main {{ margin-left: 210px; padding: 40px 44px; max-width: 900px; }}
+main section, main h2 {{ scroll-margin-top: 24px; }}
+h2 {{ scroll-margin-top: 24px; }}
 h1 {{ font-family: Georgia, serif; color: {c2}; }}
 h2 {{ font-family: Georgia, serif; color: {c1}; border-bottom: 2px solid {c1}33; padding-bottom: 6px; margin-top: 44px; }}
 img {{ max-width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.14); }}
@@ -77,7 +84,7 @@ blockquote {{ background: #fff; border-left: 4px solid {c1}; padding: 10px 16px;
 </style></head><body>
 <nav class="lateral">{nav}</nav>
 <main>{html_body.replace('<th>', '<th scope="col">')}</main>
-<div class="botones"><button aria-label="Imprimir la propuesta o guardarla como PDF" onclick="window.print()">🖨 Imprimir / Guardar PDF</button></div>
+<div class="botones"><button aria-label="Imprimir la propuesta o guardarla como PDF" onclick="try{{window.print()}}catch(e){{alert('En esta vista previa la impresión está bloqueada. Abrid el fichero con doble clic en vuestro navegador y pulsad el botón de nuevo.');}}">🖨 Imprimir / Guardar PDF</button></div>
 </body></html>"""
 
 if __name__ == "__main__":
