@@ -36,6 +36,10 @@ def build(md_path, video_path=None, marca=("#c8862a", "#7a4a12", "#faf5ec"), tit
         bloque = m.group(1)
         html_body = html_body.replace(bloque, bloque.replace("</table>", "</table><details><summary>Desplegar el detalle normativo completo</summary><div class='acordeon'>", 1) + "</div></details>", 1) if "</table>" in bloque else bloque
 
+    # vídeo empotrado: justo después de la sección "Así quedaría" (antes de la siguiente h2)
+    if video_tag:
+        html_body = html_body.replace('<h2 id="s4">', video_tag + '<h2 id="s4">', 1)
+
     c1, c2, c3 = marca
     return f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
