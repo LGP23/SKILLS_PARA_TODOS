@@ -117,6 +117,12 @@ Las 6 skills de [tradermonty/claude-trading-skills](https://github.com/tradermon
 
 Circuit con el arsenal: `security-reviewer` (PR) → `security-audit` (auditoría profunda pre-entrega) → `npx ecc-agentshield scan` (configuración del agente) → `verification-loop` (gate).
 
+## Propuesta y cumplimiento para pymes (LA PIEZA PROPIA del catálogo)
+
+**`propuesta-pyme`** — la primera skill del ecosistema para propuestas a pymes **españolas** con normativa verificada en vivo: descubrimiento (10 preguntas) → **mapa de obligaciones** (LSSI aviso legal/cookies, RGPD art. 28 encargo, TRLGDCU si vende, AI Act art. 50 etiquetado, NIS2/ENS según cliente, accesibilidad, Kit Digital) con doble fuente + fecha y caducidad de 90 días → integración con el arsenal (`product-lens`, `brand-identity`, Spec Kit, `security-audit`, `informe-seguridad-cliente`) → propuesta de 8 secciones con presupuesto por supuestos y disclaimers de plantilla.
+
+Skills legales instaladas localmente (de [lawve-ai/awesome-legal-skills](https://github.com/lawve-ai/awesome-legal-skills), ⚠️ CC BY-NC-ND: uso interno, sin redistribución, sin modificación): `eu-ai-act-quick-assessment`, `eu-ai-act-role-determination`, `eu-ai-act-transparency-assessor`, `eu-ai-act-obligations-mapper`, `nis2-navigator` (perfil España), `privacy-notice-generator` (cubre ES, genera .docx).
+
 ## Vibe-Trading — agente personal de análisis y backtesting (HKUDS)
 
 [`HKUDS/Vibe-Trading`](https://github.com/HKUDS/Vibe-Trading) (MIT, 37K+ ⭐, #1 en backtesting de GitHub) instalado como **servidor MCP global**: 81 herramientas — datos de mercado con 28 fuentes gratuitas y provenance (ccxt, yfinance, akshare…), indicadores técnicos, backtesting con validación fuera de muestra, factorías de alfa (Fama-French, Kakushadze 101…), análisis de opciones, sentimiento, paper trading y diarios. **No ejecuta órdenes reales** — análisis y simulación, con cada dato trazado a su origen.

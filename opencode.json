@@ -1,4 +1,5 @@
 {
+  "$schema": "https://opencode.ai/config.json",
   "permission": {
     "skill": {
       "*": "ask",
@@ -7,6 +8,7 @@
       "ecc-toolkit": "ask",
       "despliegue-web": "ask",
       "vision-pymes": "ask",
+      "propuesta-pyme": "ask",
       "pinescript-trading-bot": "ask",
       "playwright-web-testing": "ask",
       "auditoria-repo-github": "ask",
