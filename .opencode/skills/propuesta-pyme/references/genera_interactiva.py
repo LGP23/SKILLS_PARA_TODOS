@@ -28,7 +28,10 @@ def build(md_path, video_path=None, marca=("#c8862a", "#7a4a12", "#faf5ec"), tit
     video_tag = ""
     if video_path:
         b64 = base64.b64encode(open(video_path, "rb").read()).decode()
-        video_tag = f'<video controls playsinline src="data:video/mp4;base64,{b64}"></video><p class="pie-media">▶ Presentación de la propuesta (10 s) — reutilizable para el lanzamiento.</p>'
+        vtt = base64.b64encode("WEBVTT\n\n1\n00:00:00.000 --> 00:00:10.000\nPresentación de la propuesta web de la panadería: su escaparate digital con pedidos online.\n".encode()).decode()
+        video_tag = (f'<video controls playsinline src="data:video/mp4;base64,{b64}">'
+                     f'<track kind="subtitles" srclang="es" label="Español" src="data:text/vtt;base64,{vtt}" default></video>'
+                     '<p class="pie-media">▶ Presentación de la propuesta (10 s) — reutilizable para el lanzamiento.</p>')
 
     # mapa legal (sección 7) en acordeón
     m = re.search(r"(<h2[^>]*>7\..*?)(<h2)", html_body, re.S)
@@ -47,10 +50,15 @@ def build(md_path, video_path=None, marca=("#c8862a", "#7a4a12", "#faf5ec"), tit
 <style>
 * {{ box-sizing: border-box; }}
 body {{ margin: 0; font-family: Arial, sans-serif; color: #3d2c1e; background: {c3}; }}
+:focus-visible {{ outline: 3px solid {c1}; outline-offset: 2px; }}
 nav.lateral {{ position: fixed; top: 0; left: 0; width: 210px; height: 100%; background: {c2}; padding: 24px 14px; overflow-y: auto; }}
-nav.lateral a {{ display: block; color: #f3e5c8; text-decoration: none; font-size: 12.5px; padding: 7px 10px; border-radius: 6px; margin-bottom: 2px; }}
+nav.lateral a {{ display: block; color: #f3e5c8; text-decoration: none; font-size: 13px; padding: 10px; border-radius: 6px; margin-bottom: 2px; min-height: 44px; }}
 nav.lateral a:hover {{ background: rgba(255,255,255,.12); }}
-main {{ margin-left: 210px; padding: 40px 44px; max-width: 900px; }}
+@media (max-width: 640px) {{
+  nav.lateral {{ position: static; width: 100%; height: auto; display: flex; overflow-x: auto; padding: 10px; }}
+  nav.lateral a {{ white-space: nowrap; min-height: 40px; }}
+  main {{ margin-left: 0; padding: 24px 18px; }}
+}}
 h1 {{ font-family: Georgia, serif; color: {c2}; }}
 h2 {{ font-family: Georgia, serif; color: {c1}; border-bottom: 2px solid {c1}33; padding-bottom: 6px; margin-top: 44px; }}
 img {{ max-width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.14); }}
@@ -68,8 +76,8 @@ blockquote {{ background: #fff; border-left: 4px solid {c1}; padding: 10px 16px;
 @media print {{ nav.lateral, .botones {{ display: none; }} main {{ margin: 0 auto; }} details {{ display: block; }} }}
 </style></head><body>
 <nav class="lateral">{nav}</nav>
-<main>{html_body}</main>
-<div class="botones"><button onclick="window.print()">🖨 Imprimir / Guardar PDF</button></div>
+<main>{html_body.replace('<th>', '<th scope="col">')}</main>
+<div class="botones"><button aria-label="Imprimir la propuesta o guardarla como PDF" onclick="window.print()">🖨 Imprimir / Guardar PDF</button></div>
 </body></html>"""
 
 if __name__ == "__main__":
