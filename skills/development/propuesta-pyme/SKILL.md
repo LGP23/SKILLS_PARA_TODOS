@@ -39,6 +39,10 @@ Proyecto de desarrollo real → `specify init <proyecto> --integration opencode`
 
 Las 8 secciones, tono claro para no-técnicos, presupuesto por **supuestos y rangos** (nunca precio mágico sin supuestos).
 
+### 6.5 Muestra audiovisual — "ver antes de firmar" — `references/muestra-audiovisual.md`
+
+Mockup de portada empotrado en el PDF (HTML → PNG con Chrome headless — SIEMPRE) + vídeo de presentación opcional (Ken Burns rápido con ffmpeg, o film cinematográfico con `huashu-motion`). El cliente firma viendo.
+
 ### 7. Cláusulas — `references/clausulas-base.md`
 
 Solo las que toque, siempre con su nota: **PLANTILLA ORIENTATIVA — validar con letrado antes de firmar**.
