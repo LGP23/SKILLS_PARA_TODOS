@@ -24,8 +24,8 @@ es traducir una petición de negocio en la ruta correcta, no decidir tú mismo p
 ## Cómo funciona (3 pasos, en este orden)
 
 1. **Clasifica la intención.** ¿Qué quiere el usuario en términos de resultado final?
-2. **Consulta los pipelines** de `pipelines/*.json`: cada uno tiene `disparadores`
-   y una cadena de eslabones con sus entradas y salidas.
+2. **Consulta sus pipelines** (`pipelines/*.json`, dentro de esta misma carpeta):
+   cada uno tiene `disparadores` y una cadena de eslabones con entradas y salidas.
 3. **Activa el primer eslabón no completado** del pipeline elegido. Nunca salte
    pasos ni repita pasos ya hechos: los eslabones ya completados dejan su salida
    escrita en el proyecto.

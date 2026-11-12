@@ -48,11 +48,14 @@ Junto a `skills/`, en la raíz del repo:
 
 ```
 plantillas/                        # Plantilla para skills nuevas
-pipelines/                         # Cadenas de skills para procesos completos
-tests/validar_skills.py            # Validador de forma, idioma y registro
+tests/validar_skills.py            # Validador de forma, idioma, registro y pipelines
+tests/generar_catalogo_readme.py   # Regenera el catálogo del README
 registry.json                      # Manifiesto machine-readable (generado)
 .github/workflows/validar-skills.yml  # CI: valida idioma y forma en cada push
 ```
+
+Los pipelines (cadenas de skills) viven dentro de `skills/meta/orquestador/pipelines/`
+para que el instalador oficial los copie junto con la skill.
 
 ## Gobernanza y normas
 
@@ -72,6 +75,7 @@ y `description` con disparadores en [ES] y [EN]. El manifiesto machine-readable 
 python tests/validar_skills.py                      # validar (CI rojo si hay errores)
 python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 ```
+
 
 
 

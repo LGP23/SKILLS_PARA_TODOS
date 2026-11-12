@@ -44,10 +44,9 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina
 
 | Ruta | Qué es |
 |---|---|
-| `skills/` | Las skills, por categoría |
+| `skills/` | Las skills, por categoría (los pipelines viven en `skills/meta/orquestador/pipelines/`) |
 | `plantillas/` | Plantilla para skills nuevas |
-| `pipelines/` | Cadenas de skills para procesos completos |
-| `tests/` | Validador de skills |
+| `tests/` | Validador de skills y pipelines |
 | `registry.json` | Manifest machine-readable (generado) |
 | `NORMA_IDIOMA.md` | Norma de idioma |
 | `GOBERNANZA.md` | Cómo se añade/versiona/retira |

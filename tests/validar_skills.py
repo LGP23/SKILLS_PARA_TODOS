@@ -26,7 +26,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR_SKILLS = RAIZ / "skills"
-DIR_PIPELINES = RAIZ / "pipelines"
+# Los pipelines viven dentro de la skill orquestador (viajan con ella al instalarse)
+DIR_PIPELINES = RAIZ / "skills" / "meta" / "orquestador" / "pipelines"
 REGISTRY = RAIZ / "registry.json"
 
 CATEGORIAS_VALIDAS = {

@@ -24,7 +24,7 @@
 | `replica/` | Pack MIT de clonado de apps (11 skills encadenadas) | Interno |
 | `toolkits/` | Metapaquetes grandes (ECC) | Interno |
 | `plantillas/` | Plantillas para crear skills nuevas (fuera de `skills/`) | Interno |
-| `pipelines/` | Cadenas de skills para procesos completos (fuera de `skills/`) | Interno |
+| `skills/meta/orquestador/pipelines/` | Cadenas de skills para procesos completos — viajan con la skill orquestador al instalarse | Interno |
 
 ## Estados de madurez
 
