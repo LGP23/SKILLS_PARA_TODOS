@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 32,
+  "total": 33,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -74,6 +74,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt"
+    },
+    {
+      "name": "analisis-trading-multiagente",
+      "ruta": "skills/herramientas/analisis-trading-multiagente",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate"
     },
     {
       "name": "descarga-multi-host",
