@@ -10,3 +10,7 @@ node_modules/
 .opencode/skills/becario-reels/
 *.zip
 
+# Skills de terceros instaladas localmente con `npx skills add`:
+# viven en la máquina, NUNCA se suben al repo (solo skills propias)
+.opencode/
+

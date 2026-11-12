@@ -24,32 +24,53 @@ skills/
 │   ├── mcp-connect/              # Conexión MCP TradingView (Fase 1)
 │   ├── chart-analysis/           # Análisis técnico de chart
 │   ├── replay-practice/          # Modo replay TradingView
-│   └── multi-symbol-scan/        # Escáner multi-símbolo
-├── replica/
-│   ├── replica-recon/            # Ingeniería inversa de la app objetivo
-│   ├── replica-architect/        # Stack, esquema de BD y API
-│   ├── replica-design/           # Design system como tokens
-│   ├── replica-build/            # Reconstrucción pantalla a pantalla
-│   ├── replica-backend/          # Auth, base de datos, pagos
-│   ├── replica-test/             # Plan de pruebas y specs Playwright
-│   ├── replica-diff/             # Parity score vs el original
-│   ├── replica-entrepreneur/     # Reseñas reales → fixes y posicionamiento
-│   ├── replica-brand/            # Nombre, identidad y sweep anti-copias
-│   ├── replica-launch/           # Landing, pricing y store listing
-│   ├── replica-deploy/           # Preflight y despliegue a tu dominio
-│   ├── tests/                    # Tests de las herramientas Python
-│   └── LICENSE                   # MIT — crédito: Jake Schincariol
-├── toolkits/
-│   └── ecc/                      # ECC "Everything Claude Code": 63 agentes, 249 skills, AgentShield
+│   ├── multi-symbol-scan/        # Escáner multi-símbolo
+│   └── strategy-report/          # Informes de estrategia
+├── desarrollo/                   # Negocio pyme (antes: development)
+│   ├── propuesta-pyme/           # Propuestas legales y comerciales para pymes
+│   ├── despliegue-web/           # Deploy, dominio, SSL y rollback
+│   ├── vision-pymes/             # Visión por computador + checklist RGPD
+│   ├── pine-script/              # Desarrollo Pine Script
+│   └── security-audit/           # Auditoría de seguridad read-only
 ├── github/
 │   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
+├── herramientas/                 # Referencias de herramientas externas
+│   └── descarga-multi-host/      # cyberdrop-dl: descargas masivas multi-host asíncronas
 ├── meta/
-│   └── finding-skills/           # Buscador de skills: skills.sh + GitHub + local, con auditoría previa
-└── development/
-    ├── pine-script/              # Desarrollo Pine Script
-    ├── despliegue-web/           # Deploy, dominio, SSL y rollback para webs de clientes
-    ├── vision-pymes/             # Visión por computador para pymes (supervision) + checklist RGPD
-    └── security-audit/           # Auditoría de seguridad read-only
+│   └── finding-skills/           # Buscador de skills: skills.sh + GitHub + local
+├── replica/                      # Pack MIT de clonado de apps (11 skills encadenadas)
+│   └── ...                       # recon → architect → … → deploy (crédito: Jake Schincariol)
+├── toolkits/
+│   └── ecc/                      # ECC "Everything Claude Code": 63 agentes, 249 skills
+```
+
+Junto a `skills/`, en la raíz del repo:
+
+```
+plantillas/                        # Plantilla para skills nuevas
+pipelines/                         # Cadenas de skills para procesos completos
+tests/validar_skills.py            # Validador de forma, idioma y registro
+registry.json                      # Manifiesto machine-readable (generado)
+.github/workflows/validar-skills.yml  # CI: valida idioma y forma en cada push
+```
+
+## Gobernanza y normas
+
+Este repositorio se gobierna con tres documentos obligatorios:
+
+| Documento | Qué garantiza |
+|---|---|
+| [NORMA_IDIOMA.md](NORMA_IDIOMA.md) | Español primero + mini-EN en todo el contenido |
+| [GOBERNANZA.md](GOBERNANZA.md) | Cómo añadir, versionar y retirar skills |
+| [AGENTS.md](AGENTS.md) | Reglas que todo agente lee en cada sesión |
+
+Cada skill tiene frontmatter con `name`, `version`, `estado` (beta/estable/deprecada)
+y `description` con disparadores en [ES] y [EN]. El manifiesto machine-readable es
+`registry.json` (generado, no editar a mano):
+
+```bash
+python tests/validar_skills.py                      # validar (CI rojo si hay errores)
+python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 ```
 
 ## Replica Skill — clona cualquier app con IA (MIT)

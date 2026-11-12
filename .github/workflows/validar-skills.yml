@@ -1,0 +1,36 @@
+# CI del repositorio: valida forma, idioma y registro de skills.
+# [EN] Repository CI: validates form, language and registry of skills.
+name: validar-skills
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "tests/**", "registry.json"]
+  pull_request:
+    paths: ["skills/**", "tests/**", "registry.json"]
+  workflow_dispatch:
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar skills (errores = CI rojo)
+        run: python tests/validar_skills.py --solo-errors
+
+      - name: Verificar que registry.json está al día
+        run: |
+          python tests/validar_skills.py --generar-registry --solo-errors
+          git diff --exit-code registry.json || {
+            echo "ERROR: registry.json desactualizado. Ejecuta:";
+            echo "  python tests/validar_skills.py --generar-registry";
+            echo "y sube el resultado.";
+            exit 1;
+          }
