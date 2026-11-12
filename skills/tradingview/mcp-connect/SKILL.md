@@ -1,6 +1,16 @@
 ---
-name: tradingview-mcp-connect
-description: Conectividad MCP con TradingView Desktop (Fase 1). Lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas, cajas), indicadores, dibujos, alertas y replay. Sin ejecución de órdenes.
+name: mcp-connect
+version: 0.1.0
+estado: beta
+categoria: tradingview
+description: |
+  [ES] Conectividad MCP con TradingView Desktop (Fase 1): lectura de chart, quotes,
+       OHLCV, gráficos Pine (líneas, etiquetas, tablas), control del chart y capturas.
+       Usar para comprobar la conexión, leer el estado del chart o sacar datos de
+       TradingView. Disparadores: conectar tradingview, leer chart, quotes, ohlcv,
+       pine lines, estado del chart.
+  [EN] MCP connectivity with TradingView Desktop: chart reading, quotes, OHLCV,
+       Pine drawings, chart control and screenshots. Triggers: connect tradingview.
 ---
 
 # TradingView MCP — Conexión (Fase 1)

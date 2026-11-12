@@ -1,6 +1,15 @@
 ---
-name: tradingview-multi-symbol-scan
-description: Scan multiple symbols for setups, patterns, or strategy performance. Use when comparing across instruments or screening for opportunities.
+name: multi-symbol-scan
+version: 0.1.0
+estado: beta
+categoria: tradingview
+description: |
+  [ES] Escanea varios símbolos buscando configuraciones, patrones o rendimiento de
+       estrategias. Usar para comparar entre instrumentos, escanear una watchlist o
+       buscar operaciones válidas en varios mercados a la vez. Disparadores: escanear
+       watchlist, multi-símbolo, comparar símbolos, buscar setups.
+  [EN] Scans multiple symbols for setups, patterns or strategy performance. Use when
+       comparing across instruments. Triggers: multi-symbol scan, watchlist.
 ---
 
 # Multi-Symbol Scanner

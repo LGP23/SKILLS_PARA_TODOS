@@ -1,6 +1,16 @@
 ---
-name: tradingview-strategy-report
-description: Generate a comprehensive strategy performance report — metrics, trade analysis, equity curve, and recommendations. Use after backtesting a Pine Script strategy.
+name: strategy-report
+version: 0.1.0
+estado: beta
+categoria: tradingview
+description: |
+  [ES] Genera un informe completo de rendimiento de estrategia: métricas, análisis de
+       operaciones, curva de equidad y recomendaciones accionables a partir del
+       Strategy Tester. Usar al terminar un backtest o para comparar estrategias.
+       Disparadores: informe de estrategia, métricas de backtesting, curva de equidad,
+       strategy tester.
+  [EN] Generates a comprehensive strategy performance report from the Strategy
+       Tester: metrics, trade analysis, equity curve and recommendations.
 ---
 
 # Strategy Performance Report

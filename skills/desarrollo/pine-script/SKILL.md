@@ -1,6 +1,15 @@
 ---
-name: development-pine-script
-description: Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis estático sin compilación.
+name: pine-script
+version: 0.1.0
+estado: beta
+categoria: desarrollo
+description: |
+  [ES] Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar
+       errores, guardar y ejecutar análisis. Usar para crear o depurar indicadores y
+       estrategias desde el agente. Disparadores: pine script, inyectar código pine,
+       compilar pine, errores de compilación, indicador tradingview.
+  [EN] Develops Pine Script in TradingView: inject code, compile, fix errors, save
+       and run analyses. Triggers: pine script, compile, tradingview indicator.
 ---
 
 # Pine Script Development

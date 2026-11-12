@@ -1,14 +1,18 @@
 ---
 name: replica-entrepreneur
-description: >-
-  Researches the app being cloned and reads what its real users say in public
-  reviews (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker
-  News, its own feature-request board), then ranks what they hate, what is
-  missing and what is unsolved, turns it into a fix plan for the clone and a
-  positioning angle you can sell. Every quote is real, verbatim and linked.
-  Use when the user says "what do people hate about X", "read the reviews",
-  "how do I make mine better", "find the gap", "what features are missing",
-  "how do I position this", "make it sellable", or after /replica-diff.
+version: 0.1.0
+estado: beta
+categoria: replica
+description: |
+  [ES] Investiga la app que se clona y lee lo que sus usuarios reales dicen en reseñas
+       públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News,
+       su propio tablero de peticiones); rankea lo que odian, lo que falta y lo que
+       está sin resolver, y lo convierte en un plan de arreglos y un ángulo de
+       posicionamiento vendible. Cada cita es real, textual y enlazada.
+       Disparadores: qué odian de X, leer las reseñas, buscar el hueco,
+       cómo posicionar esto.
+  [EN] Researches real user reviews (App Store, Play, G2, Trustpilot...) and ranks
+       complaints and gaps into a fix plan and a sellable positioning angle.
 ---
 
 # replica-entrepreneur

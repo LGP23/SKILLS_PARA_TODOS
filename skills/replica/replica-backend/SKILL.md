@@ -1,12 +1,16 @@
 ---
 name: replica-backend
-description: >-
-  Builds the backend of an app clone: auth, database migrations and access
-  rules, payments with Stripe, email, background jobs and third-party
-  integrations through official APIs only, plus a security checklist. Use when
-  the user says "add login", "set up auth", "wire up the database", "add
-  payments", "connect Stripe", "add Google Calendar", "send emails",
-  "backend for my clone", or when /replica-build is running on fake data.
+version: 0.1.0
+estado: beta
+categoria: replica
+description: |
+  [ES] Construye el backend del clon: auth, migraciones de base de datos y reglas de
+       acceso, pagos con Stripe, correo, trabajos en segundo plano e integraciones de
+       terceros solo a través de APIs oficiales, más checklist de seguridad.
+       Disparadores: añadir login, configurar auth, conectar la base de datos,
+       pagos con Stripe, backend del clon.
+  [EN] Builds the clone backend: auth, database migrations and access rules, Stripe
+       payments, email, background jobs and third-party integrations.
 ---
 
 # replica-backend

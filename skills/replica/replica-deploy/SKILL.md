@@ -1,13 +1,18 @@
 ---
 name: replica-deploy
-description: >-
-  Ships an app clone live on the user's own domain: a preflight gate (tests
-  green, parity must-haves done, rebrand sweep clean, listing linted, legal
-  pages up), production database and env vars, the host, DNS records for the
-  domain and for email, Stripe live mode, OAuth redirects, monitoring, and
-  mobile builds to TestFlight and Play. Use when the user says "deploy it",
-  "ship it", "put it live", "connect my domain", "go to production",
-  "publish the app", or after /replica-launch.
+version: 0.1.0
+estado: beta
+categoria: replica
+description: |
+  [ES] Publica el clon en vivo en tu propio dominio: puerta de preflight (tests en
+       verde, paridad mínima completada, barrido de rebranding limpio, listado
+       revisado, páginas legales arriba), base de datos y variables de entorno de
+       producción, host, DNS del dominio y del correo, Stripe en modo live,
+       redirecciones OAuth, monitorización, y builds móviles a TestFlight y Play.
+       Disparadores: desplegar, publicar la app, conectar mi dominio,
+       ir a producción, subir a las tiendas.
+  [EN] Ships the clone live on your own domain: preflight gate, production database,
+       host, DNS, Stripe live mode, OAuth redirects, monitoring, mobile builds.
 ---
 
 # replica-deploy

@@ -1,6 +1,15 @@
 ---
-name: tradingview-replay-practice
-description: Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar estado.
+name: replay-practice
+version: 0.1.0
+estado: beta
+categoria: tradingview
+description: |
+  [ES] Modo replay de TradingView para practicar trading bar a bar: iniciar replay,
+       avanzar barras, ejecutar operaciones simuladas y revisar resultados sin riesgo.
+       Usar para entrenar decisiones en datos históricos.
+       Disparadores: replay, practicar bar a bar, simular operaciones, entrenar trading.
+  [EN] TradingView replay mode for bar-by-bar trading practice: start replay, step
+       bars, place simulated trades. Triggers: replay, practice.
 ---
 
 # TradingView Replay Practice

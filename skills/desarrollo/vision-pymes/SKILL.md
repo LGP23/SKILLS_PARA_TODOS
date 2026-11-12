@@ -1,6 +1,17 @@
 ---
-name: development-vision-pymes
-description: Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requisitos de hardware honestos y checklist legal RGPD/AEPD para cámaras en comercio. Usar cuando una pyme pregunte por contar personas, medir aforo, analizar afluencia, o cualquier idea con cámaras.
+name: vision-pymes
+version: 0.1.0
+estado: beta
+categoria: desarrollo
+description: |
+  [ES] Diseña servicios de visión por computador para pymes con el stack abierto
+       (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de
+       cola, aparcamiento — con receta mínima, requisitos de hardware honestos y
+       checklist legal RGPD/AEPD. Usar cuando una pyme pregunte por contar personas,
+       medir aforo o cualquier idea con cámaras. Disparadores: contar personas,
+       aforo, cámaras, visión por computador, detección.
+  [EN] Designs computer-vision services for SMEs with the open stack (supervision +
+       YOLO) plus an honest hardware recipe and GDPR checklist. Triggers: people counting.
 ---
 
 # Visión por computador para pymes

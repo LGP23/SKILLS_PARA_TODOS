@@ -1,6 +1,15 @@
 ---
-name: tradingview-chart-analysis
-description: Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar.
+name: chart-analysis
+version: 0.1.0
+estado: beta
+categoria: tradingview
+description: |
+  [ES] Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir
+       indicadores, navegar a fechas clave, anotar, capturar y reportar. Usar cuando
+       se pida analizar un gráfico, leer indicadores o preparar un informe de chart.
+       Disparadores: analizar chart, análisis técnico, indicadores, gráfico tradingview.
+  [EN] Technical chart analysis on TradingView: symbol/timeframe setup, indicators,
+       key dates, annotations, screenshots and reports. Triggers: chart analysis.
 ---
 
 # Chart Analysis Workflow

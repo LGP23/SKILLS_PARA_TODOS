@@ -1,6 +1,17 @@
 ---
-name: ecc-toolkit
-description: ECC "Everything Claude Code" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración. Usar cuando el usuario quiera instalar o configurar ECC, pida "un equipo de ingeniería de IA", use /ecc:plan, revisiones con agentes especializados, o escaneo de seguridad AgentShield.
+name: ecc
+version: 0.1.0
+estado: beta
+categoria: toolkits
+description: |
+  [ES] ECC "Everything Claude Code" (affaan-m/ECC) — kit MIT con 63 agentes y 249
+       skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield
+       para red team de tu propia configuración. Usar cuando el usuario quiera
+       instalar o configurar ECC, pida "un equipo de ingeniería de IA", use
+       revisiones con agentes especializados o escaneo de seguridad AgentShield.
+       Disparadores: ECC, equipo de ingeniería de IA, instalar ECC, AgentShield.
+  [EN] ECC "Everything Claude Code" kit (MIT): 63 agents and 249 skills for Claude
+       Code plus AgentShield red team. Triggers: ECC, AI engineering team.
 ---
 
 # ECC — Everything Claude Code

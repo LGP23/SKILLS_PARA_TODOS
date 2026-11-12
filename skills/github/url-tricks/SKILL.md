@@ -1,6 +1,17 @@
 ---
-name: github-url-tricks
-description: Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio — gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en un texto para LLMs, con API), gitreverse.com (prompt para reconstruir el proyecto desde cero) y gitmcp.io (conector MCP del repo). Usar cuando el usuario comparta un repo de GitHub y quiera analizarlo, diagramarlo, convertirlo en prompt o conectarlo a Claude u otro agente.
+name: url-tricks
+version: 0.1.0
+estado: beta
+categoria: github
+description: |
+  [ES] Trucos de URL de GitHub — transforma cualquier repo público cambiando el
+       dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero
+       en texto para LLMs), gitreverse.com (prompt para reconstruir el proyecto) y
+       gitmcp.io (conector MCP). Usar cuando se comparta un repo de GitHub y se
+       quiera analizarlo, diagramarlo o convertirlo en prompt. Disparadores: gitdiagram,
+       gitingest, gitmcp, diagramar repo, repo a prompt.
+  [EN] GitHub URL tricks — transform any public repo by swapping the domain:
+       gitdiagram, gitingest, gitreverse, gitmcp.
 ---
 
 # GitHub URL Tricks

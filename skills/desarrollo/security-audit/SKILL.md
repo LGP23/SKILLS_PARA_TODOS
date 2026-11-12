@@ -1,6 +1,15 @@
 ---
-name: development-security-audit
-description: Auditoría de seguridad read-only para proyectos TradingView MCP. Ejecutar security-audit.ps1 y verificar exit 0.
+name: security-audit
+version: 0.1.0
+estado: beta
+categoria: desarrollo
+description: |
+  [ES] Auditoría de seguridad de solo lectura para proyectos TradingView MCP:
+       ejecuta security-audit.ps1 y verifica el código de salida. Usar antes de
+       conectar automatizaciones a sistemas de clientes.
+       Disparadores: auditoría de seguridad, revisar vulnerabilidades, proyecto mcp.
+  [EN] Read-only security audit for TradingView MCP projects: run security-audit.ps1
+       and verify exit code. Triggers: security audit, vulnerabilities.
 ---
 
 # Security Audit

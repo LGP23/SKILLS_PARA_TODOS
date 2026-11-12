@@ -1,6 +1,17 @@
 ---
-name: meta-finding-skills
-description: Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local. Propone un top 2-3, audita el repo antes de instalar y solo instala con aprobación humana. Usar cuando el usuario busque una skill, pregunte "¿existe una skill para...?" o quiera ampliar el arsenal.
+name: finding-skills
+version: 0.1.0
+estado: beta
+categoria: meta
+description: |
+  [ES] Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio
+       de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo
+       local. Propone un top 2-3, audita el repo antes de instalar y solo instala con
+       aprobación humana. Usar cuando el usuario busque una skill o quiera ampliar
+       el arsenal. Disparadores: buscar skill, ¿existe una skill para...?,
+       ampliar el arsenal, instalar skill.
+  [EN] Finds the best skill for any task via skills.sh, GitHub and the local catalog;
+       audits before installing. Triggers: find a skill.
 ---
 
 # Finding Skills

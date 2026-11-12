@@ -1,6 +1,17 @@
 ---
-name: development-despliegue-web
-description: Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler), dominio, DNS y SSL, con verificación post-deploy y rollback seguro. Usar cuando el usuario quiera publicar, actualizar o poner en producción una web, conectar un dominio, o arreglar un deploy roto.
+name: despliegue-web
+version: 0.1.0
+estado: beta
+categoria: desarrollo
+description: |
+  [ES] Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node
+       (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y
+       rollback seguro. Usar cuando el usuario quiera publicar, actualizar o poner
+       en producción una web, conectar un dominio o arreglar un despliegue roto.
+       Disparadores: desplegar web, publicar web, conectar dominio, DNS y SSL,
+       despliegue roto, rollback.
+  [EN] Deploys and operates SME client websites (static or Node): domain, DNS, SSL,
+       post-deploy verification and safe rollback. Triggers: deploy website, domain.
 ---
 
 # Despliegue Web para clientes

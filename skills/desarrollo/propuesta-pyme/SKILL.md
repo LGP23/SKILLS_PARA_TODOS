@@ -1,8 +1,17 @@
 ---
-name: development-propuesta-pyme
-description: Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, ENS, Kit Digital) y disclaimers correctos. Usar cuando un cliente o pyme pida una propuesta, presupuesto, plan de proyecto web/digital, o pregunte qué leyes le aplican a su proyecto.
-metadata:
-  version: 1.0.0
+name: propuesta-pyme
+version: 0.1.0
+estado: beta
+categoria: desarrollo
+description: |
+  [ES] Prepara propuestas profesionales para pymes españolas — de la primera reunión
+       al documento firmable — con el mapa de obligaciones legales verificadas en vivo
+       (LSSI, RGPD/LOPDGDD, AI Act, NIS2, ENS, Kit Digital) y disclaimers correctos.
+       Usar cuando un cliente pyme pida una propuesta, presupuesto o plan de proyecto,
+       o pregunte qué leyes le aplican. Disparadores: propuesta, presupuesto,
+       plan de proyecto web, qué leyes me aplican.
+  [EN] Prepares professional proposals for Spanish SMEs with a live-verified legal
+       obligations map (LSSI, GDPR, AI Act, NIS2, ENS). Triggers: proposal, quote.
 ---
 
 # Propuesta Pyme España

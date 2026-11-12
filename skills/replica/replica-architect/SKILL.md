@@ -1,13 +1,17 @@
 ---
 name: replica-architect
-description: >-
-  Plans the stack, database schema and API for an app clone, from the recon
-  map replica-recon wrote. Picks boring, managed tech, turns the inferred data
-  model into real SQL with indexes and access rules, lists every route by
-  flow, and orders the build as a thin vertical slice first. Use when the user
-  says "plan the clone", "what stack should I use", "design the database",
-  "write the schema", "plan the API", "architecture for my version of X", or
-  after /replica-recon finishes.
+version: 0.1.0
+estado: beta
+categoria: replica
+description: |
+  [ES] Planifica el stack, el esquema de base de datos y la API del clon a partir del
+       mapa de reconocimiento: elige tecnología aburrida y gestionada, convierte el
+       modelo de datos en SQL real con índices y reglas de acceso, lista todas las
+       rutas por flujo y ordena la construcción empezando por un corte vertical fino.
+       Usar tras /replica-recon. Disparadores: planificar el clon, qué stack usar,
+       diseñar la base de datos, arquitectura del clon.
+  [EN] Plans the stack, database schema and API for the clone from the recon map;
+       boring managed tech, real SQL, routes by flow, thin vertical slice first.
 ---
 
 # replica-architect

@@ -73,6 +73,44 @@ python tests/validar_skills.py                      # validar (CI rojo si hay er
 python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 ```
 
+## Catálogo de skills propias (31)
+
+| Skill | Categoría | Versión | Estado | Qué hace |
+|---|---|---|---|---|
+| analisis-dependencias | desarrollo | 0.1.0 | beta | Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras |
+| despliegue-web | desarrollo | 0.1.0 | beta | Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro |
+| informe-seguridad-cliente | desarrollo | 0.1.0 | beta | Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso |
+| pine-script | desarrollo | 0.1.0 | beta | Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis |
+| playwright-web-testing | desarrollo | 0.1.0 | beta | Crear, depurar y mejorar tests end-to-end de navegador con Playwright: validar una app desplegada, reproducir un bug de interfaz, rellenar formularios, capturar pantallas y grabar sesiones de nav |
+| propuesta-pyme | desarrollo | 0.1.0 | beta | Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, EN |
+| security-audit | desarrollo | 0.1.0 | beta | Auditoría de seguridad de solo lectura para proyectos TradingView MCP: ejecuta security-audit.ps1 y verifica el código de salida |
+| vision-pymes | desarrollo | 0.1.0 | beta | Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi |
+| url-tricks | github | 0.1.0 | beta | Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt |
+| descarga-multi-host | herramientas | 0.1.0 | beta | Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI |
+| auditoria-repo-github | meta | 0.1.0 | beta | Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas |
+| finding-skills | meta | 0.1.0 | beta | Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local |
+| revision-automatizacion | meta | 0.1.0 | beta | Revisa flujos de automatización, scripts, APIs, GitHub Actions y agentes de IA antes de conectarlos a sistemas o datos de clientes: seguridad, trazabilidad, reversibilidad |
+| replica-architect | replica | 0.1.0 | beta | Planifica el stack, el esquema de base de datos y la API del clon a partir del mapa de reconocimiento: elige tecnología aburrida y gestionada, convierte el modelo de datos en SQL real con índices |
+| replica-backend | replica | 0.1.0 | beta | Construye el backend del clon: auth, migraciones de base de datos y reglas de acceso, pagos con Stripe, correo, trabajos en segundo plano e integraciones de terceros solo a través de APIs oficial |
+| replica-brand | replica | 0.1.0 | beta | Nombra y rebrandea el clon para que sea del usuario: candidatos de nombre con comprobación de marca, dominio, store y handles que hay que ejecutar; nueva paleta con control de contraste; brief de |
+| replica-build | replica | 0.1.0 | beta | Reconstruye la app pantalla a pantalla desde el mapa de reconocimiento: primero el esqueleto, después el flujo principal como corte vertical, luego cada pantalla con todos sus estados, marcando l |
+| replica-deploy | replica | 0.1.0 | beta | Publica el clon en vivo en tu propio dominio: puerta de preflight (tests en verde, paridad mínima completada, barrido de rebranding limpio, listado revisado, páginas legales arriba), base de dato |
+| replica-design | replica | 0.1.0 | beta | Reconstruye el sistema de diseño del clon: roles de color, escala tipográfica, espaciado, radios, sombras y cada componente con sus estados, como tokens de diseño más especificaciones, con activo |
+| replica-diff | replica | 0.1.0 | beta | Compara el clon contra el original: puntuación de paridad de funcionalidades ponderada (imprescindible / debería / podría) con la lista de faltantes en orden de construcción, más un diff de captu |
+| replica-entrepreneur | replica | 0.1.0 | beta | Investiga la app que se clona y lee lo que sus usuarios reales dicen en reseñas públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, su propio tablero de peticiones); |
+| replica-launch | replica | 0.1.0 | beta | Escribe el lanzamiento del clon: la landing construida sobre el ángulo de posicionamiento, el precio fijado contra el precio público del original y las quejas de sus usuarios, y los listados de A |
+| replica-recon | replica | 0.1.0 | beta | Ingeniería inversa de cualquier app para producir un mapa de reconocimiento: inventario de pantallas, flujos de usuario, lista de componentes, modelo de datos inferido y matriz de funcionalidades |
+| replica-test | replica | 0.1.0 | beta | Hace clic en cada flujo del clon y lo prueba buscando bugs: plan de pruebas generado desde los flujos con caminos felices y casos límite, tests Playwright end-to-end donde se pueda, recorrido man |
+| ecc | toolkits | 0.1.0 | beta | ECC "Everything Claude Code" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración |
+| chart-analysis | tradingview | 0.1.0 | beta | Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar |
+| mcp-connect | tradingview | 0.1.0 | beta | Conectividad MCP con TradingView Desktop (Fase 1): lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas), control del chart y capturas |
+| multi-symbol-scan | tradingview | 0.1.0 | beta | Escanea varios símbolos buscando configuraciones, patrones o rendimiento de estrategias |
+| pinescript-trading-bot | tradingview | 0.1.0 | beta | Especialista en Pine Script v6 para TradingView: indicadores, estrategias, alertas, backtesting, gestión de riesgo y detección de repintado |
+| replay-practice | tradingview | 0.1.0 | beta | Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar resultados sin riesgo |
+| strategy-report | tradingview | 0.1.0 | beta | Genera un informe completo de rendimiento de estrategia: métricas, análisis de operaciones, curva de equidad y recomendaciones accionables a partir del Strategy Tester |
+
+> Catálogo derivado de `registry.json` (generado por el validador). Para regenerar: `python tests/validar_skills.py --generar-registry`.
+
 ## Replica Skill — clona cualquier app con IA (MIT)
 
 Incluimos las 11 skills de [Jakeschincariol/replica-skill](https://github.com/Jakeschincariol/replica-skill) — crédito a su autor, Jake Schincariol ([opusjake.ai](https://opusjake.ai)), licencia MIT.

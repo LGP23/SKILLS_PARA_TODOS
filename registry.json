@@ -12,44 +12,12 @@
       "description": "[ES] Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras. Antes de instalar, actualizar, desplegar o entregar a un cliente. Disparado"
     },
     {
-      "name": "development-despliegue-web",
+      "name": "despliegue-web",
       "ruta": "skills/desarrollo/despliegue-web",
       "categoria": "desarrollo",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": "Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler), dominio, DNS y SSL, con verificación post-deploy y rollback seguro. Usar cuando el usuario quiera publi"
-    },
-    {
-      "name": "development-pine-script",
-      "ruta": "skills/desarrollo/pine-script",
-      "categoria": "desarrollo",
-      "version": "0.0.0",
-      "estado": "beta",
-      "description": "Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis estático sin compilación."
-    },
-    {
-      "name": "development-propuesta-pyme",
-      "ruta": "skills/desarrollo/propuesta-pyme",
-      "categoria": "desarrollo",
-      "version": "0.0.0",
-      "estado": "beta",
-      "description": "Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, ENS, Ki"
-    },
-    {
-      "name": "development-security-audit",
-      "ruta": "skills/desarrollo/security-audit",
-      "categoria": "desarrollo",
-      "version": "0.0.0",
-      "estado": "beta",
-      "description": "Auditoría de seguridad read-only para proyectos TradingView MCP. Ejecutar security-audit.ps1 y verificar exit 0."
-    },
-    {
-      "name": "development-vision-pymes",
-      "ruta": "skills/desarrollo/vision-pymes",
-      "categoria": "desarrollo",
-      "version": "0.0.0",
-      "estado": "beta",
-      "description": "Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requisitos"
+      "description": "[ES] Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro. Usar cuando el usuario qu"
     },
     {
       "name": "informe-seguridad-cliente",
@@ -60,6 +28,14 @@
       "description": "[ES] Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso. Usar cuando ya exista "
     },
     {
+      "name": "pine-script",
+      "ruta": "skills/desarrollo/pine-script",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis. Usar para crear o depurar indicadores y estrategias desde el agente. Disparadore"
+    },
+    {
       "name": "playwright-web-testing",
       "ruta": "skills/desarrollo/playwright-web-testing",
       "categoria": "desarrollo",
@@ -68,12 +44,36 @@
       "description": "[ES] Crear, depurar y mejorar tests end-to-end de navegador con Playwright: validar una app desplegada, reproducir un bug de interfaz, rellenar formularios, capturar pantallas y grabar sesiones de nav"
     },
     {
-      "name": "github-url-tricks",
+      "name": "propuesta-pyme",
+      "ruta": "skills/desarrollo/propuesta-pyme",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, EN"
+    },
+    {
+      "name": "security-audit",
+      "ruta": "skills/desarrollo/security-audit",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Auditoría de seguridad de solo lectura para proyectos TradingView MCP: ejecuta security-audit.ps1 y verifica el código de salida. Usar antes de conectar automatizaciones a sistemas de clientes. D"
+    },
+    {
+      "name": "vision-pymes",
+      "ruta": "skills/desarrollo/vision-pymes",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi"
+    },
+    {
+      "name": "url-tricks",
       "ruta": "skills/github/url-tricks",
       "categoria": "github",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": "Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio — gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en un texto para LLMs, con API), gitreverse.com"
+      "description": "[ES] Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt"
     },
     {
       "name": "descarga-multi-host",
@@ -92,12 +92,12 @@
       "description": "[ES] Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas. Disparadores: auditar repo antes de usa"
     },
     {
-      "name": "meta-finding-skills",
+      "name": "finding-skills",
       "ruta": "skills/meta/finding-skills",
       "categoria": "meta",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": "Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local. Propone un top 2-3, audita el repo a"
+      "description": "[ES] Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local. Propone un top 2-3, audita el r"
     },
     {
       "name": "revision-automatizacion",
@@ -111,97 +111,121 @@
       "name": "replica-architect",
       "ruta": "skills/replica/replica-architect",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Planifica el stack, el esquema de base de datos y la API del clon a partir del mapa de reconocimiento: elige tecnología aburrida y gestionada, convierte el modelo de datos en SQL real con índices"
     },
     {
       "name": "replica-backend",
       "ruta": "skills/replica/replica-backend",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Construye el backend del clon: auth, migraciones de base de datos y reglas de acceso, pagos con Stripe, correo, trabajos en segundo plano e integraciones de terceros solo a través de APIs oficial"
     },
     {
       "name": "replica-brand",
       "ruta": "skills/replica/replica-brand",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Nombra y rebrandea el clon para que sea del usuario: candidatos de nombre con comprobación de marca, dominio, store y handles que hay que ejecutar; nueva paleta con control de contraste; brief de"
     },
     {
       "name": "replica-build",
       "ruta": "skills/replica/replica-build",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Reconstruye la app pantalla a pantalla desde el mapa de reconocimiento: primero el esqueleto, después el flujo principal como corte vertical, luego cada pantalla con todos sus estados, marcando l"
     },
     {
       "name": "replica-deploy",
       "ruta": "skills/replica/replica-deploy",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Publica el clon en vivo en tu propio dominio: puerta de preflight (tests en verde, paridad mínima completada, barrido de rebranding limpio, listado revisado, páginas legales arriba), base de dato"
     },
     {
       "name": "replica-design",
       "ruta": "skills/replica/replica-design",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Reconstruye el sistema de diseño del clon: roles de color, escala tipográfica, espaciado, radios, sombras y cada componente con sus estados, como tokens de diseño más especificaciones, con activo"
     },
     {
       "name": "replica-diff",
       "ruta": "skills/replica/replica-diff",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Compara el clon contra el original: puntuación de paridad de funcionalidades ponderada (imprescindible / debería / podría) con la lista de faltantes en orden de construcción, más un diff de captu"
     },
     {
       "name": "replica-entrepreneur",
       "ruta": "skills/replica/replica-entrepreneur",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Investiga la app que se clona y lee lo que sus usuarios reales dicen en reseñas públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, su propio tablero de peticiones); "
     },
     {
       "name": "replica-launch",
       "ruta": "skills/replica/replica-launch",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Escribe el lanzamiento del clon: la landing construida sobre el ángulo de posicionamiento, el precio fijado contra el precio público del original y las quejas de sus usuarios, y los listados de A"
     },
     {
       "name": "replica-recon",
       "ruta": "skills/replica/replica-recon",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Ingeniería inversa de cualquier app para producir un mapa de reconocimiento: inventario de pantallas, flujos de usuario, lista de componentes, modelo de datos inferido y matriz de funcionalidades"
     },
     {
       "name": "replica-test",
       "ruta": "skills/replica/replica-test",
       "categoria": "replica",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": ">-"
+      "description": "[ES] Hace clic en cada flujo del clon y lo prueba buscando bugs: plan de pruebas generado desde los flujos con caminos felices y casos límite, tests Playwright end-to-end donde se pueda, recorrido man"
     },
     {
-      "name": "ecc-toolkit",
+      "name": "ecc",
       "ruta": "skills/toolkits/ecc",
       "categoria": "toolkits",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": "ECC \"Everything Claude Code\" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración. Usar "
+      "description": "[ES] ECC \"Everything Claude Code\" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración. "
+    },
+    {
+      "name": "chart-analysis",
+      "ruta": "skills/tradingview/chart-analysis",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar. Usar cuando se pida analizar un gráfico, leer indi"
+    },
+    {
+      "name": "mcp-connect",
+      "ruta": "skills/tradingview/mcp-connect",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Conectividad MCP con TradingView Desktop (Fase 1): lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas), control del chart y capturas. Usar para comprobar la conexión, leer "
+    },
+    {
+      "name": "multi-symbol-scan",
+      "ruta": "skills/tradingview/multi-symbol-scan",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Escanea varios símbolos buscando configuraciones, patrones o rendimiento de estrategias. Usar para comparar entre instrumentos, escanear una watchlist o buscar operaciones válidas en varios merca"
     },
     {
       "name": "pinescript-trading-bot",
@@ -212,44 +236,20 @@
       "description": "[ES] Especialista en Pine Script v6 para TradingView: indicadores, estrategias, alertas, backtesting, gestión de riesgo y detección de repintado. Usar para escribir, revisar o validar scripts antes de"
     },
     {
-      "name": "tradingview-chart-analysis",
-      "ruta": "skills/tradingview/chart-analysis",
-      "categoria": "tradingview",
-      "version": "0.0.0",
-      "estado": "beta",
-      "description": "Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar."
-    },
-    {
-      "name": "tradingview-mcp-connect",
-      "ruta": "skills/tradingview/mcp-connect",
-      "categoria": "tradingview",
-      "version": "0.0.0",
-      "estado": "beta",
-      "description": "Conectividad MCP con TradingView Desktop (Fase 1). Lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas, cajas), indicadores, dibujos, alertas y replay. Sin ejecución de órdenes."
-    },
-    {
-      "name": "tradingview-multi-symbol-scan",
-      "ruta": "skills/tradingview/multi-symbol-scan",
-      "categoria": "tradingview",
-      "version": "0.0.0",
-      "estado": "beta",
-      "description": "Scan multiple symbols for setups, patterns, or strategy performance. Use when comparing across instruments or screening for opportunities."
-    },
-    {
-      "name": "tradingview-replay-practice",
+      "name": "replay-practice",
       "ruta": "skills/tradingview/replay-practice",
       "categoria": "tradingview",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": "Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar estado."
+      "description": "[ES] Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar resultados sin riesgo. Usar para entrenar decisiones en datos"
     },
     {
-      "name": "tradingview-strategy-report",
+      "name": "strategy-report",
       "ruta": "skills/tradingview/strategy-report",
       "categoria": "tradingview",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "estado": "beta",
-      "description": "Generate a comprehensive strategy performance report — metrics, trade analysis, equity curve, and recommendations. Use after backtesting a Pine Script strategy."
+      "description": "[ES] Genera un informe completo de rendimiento de estrategia: métricas, análisis de operaciones, curva de equidad y recomendaciones accionables a partir del Strategy Tester. Usar al terminar un backte"
     }
   ]
 }
