@@ -26,6 +26,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DIR_SKILLS = RAIZ / "skills"
+DIR_PIPELINES = RAIZ / "pipelines"
 REGISTRY = RAIZ / "registry.json"
 
 CATEGORIAS_VALIDAS = {
@@ -123,6 +124,37 @@ def validar_skill(md: Path, errores: list[str], avisos: list[str]) -> dict | Non
     return ficha
 
 
+def validar_pipelines(nombres_skills: set[str], errores: list[str], avisos: list[str]) -> None:
+    """Valida pipelines/*.json: esquema y eslabones que existan en el registro."""
+    if not DIR_PIPELINES.is_dir():
+        return
+    for pj in sorted(DIR_PIPELINES.glob("*.json")):
+        try:
+            datos = json.loads(pj.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            errores.append(f"{pj}: JSON inválido ({e})")
+            continue
+        for clave in ("schema", "nombre", "descripcion", "disparadores", "eslabones"):
+            if clave not in datos:
+                errores.append(f"{pj}: falta la clave '{clave}'")
+        eslabones = datos.get("eslabones", [])
+        if not isinstance(eslabones, list) or not eslabones:
+            errores.append(f"{pj}: 'eslabones' debe ser una lista no vacía")
+            continue
+        pasos = [e.get("paso") for e in eslabones]
+        if pasos != list(range(1, len(eslabones) + 1)):
+            errores.append(f"{pj}: los pasos deben ser consecutivos empezando en 1")
+        for e in eslabones:
+            skill = e.get("skill", "")
+            if skill not in nombres_skills:
+                errores.append(f"{pj}: eslabón {e.get('paso')} usa la skill '{skill}' que no está en registry.json")
+            for clave in ("entrada", "salida"):
+                if not e.get(clave):
+                    errores.append(f"{pj}: eslabón {e.get('paso')} sin '{clave}'")
+            if "opcional" not in e:
+                avisos.append(f"{pj}: eslabón {e.get('paso')} sin 'opcional' (se asume obligatorio)")
+
+
 def recolectar_skills() -> list[Path]:
     if not DIR_SKILLS.is_dir():
         return []
@@ -161,6 +193,8 @@ def main() -> int:
         ficha = validar_skill(md, errores, avisos)
         if ficha:
             fichas.append(ficha)
+
+    validar_pipelines({f["name"] for f in fichas}, errores, avisos)
 
     if args.generar_registry and not errores:
         generar_registry(fichas)

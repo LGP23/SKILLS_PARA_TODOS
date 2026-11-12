@@ -73,7 +73,9 @@ python tests/validar_skills.py                      # validar (CI rojo si hay er
 python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 ```
 
-## Catálogo de skills propias (31)
+
+
+## Catálogo de skills propias (32)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
@@ -89,6 +91,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | descarga-multi-host | herramientas | 0.1.0 | beta | Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI |
 | auditoria-repo-github | meta | 0.1.0 | beta | Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas |
 | finding-skills | meta | 0.1.0 | beta | Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local |
+| orquestador | meta | 0.1.0 | beta | Puerta de entrada del repositorio: lee la intención del usuario, consulta registry.json y elige el pipeline (cadena de skills) que corresponde |
 | revision-automatizacion | meta | 0.1.0 | beta | Revisa flujos de automatización, scripts, APIs, GitHub Actions y agentes de IA antes de conectarlos a sistemas o datos de clientes: seguridad, trazabilidad, reversibilidad |
 | replica-architect | replica | 0.1.0 | beta | Planifica el stack, el esquema de base de datos y la API del clon a partir del mapa de reconocimiento: elige tecnología aburrida y gestionada, convierte el modelo de datos en SQL real con índices |
 | replica-backend | replica | 0.1.0 | beta | Construye el backend del clon: auth, migraciones de base de datos y reglas de acceso, pagos con Stripe, correo, trabajos en segundo plano e integraciones de terceros solo a través de APIs oficial |
@@ -109,7 +112,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | replay-practice | tradingview | 0.1.0 | beta | Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar resultados sin riesgo |
 | strategy-report | tradingview | 0.1.0 | beta | Genera un informe completo de rendimiento de estrategia: métricas, análisis de operaciones, curva de equidad y recomendaciones accionables a partir del Strategy Tester |
 
-> Catálogo derivado de `registry.json` (generado por el validador). Para regenerar: `python tests/validar_skills.py --generar-registry`.
+> Catálogo derivado de `registry.json` (generado por el validador). Para regenerar: `python tests/generar_catalogo_readme.py`.
 
 ## Replica Skill — clona cualquier app con IA (MIT)
 

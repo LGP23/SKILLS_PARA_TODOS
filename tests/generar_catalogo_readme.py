@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Inserta el catálogo de skills propias en el README, generado desde registry.json."""
+"""Regenera el catálogo de skills propias en el README desde registry.json.
+
+Idempotente: si el catálogo ya existe, lo reemplaza; no duplica secciones.
+"""
 
 import json
 import re
@@ -22,13 +25,21 @@ tabla = (
     "| Skill | Categoría | Versión | Estado | Qué hace |\n"
     "|---|---|---|---|---|\n" + "\n".join(filas) + "\n\n"
     "> Catálogo derivado de `registry.json` (generado por el validador). "
-    "Para regenerar: `python tests/validar_skills.py --generar-registry`.\n\n"
+    "Para regenerar: `python tests/generar_catalogo_readme.py`.\n\n"
 )
 
 readme = (RAIZ / "README.md").read_text(encoding="utf-8")
-marcador = "## Replica Skill — clona cualquier app con IA (MIT)"
-if marcador not in readme:
-    raise SystemExit("marcador no encontrado")
-readme = readme.replace(marcador, tabla + marcador, 1)
+patron = re.compile(r"## Catálogo de skills propias \(\d+\)\n\n.*?(?=\n## )", re.DOTALL)
+readme, eliminadas = patron.subn("", readme)
+if eliminadas == 0:
+    marcador = "## Replica Skill — clona cualquier app con IA (MIT)"
+    if marcador not in readme:
+        raise SystemExit("marcador no encontrado")
+    readme = readme.replace(marcador, tabla + marcador, 1)
+else:
+    marcador = "## Replica Skill — clona cualquier app con IA (MIT)"
+    readme = readme.replace(marcador, tabla + marcador, 1)
+
 (RAIZ / "README.md").write_text(readme, encoding="utf-8")
-print(f"Catálogo insertado: {len(filas)} skills")
+n = len(patron.findall(readme))
+print(f"Catálogo regenerado: {reg['total']} skills · secciones de catálogo en README: {n}")

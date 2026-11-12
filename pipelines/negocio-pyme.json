@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "nombre": "negocio-pyme",
+  "descripcion": {
+    "ES": "Ruta completa de un proyecto para un cliente pyme: de la primera reunión al informe de seguridad y la entrega final. Cada eslabón es una skill del registro; cada salida usa rutas de carpeta convencionadas para que el siguiente eslabón las lea sin perder contexto.",
+    "EN": "End-to-end route for an SME project: from the first meeting to the security report and final delivery."
+  },
+  "disparadores": [
+    "proceso completo para una pyme",
+    "cliente nuevo de principio a fin",
+    "pipeline negocio",
+    "qué skills uso para atender a una pyme"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "propuesta-pyme",
+      "entrada": "Brief de la reunión: necesidades, tipo de negocio y dudas legales del cliente",
+      "salida": "En el proyecto del cliente: propuesta firmable con mapa de obligaciones legales (LSSI, RGPD, AI Act, NIS2...)",
+      "opcional": false,
+      "nota": "El mapa legal caduca a los 90 días: verificar fuentes en vivo"
+    },
+    {
+      "paso": 2,
+      "skill": "analisis-dependencias",
+      "entrada": "Proyecto (o candidatas) del que se van a instalar o actualizar dependencias",
+      "salida": "Informe de vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras",
+      "opcional": true,
+      "nota": "Obligarlo siempre antes de añadir dependencias a un proyecto de cliente"
+    },
+    {
+      "paso": 3,
+      "skill": "despliegue-web",
+      "entrada": "Web construida (estática o Node) lista para producción, dominio del cliente",
+      "salida": "Web en producción con dominio, DNS y SSL verificados; guía de rollback",
+      "opcional": false
+    },
+    {
+      "paso": 4,
+      "skill": "security-audit",
+      "entrada": "Proyecto desplegado y su repositorio",
+      "salida": "Informe de auditoría de seguridad de solo lectura",
+      "opcional": false,
+      "nota": "Nunca entregar a producción sin esta pasada"
+    },
+    {
+      "paso": 5,
+      "skill": "informe-seguridad-cliente",
+      "entrada": "El informe técnico de auditoría del paso 4",
+      "salida": "Informe comercial en español claro para el cliente: riesgos, recomendaciones y siguiente paso",
+      "opcional": false
+    },
+    {
+      "paso": 6,
+      "skill": "vision-pymes",
+      "entrada": "Necesidad del cliente con cámaras: contar personas, aforo, colas, aparcamiento",
+      "salida": "Diseño del servicio: receta mínima, hardware honesto y checklist RGPD/AEPD",
+      "opcional": true,
+      "nota": "Solo si el negocio tiene cámaras; incluye requisitos legales de España"
+    }
+  ]
+}

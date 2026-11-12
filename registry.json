@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 31,
+  "total": 32,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -98,6 +98,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local. Propone un top 2-3, audita el r"
+    },
+    {
+      "name": "orquestador",
+      "ruta": "skills/meta/orquestador",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Puerta de entrada del repositorio: lee la intención del usuario, consulta registry.json y elige el pipeline (cadena de skills) que corresponde. Usar cuando el usuario pida un proceso completo de "
     },
     {
       "name": "revision-automatizacion",
