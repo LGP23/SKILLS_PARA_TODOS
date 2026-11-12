@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 33,
+  "total": 34,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -79,9 +79,17 @@
       "name": "analisis-trading-multiagente",
       "ruta": "skills/herramientas/analisis-trading-multiagente",
       "categoria": "herramientas",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "estado": "beta",
       "description": "[ES] Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate"
+    },
+    {
+      "name": "datos-cripto",
+      "ruta": "skills/herramientas/datos-cripto",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Consultas de datos cripto de calidad con presupuesto controlado: precios, OHLC, mercado y trending de CoinGecko (plan Demo, 10k llamadas/mes con bloqueo local a 9.000) y TVL, fees e yields on-cha"
     },
     {
       "name": "descarga-multi-host",

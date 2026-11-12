@@ -1,6 +1,6 @@
 ---
 name: analisis-trading-multiagente
-version: 0.1.0
+version: 0.1.1
 estado: beta
 categoria: herramientas
 description: |
@@ -89,3 +89,15 @@ Flujo típico:
 - Organización: https://github.com/TauricResearch · Web: https://tauric.ai
 - Paper: https://arxiv.org/abs/2412.20138
 - Instalación local actual: `C:\Users\M_IA_\Desktop\PROYECTOS_GITHUB_GALICIABOT\TRADINGAGENTS_`
+
+## Cobertura de datos y puente con datos-cripto
+
+- TradingAgents saca precios de **Yahoo Finance**: cubre los mayores de la
+  watchlist cripto (`BTC-USD`, `ETH-BTC`, `SOL-ETH`… pares cruzados incluidos)
+  y los metales (`GC=F` oro, `SI=F` plata). No cubre: PEPE, SUI, MYX, WLFI,
+  IO, POPCAT, TON-BTC, MATIC/POL ni tokens DEX-only.
+- Para esos pares y para verificar datos sospechosos, usar la skill
+  `datos-cripto` (CoinGecko + DefiLlama) y pasar los números al análisis.
+- Regla de calidad: si un precio parece absurdo (ej.: `TON-USD` en Yahoo
+  devolvía el precio de otro token tras el renombrado a "Gram"), verificar
+  antes con `datos-cripto resolver`.
