@@ -143,9 +143,9 @@
       "name": "diagnostico-marketing",
       "ruta": "skills/marketing/diagnostico-marketing",
       "categoria": "marketing",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "estado": "beta",
-      "description": "[ES] Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades. Eslabón 1 del pipeline marketing-universo. Usar cuando "
+      "description": "[ES] Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades. La puerta del pipeline marketing-universo, con Cuestion"
     },
     {
       "name": "legal-marketing",

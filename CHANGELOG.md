@@ -4,6 +4,9 @@
 
 ## 2026-11-16
 
+- `menor(skill)`: `marketing/diagnostico-marketing` v0.2.0 — Cuestionario Maestro progresivo de 3 niveles (exprés/profundo/contextual) con homenaje previo: el agente investiga lo público antes de preguntar y formula cada pregunta como confirmar/corregir. Nueva referencia `references/cuestionario-maestro.md`.
+- `parche(plantillas)`: `SKILL_PLANTILLA.md` — principio de casa "homenaje antes de preguntar" en la sección Cómo se usa, heredado por toda skill nueva.
+
 - `nueva(categoria)`: `marketing/` — Universo Marketing, la ruta completa del marketing de una pyme española con memoria viva en el proyecto (pipeline `marketing-universo` en el orquestador).
 - `nueva(skill)`: `marketing/diagnostico-marketing` v0.1.0 — auditoría 360° con puntuación por ejes, competencia y hueco. Eslabón 1.
 - `nueva(skill)`: `marketing/marca-pyme` v0.1.0 — kit de marca completo en un documento vivo: fundamentos, naming verificado, voz de marca, identidad visual y brief de logo. Eslabón 2.

@@ -27,6 +27,11 @@ description: |
 
 ## Cómo se usa
 
+> **Principio de casa — homenaje antes de preguntar:** el agente nunca pregunta lo
+> que ya es público. Antes de preguntar al usuario, investiga (web, fuentes
+> oficiales, datos del proyecto) y formula cada pregunta como
+> *confirmar/corregir* desde lo investigado.
+
 ```bash
 # comando o pasos concretos, si aplica
 ```
