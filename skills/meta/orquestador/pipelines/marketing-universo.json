@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "nombre": "marketing-universo",
+  "descripcion": {
+    "ES": "Universo Marketing: la ruta completa del marketing de una pyme española, con memoria viva en el proyecto. Cada eslabón deja su salida escrita (marketing/*.md) y el siguiente la lee: diagnóstico → marca → psicología → plan → contenido → campañas → voz → legal → medición. El círculo se cierra: la medición realimenta el plan del mes siguiente. Eslabones obligatorios: 1, 2, 4, 8; el resto según el cliente.",
+    "EN": "Marketing Universe: the end-to-end route for a Spanish SME's marketing, with living memory in the project. Diagnosis → brand → psychology → plan → content → campaigns → voice → legal → measurement."
+  },
+  "disparadores": [
+    "universo marketing",
+    "marketing para mi pyme de principio a fin",
+    "quiero marketing para mi negocio",
+    "qué skills uso para el marketing de un cliente",
+    "arrancar el marketing de una empresa"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "diagnostico-marketing",
+      "entrada": "Cliente pyme (nuevo o en revisión) y su contexto: qué vende, cliente ideal, diferencial, presupuesto",
+      "salida": "marketing/diagnostico.md — puntuación por ejes, 3 prioridades, tabla de competencia y hueco detectado",
+      "opcional": false,
+      "nota": "Sin respuestas a las preguntas 1-4 del descubrimiento no se continúa"
+    },
+    {
+      "paso": 2,
+      "skill": "marca-pyme",
+      "entrada": "marketing/diagnostico.md",
+      "salida": "marketing/marca.md — fundamentos, naming verificado, voz de marca, identidad visual y brief de logo",
+      "opcional": false,
+      "nota": "Un documento, una verdad: todo el universo lee marca.md antes de escribir una pieza"
+    },
+    {
+      "paso": 3,
+      "skill": "psicologia-marketing",
+      "entrada": "marketing/marca.md y la pieza u oferta que se esté construyendo",
+      "salida": "Principios con mecanismo aplicados (2-3 por pieza) y filtro de algoritmo por red",
+      "opcional": false,
+      "nota": "Transversal: se consulta en contenido, campañas y landings, no solo aquí"
+    },
+    {
+      "paso": 4,
+      "skill": "plan-marketing-pyme",
+      "entrada": "marketing/diagnostico.md + marketing/marca.md",
+      "salida": "marketing/plan.md + marketing/calendario.md — objetivos medibles, canales con presupuesto y calendario semestral",
+      "opcional": false,
+      "nota": "El presupuesto incluye horas/mes del cliente: sin tiempo no hay plan"
+    },
+    {
+      "paso": 5,
+      "skill": "contenido-pyme",
+      "entrada": "marketing/plan.md + marketing/calendario.md + marketing/marca.md",
+      "salida": "marketing/banco-ideas.md y calendario actualizado; piezas en borrador con aprobación humana",
+      "opcional": true,
+      "nota": "Delega en ig-*/yt-* globales; nada se publica sin aprobación humana"
+    },
+    {
+      "paso": 6,
+      "skill": "campania-pyme",
+      "entrada": "marketing/plan.md y una oferta concreta con fecha y presupuesto",
+      "salida": "marketing/campanias/<nombre>/ — brief, creativos, UTMs y resultados.md",
+      "opcional": true,
+      "nota": "La puerta de lanzamiento es el paso 8 (checklist legal firmado)"
+    },
+    {
+      "paso": 7,
+      "skill": "voz-marca-local",
+      "entrada": "Guion aprobado con la voz de marca para locución (reel, spot, IVR)",
+      "salida": "Audio local en marketing/campanias/ o la pieza correspondiente; voz anotada en marca.md",
+      "opcional": true,
+      "nota": "Pendiente de probar en instalación real; solo la voz del titular con consentimiento"
+    },
+    {
+      "paso": 8,
+      "skill": "legal-marketing",
+      "entrada": "La campaña o piezas a publicar (datos, imágenes, IA, oferta, marca)",
+      "salida": "checklist-legal.md con fuentes oficiales y fechas; ✅ apto para lanzar o ⚠️ corregir",
+      "opcional": false,
+      "nota": "Puerta obligatoria: sin checklist firmado no se lanza nada con presupuesto"
+    },
+    {
+      "paso": 9,
+      "skill": "medicion-ciclo",
+      "entrada": "Objetivos del plan, resultados de campañas y datos de redes del mes",
+      "salida": "marketing/medicion/informe-<aaaa-mm>.md + parches en plan, banco de ideas y calendario",
+      "opcional": false,
+      "nota": "Cierra el círculo: doblar, cortar, probar — el marketing no se muere por abandono"
+    }
+  ]
+}

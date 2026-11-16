@@ -18,6 +18,7 @@
 |---|---|---|
 | `tradingview/` | Análisis y automatización TradingView | Interno |
 | `desarrollo/` | Negocio pyme: propuestas, despliegues, visión, seguridad | Clientes |
+| `marketing/` | Universo Marketing: diagnóstico, marca, psicología, plan, contenido, campañas, voz local, legal, medición | Clientes |
 | `github/` | Utilidades de GitHub | Interno |
 | `herramientas/` | Referencias de herramientas externas guardadas "por si acaso" | Interno |
 | `meta/` | Gobernanza: buscar skills, auditar calidad, normas | Interno |

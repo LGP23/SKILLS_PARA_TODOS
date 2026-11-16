@@ -30,8 +30,9 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina
 6. **Versionado semántico** en el frontmatter de cada skill. Cambio que rompe
    = MAYOR; capacidad nueva = MENOR; arreglo = PARCHE.
 7. **Trabajamos con pymes:** propuestas, despliegues y auditorías usan las
-   skills de `skills/desarrollo/`. Cumplimiento legal (RGPD, LSSI, etc.)
-   vía `propuesta-pyme` y `security-audit`.
+   skills de `skills/desarrollo/`. El marketing de clientes usa las de
+   `skills/marketing/` (decir "universo marketing" activa el pipeline completo).
+   Cumplimiento legal (RGPD, LSSI, etc.) vía `propuesta-pyme` y `security-audit`.
 
 ## Eficiencia de tokens
 

@@ -80,21 +80,35 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (32)
+
+## Catálogo de skills propias (46)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
 | analisis-dependencias | desarrollo | 0.1.0 | beta | Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras |
 | despliegue-web | desarrollo | 0.1.0 | beta | Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro |
 | informe-seguridad-cliente | desarrollo | 0.1.0 | beta | Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso |
+| limpieza-equipos-cliente | desarrollo | 0.1.0 | beta | Limpia equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller (BCU, open source Apache-2.0) siguiendo el procedimiento seguro de la asociac |
 | pine-script | desarrollo | 0.1.0 | beta | Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis |
 | playwright-web-testing | desarrollo | 0.1.0 | beta | Crear, depurar y mejorar tests end-to-end de navegador con Playwright: validar una app desplegada, reproducir un bug de interfaz, rellenar formularios, capturar pantallas y grabar sesiones de nav |
 | propuesta-pyme | desarrollo | 0.1.0 | beta | Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, EN |
 | security-audit | desarrollo | 0.1.0 | beta | Auditoría de seguridad de solo lectura para proyectos TradingView MCP: ejecuta security-audit.ps1 y verifica el código de salida |
 | vision-pymes | desarrollo | 0.1.0 | beta | Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi |
 | url-tricks | github | 0.1.0 | beta | Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt |
+| analisis-trading-multiagente | herramientas | 0.1.1 | beta | Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate |
+| apps-libres-pyme | herramientas | 0.1.0 | beta | Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc |
+| datos-cripto | herramientas | 0.1.0 | beta | Consultas de datos cripto de calidad con presupuesto controlado: precios, OHLC, mercado y trending de CoinGecko (plan Demo, 10k llamadas/mes con bloqueo local a 9.000) y TVL, fees e yields on-cha |
 | descarga-multi-host | herramientas | 0.1.0 | beta | Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI |
-| descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) vía web o API JSON |
+| descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) |
+| campania-pyme | marketing | 0.1.0 | beta | Lleva una campaña de marketing de una pyme desde el brief hasta el lanzamiento y el seguimiento: objetivo único, oferta, audiencia, creativos, presupuesto de ads, control legal previo (RGPD, LSSI |
+| contenido-pyme | marketing | 0.1.0 | beta | Operación de contenido de una pyme: banco de ideas, producción aplicando la voz de marca, ritmo del calendario y flujo de aprobación humana antes de publicar |
+| diagnostico-marketing | marketing | 0.1.0 | beta | Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades |
+| legal-marketing | marketing | 0.1.0 | beta | Control legal del marketing en España: RGPD/LOPDGDD (datos, imágenes, consentimientos), LSSI (email comercial, opt-out), Ley 13/2022 (etiquetado de publicidad y patrocinios en redes), marca regis |
+| marca-pyme | marketing | 0.1.0 | beta | Crea el kit de marca completo de una pyme en un documento vivo: fundamentos, naming verificado, voz de marca, identidad visual y brief de logo |
+| medicion-ciclo | marketing | 0.1.0 | beta | Cierra el ciclo del universo marketing: mide los KPIs del plan contra la realidad (objetivos, canales, campañas, redes), produce el informe mensual con qué funcionó y qué no, y realimenta el plan |
+| plan-marketing-pyme | marketing | 0.1.0 | beta | Plan estratégico de marketing semestral para una pyme: objetivos medibles, buyer persona, canales elegidos por donde están los clientes, presupuesto realista y calendario |
+| psicologia-marketing | marketing | 0.1.0 | beta | Aplica psicología del marketing a cualquier pieza del universo: por qué la gente presta atención (ciencia de ganchos, sesgos, principios de Cialdini), y por qué los algoritmos la muestran (señale |
+| voz-marca-local | marketing | 0.1.0 | beta | Ficha de Voicebox (jamiepine/voicebox): estudio de voz open source que corre 100% local en el PC del cliente — clona la voz propia, genera TTS con varios motores y produce locuciones para reels, |
 | auditoria-repo-github | meta | 0.1.0 | beta | Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas |
 | finding-skills | meta | 0.1.0 | beta | Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local |
 | orquestador | meta | 0.1.0 | beta | Puerta de entrada del repositorio: lee la intención del usuario, consulta registry.json y elige el pipeline (cadena de skills) que corresponde |
@@ -185,6 +199,30 @@ Las 6 skills de [tradermonty/claude-trading-skills](https://github.com/tradermon
 
 Circuit con el arsenal: `security-reviewer` (PR) → `security-audit` (auditoría profunda pre-entrega) → `npx ecc-agentshield scan` (configuración del agente) → `verification-loop` (gate).
 
+## Universo Marketing — el sistema operativo de marketing para pymes (LA PIEZA PROPIA II)
+
+**9 skills propias + 1 pipeline encadenado**, en español y con normativa española de fábrica — lo que ningún repo del mundo tiene. Cada eslabón deja su salida escrita en el proyecto del cliente (`marketing/*.md`) y el siguiente la lee: **memoria viva, no herramientas sueltas**.
+
+```
+diagnóstico → marca → psicología → plan → contenido → campaña → voz → legal → medición
+     ↓                                                                                            ↑
+     └────────────────────────── el círculo se cierra: medir → ajustar → repetir ────────────────┘
+```
+
+| Eslabón | Skill | Qué deja en el proyecto |
+|---|---|---|
+| 1 | `diagnostico-marketing` | `marketing/diagnostico.md` — puntuación por ejes, competencia, hueco |
+| 2 | `marca-pyme` | `marketing/marca.md` — naming verificado, voz de marca, visual |
+| 3 | `psicologia-marketing` | principios con mecanismo + señales de algoritmo por red |
+| 4 | `plan-marketing-pyme` | `marketing/plan.md` + `calendario.md` — presupuesto de tiempo y dinero |
+| 5 | `contenido-pyme` | banco de ideas; delega en `ig-*`/`yt-*` con la voz de marca |
+| 6 | `campania-pyme` | `marketing/campanias/<nombre>/` — brief, creativos, resultados |
+| 7 | `voz-marca-local` | locuciones 100% locales (Voicebox) — gratis, pendiente de probar |
+| 8 | `legal-marketing` | checklist RGPD/LSSI/Ley 13/2022/AI Act — **puerta de lanzamiento** |
+| 9 | `medicion-ciclo` | informe mensual → doblar, cortar, probar |
+
+Para ejecutarlo entero, solo decir **"universo marketing"** al agente: el orquestador activa el primer eslabón pendiente y reanuda donde lo dejaste. Reglas del sistema: nada se publica sin aprobación humana; sin checklist legal firmado no se lanza una campaña; la medición se devuelve al plan (el marketing de pyme se muere por abandono, no por estrategia).
+
 ## Propuesta y cumplimiento para pymes (LA PIEZA PROPIA del catálogo)
 
 **`propuesta-pyme`** — la primera skill del ecosistema para propuestas a pymes **españolas** con normativa verificada en vivo: descubrimiento (10 preguntas) → **mapa de obligaciones** (LSSI aviso legal/cookies, RGPD art. 28 encargo, TRLGDCU si vende, AI Act art. 50 etiquetado, NIS2/ENS según cliente, accesibilidad, Kit Digital) con doble fuente + fecha y caducidad de 90 días → integración con el arsenal (`product-lens`, `brand-identity`, Spec Kit, `security-audit`, `informe-seguridad-cliente`) → propuesta de 8 secciones con presupuesto por supuestos y disclaimers de plantilla.
@@ -270,6 +308,9 @@ Generador de CLIs para software de escritorio: le das cualquier programa (`/cli-
 
 **Sellbird / Harvey** (ethanplusai) — [github.com/ethanplusai/harvey](https://github.com/ethanplusai/harvey) · MIT
 Agente comercial que corre sobre vuestro plan Claude/Codex: encuentra empresas y decisores, verifica emails, redacta cold emails personalizados y gestiona respuestas con panel de embudo. Por defecto **nada se envía sin aprobación**. Para captación de clientes de GaliciaBot — ANTES de activar: base legal LSSI art. 21.2 (B2B análogo, origen lícito, opt-out visible) + RGPD (interés legítimo documentado, nada de listas compradas), límite diario bajo con calentamiento y **dominio de envío separado** de galiciabot.org para proteger su reputación.
+
+**Monid** (monid-ai) — [monid.ai](https://monid.ai) · servicio de pago (micropagos, key de API) · [github.com/monid-ai/monid](https://github.com/monid-ai/monid)
+Colector que conecta el agente a 2.800 APIs (TikHub, Apify, Ploid…) con precios por llamada: búsqueda de creadores TikTok/Instagram/LinkedIn, ranking de vídeos por **outlier vs. la mediana propia del creador**, emails de negocio, "remake" del vídeo ganador con actores IA. La idea del outlier ya la cubrimos gratis con `ig-viral`/`yt-viral` (público, sin login); el hueco real es el **influencer marketing para clientes pyme** (buscar creadores del nicho para una campaña). Para activarlo: presupuesto del cliente aprobado + política de scraping/TOS revisada + etiquetado AI Act si se remezclan vídeos con IA — integración con `campania-pyme`/`legal-marketing` cuando haya caso real.
 
 ## Cómo agregar una nueva skill
 

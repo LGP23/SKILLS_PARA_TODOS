@@ -33,6 +33,7 @@ REGISTRY = RAIZ / "registry.json"
 CATEGORIAS_VALIDAS = {
     "tradingview",
     "desarrollo",
+    "marketing",
     "github",
     "herramientas",
     "meta",

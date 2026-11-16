@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 35,
+  "total": 46,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -26,6 +26,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso. Usar cuando ya exista "
+    },
+    {
+      "name": "limpieza-equipos-cliente",
+      "ruta": "skills/desarrollo/limpieza-equipos-cliente",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Limpia equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller (BCU, open source Apache-2.0) siguiendo el procedimiento seguro de la asociac"
     },
     {
       "name": "pine-script",
@@ -84,6 +92,14 @@
       "description": "[ES] Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate"
     },
     {
+      "name": "apps-libres-pyme",
+      "ruta": "skills/herramientas/apps-libres-pyme",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc"
+    },
+    {
       "name": "datos-cripto",
       "ruta": "skills/herramientas/datos-cripto",
       "categoria": "herramientas",
@@ -106,6 +122,78 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…)"
+    },
+    {
+      "name": "campania-pyme",
+      "ruta": "skills/marketing/campania-pyme",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Lleva una campaña de marketing de una pyme desde el brief hasta el lanzamiento y el seguimiento: objetivo único, oferta, audiencia, creativos, presupuesto de ads, control legal previo (RGPD, LSSI"
+    },
+    {
+      "name": "contenido-pyme",
+      "ruta": "skills/marketing/contenido-pyme",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Operación de contenido de una pyme: banco de ideas, producción aplicando la voz de marca, ritmo del calendario y flujo de aprobación humana antes de publicar. Eslabón 5 del pipeline marketing-uni"
+    },
+    {
+      "name": "diagnostico-marketing",
+      "ruta": "skills/marketing/diagnostico-marketing",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades. Eslabón 1 del pipeline marketing-universo. Usar cuando "
+    },
+    {
+      "name": "legal-marketing",
+      "ruta": "skills/marketing/legal-marketing",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Control legal del marketing en España: RGPD/LOPDGDD (datos, imágenes, consentimientos), LSSI (email comercial, opt-out), Ley 13/2022 (etiquetado de publicidad y patrocinios en redes), marca regis"
+    },
+    {
+      "name": "marca-pyme",
+      "ruta": "skills/marketing/marca-pyme",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Crea el kit de marca completo de una pyme en un documento vivo: fundamentos, naming verificado, voz de marca, identidad visual y brief de logo. Eslabón 2 del pipeline marketing-universo. Usar cua"
+    },
+    {
+      "name": "medicion-ciclo",
+      "ruta": "skills/marketing/medicion-ciclo",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Cierra el ciclo del universo marketing: mide los KPIs del plan contra la realidad (objetivos, canales, campañas, redes), produce el informe mensual con qué funcionó y qué no, y realimenta el plan"
+    },
+    {
+      "name": "plan-marketing-pyme",
+      "ruta": "skills/marketing/plan-marketing-pyme",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Plan estratégico de marketing semestral para una pyme: objetivos medibles, buyer persona, canales elegidos por donde están los clientes, presupuesto realista y calendario. Eslabón 4 del pipeline "
+    },
+    {
+      "name": "psicologia-marketing",
+      "ruta": "skills/marketing/psicologia-marketing",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Aplica psicología del marketing a cualquier pieza del universo: por qué la gente presta atención (ciencia de ganchos, sesgos, principios de Cialdini), y por qué los algoritmos la muestran (señale"
+    },
+    {
+      "name": "voz-marca-local",
+      "ruta": "skills/marketing/voz-marca-local",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de Voicebox (jamiepine/voicebox): estudio de voz open source que corre 100% local en el PC del cliente — clona la voz propia, genera TTS con varios motores y produce locuciones para reels, "
     },
     {
       "name": "auditoria-repo-github",

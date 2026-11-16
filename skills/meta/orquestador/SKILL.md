@@ -36,14 +36,18 @@ es traducir una petición de negocio en la ruta correcta, no decidir tú mismo p
 |---|---|---|
 | `negocio-pyme` | atender a un cliente pyme de principio a fin | propuesta → dependencias → despliegue → auditoría → informe cliente → (visión) |
 | `clonado-app` | clonar o reconstruir una app existente | recon → architect → design → build → backend → test → diff → entrepreneur → brand → launch → deploy |
+| `marketing-universo` | el marketing de una pyme de principio a fin | diagnóstico → marca → psicología → plan → contenido → campaña → voz → legal → medición |
 
 ## Tabla de decisión rápida
 
 | El usuario dice… | Pipeline | Primer paso |
 |---|---|---|
 | "Necesito una web/automatización para mi negocio" | negocio-pyme | propuesta-pyme |
+| "Quiero marketing para mi negocio" / "arrancar el marketing" | marketing-universo | diagnostico-marketing |
 | "Audita esto antes de entregárselo al cliente" | negocio-pyme (paso 4-5) | security-audit |
 | "Quiero mi versión de [app]" / "clona esto" | clonado-app | replica-recon |
+| "Lanzar una campaña / promoción" | marketing-universo (paso 6) | campania-pyme |
+| "¿Qué tal va el marketing del mes?" | marketing-universo (paso 9) | medicion-ciclo |
 | "¿Qué skills uso para X grande?" | el que encaje | el primer eslabón pendiente |
 | Tarea concreta y pequeña | (ninguno) | la skill directa, sin router |
 
