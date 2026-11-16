@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 34,
+  "total": 35,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -98,6 +98,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI. Cuándo usarla: pedirle al agente bajar muchos enlaces a la vez, descarga masiva de"
+    },
+    {
+      "name": "descarga-redes-sociales",
+      "ruta": "skills/herramientas/descarga-redes-sociales",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…)"
     },
     {
       "name": "auditoria-repo-github",

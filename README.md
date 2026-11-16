@@ -35,7 +35,8 @@ skills/
 ├── github/
 │   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
 ├── herramientas/                 # Referencias de herramientas externas
-│   └── descarga-multi-host/      # cyberdrop-dl: descargas masivas multi-host asíncronas
+│   ├── descarga-multi-host/      # cyberdrop-dl: descargas masivas multi-host asíncronas
+│   └── descarga-redes-sociales/  # cobalt: descargar vídeo/audio/subtítulos de redes sociales
 ├── meta/
 │   └── finding-skills/           # Buscador de skills: skills.sh + GitHub + local
 ├── replica/                      # Pack MIT de clonado de apps (11 skills encadenadas)
@@ -93,6 +94,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | vision-pymes | desarrollo | 0.1.0 | beta | Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi |
 | url-tricks | github | 0.1.0 | beta | Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt |
 | descarga-multi-host | herramientas | 0.1.0 | beta | Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI |
+| descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) vía web o API JSON |
 | auditoria-repo-github | meta | 0.1.0 | beta | Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas |
 | finding-skills | meta | 0.1.0 | beta | Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local |
 | orquestador | meta | 0.1.0 | beta | Puerta de entrada del repositorio: lee la intención del usuario, consulta registry.json y elige el pipeline (cadena de skills) que corresponde |
