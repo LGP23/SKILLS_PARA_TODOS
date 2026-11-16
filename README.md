@@ -312,6 +312,9 @@ Agente comercial que corre sobre vuestro plan Claude/Codex: encuentra empresas y
 **Monid** (monid-ai) — [monid.ai](https://monid.ai) · servicio de pago (micropagos, key de API) · [github.com/monid-ai/monid](https://github.com/monid-ai/monid)
 Colector que conecta el agente a 2.800 APIs (TikHub, Apify, Ploid…) con precios por llamada: búsqueda de creadores TikTok/Instagram/LinkedIn, ranking de vídeos por **outlier vs. la mediana propia del creador**, emails de negocio, "remake" del vídeo ganador con actores IA. La idea del outlier ya la cubrimos gratis con `ig-viral`/`yt-viral` (público, sin login); el hueco real es el **influencer marketing para clientes pyme** (buscar creadores del nicho para una campaña). Para activarlo: presupuesto del cliente aprobado + política de scraping/TOS revisada + etiquetado AI Act si se remezclan vídeos con IA — integración con `campania-pyme`/`legal-marketing` cuando haya caso real.
 
+**Astryx** (Meta, oficial) — [astryx.atmeta.com](https://astryx.atmeta.com) · [github.com/meta/astryx](https://github.com/meta/astryx) · MIT · beta
+Sistema de diseño open source de Meta (abierta jun 2026, 8 años de uso interno): 180+ componentes React accesibles, temas de marca, plantillas productivas y **docs agent-ready con CLI y MCP**. La alternativa seria a shadcn/ui para React. Para webs-app y dashboards de clientes (reservas, inventario, pedidos): encaja de fábrica con nuestro flujo (design + `playwright-web-testing`). Condiciones para activar: proyecto React 19 real (NO para landings estáticas de Cloudflare Pages), estado estable o caso de uso concreto, y pasar `auditoria-repo-github` antes de instalar. Combinar con `taste-skill` (criterio) y `web-design-guidelines` (auditoría) para que no parezca "tema de plantilla".
+
 ## Cómo agregar una nueva skill
 
 1. Crear carpeta: `skills/<categoria>/<nombre-skill>/`
