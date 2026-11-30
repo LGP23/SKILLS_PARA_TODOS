@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 46,
+  "total": 48,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -95,7 +95,7 @@
       "name": "apps-libres-pyme",
       "ruta": "skills/herramientas/apps-libres-pyme",
       "categoria": "herramientas",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "estado": "beta",
       "description": "[ES] Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc"
     },
@@ -122,6 +122,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…)"
+    },
+    {
+      "name": "emulador-android-pc",
+      "ruta": "skills/herramientas/emulador-android-pc",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados. Incluye la auditoría de s"
     },
     {
       "name": "campania-pyme",
@@ -306,6 +314,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Ingeniería inversa de cualquier app para producir un mapa de reconocimiento: inventario de pantallas, flujos de usuario, lista de componentes, modelo de datos inferido y matriz de funcionalidades"
+    },
+    {
+      "name": "replica-recon-datos",
+      "ruta": "skills/replica/replica-recon-datos",
+      "categoria": "replica",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Eslabón de datos reales del pack Replica: tras el mapa de reconocimiento de replica-recon, captura el tráfico de red real del objetivo con rae (reverse-api-engineer) y verifica el modelo de datos"
     },
     {
       "name": "replica-test",

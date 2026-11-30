@@ -2,6 +2,10 @@
 
 > Una línea por cambio, la más nueva arriba.
 
+## 2026-11-30
+
+- `nueva(skill)`: `herramientas/emulador-android-pc` v0.1.0 — ficha de emuladores de Android para PC con Androidbox (open source, MIT) como recomendación principal, comparativa BlueStacks/Waydroid/emulador de Google y resumen de la auditoría de seguridad del código fuente (dominios, checksums, instalador). Estado beta, pendiente de probar.
+
 ## 2026-11-16
 
 - `menor(skill)`: `marketing/diagnostico-marketing` v0.2.0 — Cuestionario Maestro progresivo de 3 niveles (exprés/profundo/contextual) con homenaje previo: el agente investiga lo público antes de preguntar y formula cada pregunta como confirmar/corregir. Nueva referencia `references/cuestionario-maestro.md`.
