@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 48,
+  "total": 49,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -10,6 +10,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras. Antes de instalar, actualizar, desplegar o entregar a un cliente. Disparado"
+    },
+    {
+      "name": "auditoria-red-wiretap",
+      "ruta": "skills/desarrollo/auditoria-red-wiretap",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Auditoría de red local para pymes con Wiretap (firewall y monitor de red open source, AGPL-3.0): instalación verificada paso a paso (hash SHA256, Npcap, UAC, modo demo), lectura de su puntuación "
     },
     {
       "name": "despliegue-web",
