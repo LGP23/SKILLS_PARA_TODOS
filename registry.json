@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 49,
+  "total": 51,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -100,6 +100,14 @@
       "description": "[ES] Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate"
     },
     {
+      "name": "apkstart",
+      "ruta": "skills/herramientas/apkstart",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Referencia de ApkStart (RoutineMiku/apkstart): ejecutor de apps Android en Windows con runtime QEMU autocontenido — doble clic en un APK y la app corre en ventana independiente con icono de escri"
+    },
+    {
       "name": "apps-libres-pyme",
       "ruta": "skills/herramientas/apps-libres-pyme",
       "categoria": "herramientas",
@@ -138,6 +146,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados. Incluye la auditoría de s"
+    },
+    {
+      "name": "markitdown",
+      "ruta": "skills/herramientas/markitdown",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos. Convierte PDF, Word (docx), Excel (xlsx), PowerPoint (pptx), HTML, C"
     },
     {
       "name": "campania-pyme",

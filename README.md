@@ -35,6 +35,7 @@ skills/
 ├── github/
 │   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
 ├── herramientas/                 # Referencias de herramientas externas
+│   ├── apkstart/                 # ApkStart: ejecutar apps Android en Windows (QEMU autocontenido)
 │   ├── descarga-multi-host/      # cyberdrop-dl: descargas masivas multi-host asíncronas
 │   └── descarga-redes-sociales/  # cobalt: descargar vídeo/audio/subtítulos de redes sociales
 ├── meta/
@@ -81,11 +82,14 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (46)
+
+
+## Catálogo de skills propias (51)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
 | analisis-dependencias | desarrollo | 0.1.0 | beta | Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras |
+| auditoria-red-wiretap | desarrollo | 0.1.0 | beta | Auditoría de red local para pymes con Wiretap (firewall y monitor de red open source, AGPL-3.0): instalación verificada paso a paso (hash SHA256, Npcap, UAC, modo demo), lectura de su puntuación |
 | despliegue-web | desarrollo | 0.1.0 | beta | Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro |
 | informe-seguridad-cliente | desarrollo | 0.1.0 | beta | Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso |
 | limpieza-equipos-cliente | desarrollo | 0.1.0 | beta | Limpia equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller (BCU, open source Apache-2.0) siguiendo el procedimiento seguro de la asociac |
@@ -96,13 +100,16 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | vision-pymes | desarrollo | 0.1.0 | beta | Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi |
 | url-tricks | github | 0.1.0 | beta | Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt |
 | analisis-trading-multiagente | herramientas | 0.1.1 | beta | Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate |
-| apps-libres-pyme | herramientas | 0.1.0 | beta | Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc |
+| apkstart | herramientas | 0.1.0 | beta | Referencia de ApkStart (RoutineMiku/apkstart): ejecutor de apps Android en Windows con runtime QEMU autocontenido — doble clic en un APK y la app corre en ventana independiente con icono de escri |
+| apps-libres-pyme | herramientas | 0.2.0 | beta | Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc |
 | datos-cripto | herramientas | 0.1.0 | beta | Consultas de datos cripto de calidad con presupuesto controlado: precios, OHLC, mercado y trending de CoinGecko (plan Demo, 10k llamadas/mes con bloqueo local a 9.000) y TVL, fees e yields on-cha |
 | descarga-multi-host | herramientas | 0.1.0 | beta | Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI |
 | descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) |
+| emulador-android-pc | herramientas | 0.1.0 | beta | Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados |
+| markitdown | herramientas | 0.1.0 | beta | Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos |
 | campania-pyme | marketing | 0.1.0 | beta | Lleva una campaña de marketing de una pyme desde el brief hasta el lanzamiento y el seguimiento: objetivo único, oferta, audiencia, creativos, presupuesto de ads, control legal previo (RGPD, LSSI |
 | contenido-pyme | marketing | 0.1.0 | beta | Operación de contenido de una pyme: banco de ideas, producción aplicando la voz de marca, ritmo del calendario y flujo de aprobación humana antes de publicar |
-| diagnostico-marketing | marketing | 0.1.0 | beta | Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades |
+| diagnostico-marketing | marketing | 0.2.0 | beta | Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades |
 | legal-marketing | marketing | 0.1.0 | beta | Control legal del marketing en España: RGPD/LOPDGDD (datos, imágenes, consentimientos), LSSI (email comercial, opt-out), Ley 13/2022 (etiquetado de publicidad y patrocinios en redes), marca regis |
 | marca-pyme | marketing | 0.1.0 | beta | Crea el kit de marca completo de una pyme en un documento vivo: fundamentos, naming verificado, voz de marca, identidad visual y brief de logo |
 | medicion-ciclo | marketing | 0.1.0 | beta | Cierra el ciclo del universo marketing: mide los KPIs del plan contra la realidad (objetivos, canales, campañas, redes), produce el informe mensual con qué funcionó y qué no, y realimenta el plan |
@@ -123,6 +130,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | replica-entrepreneur | replica | 0.1.0 | beta | Investiga la app que se clona y lee lo que sus usuarios reales dicen en reseñas públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, su propio tablero de peticiones); |
 | replica-launch | replica | 0.1.0 | beta | Escribe el lanzamiento del clon: la landing construida sobre el ángulo de posicionamiento, el precio fijado contra el precio público del original y las quejas de sus usuarios, y los listados de A |
 | replica-recon | replica | 0.1.0 | beta | Ingeniería inversa de cualquier app para producir un mapa de reconocimiento: inventario de pantallas, flujos de usuario, lista de componentes, modelo de datos inferido y matriz de funcionalidades |
+| replica-recon-datos | replica | 0.1.0 | beta | Eslabón de datos reales del pack Replica: tras el mapa de reconocimiento de replica-recon, captura el tráfico de red real del objetivo con rae (reverse-api-engineer) y verifica el modelo de datos |
 | replica-test | replica | 0.1.0 | beta | Hace clic en cada flujo del clon y lo prueba buscando bugs: plan de pruebas generado desde los flujos con caminos felices y casos límite, tests Playwright end-to-end donde se pueda, recorrido man |
 | ecc | toolkits | 0.1.0 | beta | ECC "Everything Claude Code" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración |
 | chart-analysis | tradingview | 0.1.0 | beta | Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar |

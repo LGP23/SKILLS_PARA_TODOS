@@ -13,16 +13,17 @@
   ],
   "credito": "https://github.com/Jakeschincariol/replica-skill (MIT) — Jake Schincariol",
   "eslabones": [
-    { "paso": 1, "skill": "replica-recon", "entrada": "App objetivo: URL, listados de tiendas o cuenta propia del usuario", "salida": "replica/recon-map.md + replica/features.csv", "opcional": false },
-    { "paso": 2, "skill": "replica-architect", "entrada": "replica/recon-map.md", "salida": "replica/architecture.md (stack, SQL, API, orden de construcción)", "opcional": false },
-    { "paso": 3, "skill": "replica-design", "entrada": "replica/recon-map.md + referencias visuales del objetivo", "salida": "replica/tokens.json + especificaciones de componentes", "opcional": false },
-    { "paso": 4, "skill": "replica-build", "entrada": "replica/architecture.md + replica/features.csv + tokens", "salida": "App construida pantalla a pantalla; matriz marcada", "opcional": false },
-    { "paso": 5, "skill": "replica-backend", "entrada": "replica/architecture.md", "salida": "Auth, base de datos, pagos, correo e integraciones en marcha", "opcional": false },
-    { "paso": 6, "skill": "replica-test", "entrada": "App con funcionalidades mínimas", "salida": "replica/bug-report.md + tests e2e", "opcional": false },
-    { "paso": 7, "skill": "replica-diff", "entrada": "App terminada + replica/features.csv + capturas", "salida": "Puntuación de paridad y lista de faltantes en orden de construcción", "opcional": false },
-    { "paso": 8, "skill": "replica-entrepreneur", "entrada": "App objetivo + replica/reviews.csv (reseñas reales del original)", "salida": "Plan de arreglos priorizado + ángulo de posicionamiento", "opcional": false },
-    { "paso": 9, "skill": "replica-brand", "entrada": "Nombre temporal y paleta provisional", "salida": "Nombre propio, paleta con contraste, brief de logo, sweep limpio", "opcional": false },
-    { "paso": 10, "skill": "replica-launch", "entrada": "Ángulo de posicionamiento + reseñas del original", "salida": "Landing, pricing y listados de tienda revisados", "opcional": false },
-    { "paso": 11, "skill": "replica-deploy", "entrada": "Todo lo anterior en verde", "salida": "App en vivo en el dominio del usuario; TestFlight y Play si es móvil", "opcional": false }
+    { "paso": 1, "skill": "replica-recon", "entrada": "App objetivo: URL, listados de tiendas o cuenta propia del usuario", "salida": "replica/recon.md + replica/features.csv", "opcional": false },
+    { "paso": 2, "skill": "replica-recon-datos", "entrada": "replica/recon.md + consentimiento del usuario por objetivo", "salida": "replica/recon-datos.md + replica/endpoints.md + replica/fixtures.json", "opcional": true },
+    { "paso": 3, "skill": "replica-architect", "entrada": "replica/recon.md + replica/recon-datos.md (si existe)", "salida": "replica/architecture.md (stack, SQL, API, orden de construcción)", "opcional": false },
+    { "paso": 4, "skill": "replica-design", "entrada": "replica/recon.md + referencias visuales del objetivo", "salida": "replica/tokens.json + especificaciones de componentes", "opcional": false },
+    { "paso": 5, "skill": "replica-build", "entrada": "replica/architecture.md + replica/features.csv + tokens", "salida": "App construida pantalla a pantalla; matriz marcada", "opcional": false },
+    { "paso": 6, "skill": "replica-backend", "entrada": "replica/architecture.md + replica/endpoints.md (si existe)", "salida": "Auth, base de datos, pagos, correo e integraciones en marcha", "opcional": false },
+    { "paso": 7, "skill": "replica-test", "entrada": "App con funcionalidades mínimas + replica/fixtures.json (si existe)", "salida": "replica/bug-report.md + tests e2e", "opcional": false },
+    { "paso": 8, "skill": "replica-diff", "entrada": "App terminada + replica/features.csv + capturas", "salida": "Puntuación de paridad y lista de faltantes en orden de construcción", "opcional": false },
+    { "paso": 9, "skill": "replica-entrepreneur", "entrada": "App objetivo + replica/reviews.csv (reseñas reales del original)", "salida": "Plan de arreglos priorizado + ángulo de posicionamiento", "opcional": false },
+    { "paso": 10, "skill": "replica-brand", "entrada": "Nombre temporal y paleta provisional", "salida": "Nombre propio, paleta con contraste, brief de logo, sweep limpio", "opcional": false },
+    { "paso": 11, "skill": "replica-launch", "entrada": "Ángulo de posicionamiento + reseñas del original", "salida": "Landing, pricing y listados de tienda revisados", "opcional": false },
+    { "paso": 12, "skill": "replica-deploy", "entrada": "Todo lo anterior en verde", "salida": "App en vivo en el dominio del usuario; TestFlight y Play si es móvil", "opcional": false }
   ]
 }

@@ -2,6 +2,16 @@
 
 > Una línea por cambio, la más nueva arriba.
 
+## 2026-12-06
+
+- `nueva(skill)`: `herramientas/markitdown` v0.1.0 — referencia de Microsoft MarkItDown: convierte PDF, Word, Excel, PowerPoint, HTML, imágenes y audio a Markdown para que el agente lea los documentos del cliente. Eslabón opcional de entrada del pipeline `negocio-pyme` y apoyo directo a `propuesta-pyme`. Estado beta.
+- `nueva(skill)`: `replica/replica-recon-datos` v0.1.0 — eslabón de datos reales del pack Replica: captura el tráfico de red real del objetivo con rae tras el mapa de `replica-recon` y verifica el modelo de datos. Estado beta.
+- `nueva(skill)`: `desarrollo/limpieza-equipos-cliente` v0.1.0 — limpieza de equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller. Estado beta.
+- `nueva(skill)`: `herramientas/apkstart` v0.1.0 — ficha de ApkStart (RoutineMiku/apkstart): ejecutor de apps Android en Windows con runtime QEMU autocontenido. Estado beta.
+- `nueva(skill)`: `herramientas/apps-libres-pyme` v0.2.0 — catálogo open source de ~40 apps web que sustituyen SaaS de pago. Estado beta.
+- `parche(meta)`: `orquestador` — pipeline `negocio-pyme` incorpora `markitdown` como paso 1 opcional; pipeline `clonado-app` incorpora `replica-recon-datos` como paso 2 opcional (12 pasos).
+- `parche(catalogo)`: `README.md` y `registry.json` con las 5 skills nuevas (51 en total, CI verde).
+
 ## 2026-11-30
 
 - `nueva(skill)`: `herramientas/emulador-android-pc` v0.1.0 — ficha de emuladores de Android para PC con Androidbox (open source, MIT) como recomendación principal, comparativa BlueStacks/Waydroid/emulador de Google y resumen de la auditoría de seguridad del código fuente (dominios, checksums, instalador). Estado beta, pendiente de probar.
