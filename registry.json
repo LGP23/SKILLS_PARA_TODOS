@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 51,
+  "total": 53,
   "skills": [
     {
       "name": "analisis-dependencias",
@@ -10,6 +10,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras. Antes de instalar, actualizar, desplegar o entregar a un cliente. Disparado"
+    },
+    {
+      "name": "aprendizaje-vibewise",
+      "ruta": "skills/desarrollo/aprendizaje-vibewise",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Instala, activa y gobierna VibeWise en OpenCode: modo de aprendizaje primero (checkpoints de diseño antes de que el agente escriba código), con notas de aprendizaje por proyecto. Úsala cuando alg"
     },
     {
       "name": "auditoria-red-wiretap",
@@ -218,6 +226,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Aplica psicología del marketing a cualquier pieza del universo: por qué la gente presta atención (ciencia de ganchos, sesgos, principios de Cialdini), y por qué los algoritmos la muestran (señale"
+    },
+    {
+      "name": "reelmimic",
+      "ruta": "skills/marketing/reelmimic",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Recrea el estilo de un reel o video de referencia (ritmo de montaje, planos, transiciones, color) en una animación 2D o motion graphics ORIGINAL, con la app local ReelMimic guiada por agentes de "
     },
     {
       "name": "voz-marca-local",
