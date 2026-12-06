@@ -1,6 +1,6 @@
 # EL PAÑOL DE SKILLS — Catálogo empresarial del repositorio LGP23/SKILLS_PARA_TODOS
 
-> Documento fuente para NotebookLM. Describe, en lenguaje de empresa y sin jerga técnica, qué es el repositorio, qué contiene cada una de sus 46 herramientas y qué puede conseguirse con ellas. Todos los datos (nombres, categorías, número de skills) están verificados contra el registro oficial del repositorio y su validador automático.
+> Documento fuente para NotebookLM. Describe, en lenguaje de empresa y sin jerga técnica, qué es el repositorio, qué contiene cada una de sus 53 herramientas y qué puede conseguirse con ellas. Todos los datos (nombres, categorías, número de skills) están verificados contra el registro oficial del repositorio y su validador automático.
 
 ---
 
@@ -21,9 +21,9 @@ Este repositorio es la estantería donde viven esos manuales. Cada skill:
 
 | Dato | Valor |
 |---|---|
-| Skills disponibles | **46** |
+| Skills disponibles | **53** |
 | Categorías (baldas del pañol) | **8** |
-| Control de calidad | Validador automático: 46 skills · 0 errores |
+| Control de calidad | Validador automático: 53 skills · 0 errores |
 | Idioma | Español primero; documentación técnica también en inglés |
 | Instalación | `npx skills add LGP23/SKILLS_PARA_TODOS` (en un proyecto) o `-g` (en todo el equipo del ordenador) |
 
@@ -35,12 +35,12 @@ Este repositorio es la estantería donde viven esos manuales. Cada skill:
 
 | Balda | Skills | Qué cubre | Para quién |
 |---|---|---|---|
-| **Desarrollo** | 9 | Publicar webs, probar aplicaciones, propuestas comerciales, seguridad, limpieza de equipos, visión artificial para comercios | Cualquier pyme que venda por internet o use ordenadores |
+| **Desarrollo** | 11 | Publicar webs, probar aplicaciones, propuestas comerciales, seguridad de proyecto y de red local, limpieza de equipos, visión artificial para comercios y aprendizaje gobernado del asistente | Cualquier pyme que venda por internet o use ordenadores |
 | **GitHub** | 1 | Trucos para analizar y reutilizar proyectos públicos de software | Equipos técnicos y consultores |
-| **Herramientas** | 5 | Utilidades puntuales: apps gratuitas que sustituyen software de pago, datos de cripto, descargas | Pymes con presupuesto ajustado |
-| **Marketing** | 9 | El ciclo completo de marketing de una pyme: diagnóstico, marca, plan, campaña, contenido, legal, medición | Comercios, clínicas, restaurantes, servicios |
+| **Herramientas** | 8 | Utilidades puntuales: apps gratuitas que sustituyen software de pago, datos de cripto, descargas, emuladores de Android, conversión de documentos y ejecución de APKs | Pymes con presupuesto ajustado |
+| **Marketing** | 10 | El ciclo completo de marketing de una pyme: diagnóstico, marca, plan, campaña, contenido, legal, medición y recreación original de estilos de vídeo | Comercios, clínicas, restaurantes, servicios |
 | **Meta** | 4 | El "bibliotecario" del pañol: elige la herramienta correcta, busca nuevas, audita antes de instalar | Quien coordina el trabajo del asistente |
-| **Réplica** | 11 | Reproducir una aplicación existente (con código y marca propios) desde el análisis hasta la publicación | Emprendedores y empresas que quieren su propia app |
+| **Réplica** | 12 | Reproducir una aplicación existente (con código y marca propios) desde el análisis y los datos reales hasta la publicación | Emprendedores y empresas que quieren su propia app |
 | **Toolkits** | 1 | Kit externo de agentes y skills de referencia (Everything Claude Code) | Equipos avanzados |
 | **TradingView** | 6 | Análisis de gráficos, estrategias de inversión, backtesting, práctica sin riesgo | Inversores, asesores y traders |
 
@@ -52,7 +52,7 @@ Este repositorio es la estantería donde viven esos manuales. Cada skill:
 
 Cada ficha responde a cuatro preguntas: **qué resuelve**, **qué hace por ti**, **un ejemplo real** y **qué entregable deja**.
 
-### 3.1 BALDA: DESARROLLO (9 skills) — "El taller"
+### 3.1 BALDA: DESARROLLO (11 skills) — "El taller"
 
 La balda del trabajo técnico diario de una pyme: publicar su web, comprobar que funciona, protegerla, preparar propuestas que cumplan la ley y — para comercios — montar cámaras inteligentes que cuentan personas.
 
@@ -110,6 +110,18 @@ La balda del trabajo técnico diario de una pyme: publicar su web, comprobar que
 - **Ejemplo real:** una cafetería quiere medir afluencia por franjas horarias sin instalar un sistema cerrado de marca.
 - **Entregable:** diseño del servicio + lista de material + plan legal + guion de puesta en marcha.
 
+#### 10. auditoria-red-wiretap
+- **Qué resuelve:** la red interna del cliente (wifi, ordenadores, impresoras) es invisible: nadie sabe exactamente qué hay conectado ni si el cortafuegos cubre de verdad.
+- **Qué hace por ti:** audita la red local con un monitor de código abierto (Wiretap): instalación verificada con huella criptográfica (SHA-256), lectura del panel y su puntuación de seguridad, y señales de qué corregir primero.
+- **Ejemplo real:** una gestoría quiere comprobar que el wifi de visitantes está separado del de facturación antes de cualquier incidente.
+- **Entregable:** panel de red instalado + puntuación de seguridad + lista de mejoras priorizadas.
+
+#### 11. aprendizaje-vibewise
+- **Qué resuelve:** los asistentes de IA tienden a improvisar diseño y código sin parar a aprender cómo trabaja cada proyecto.
+- **Qué hace por ti:** activa un modo de aprendizaje gobernado en el asistente: presenta puntos de control de diseño ANTES de escribir código y guarda notas de aprendizaje dentro del proyecto, para que cada encargo deje aprendido el estilo y las decisiones.
+- **Ejemplo real:** la web de un cliente debe seguir su estilo propio; el asistente enseña el diseño para aprobación antes de construir nada.
+- **Entregable:** proyecto con aprendizaje acumulado y puntos de control activos.
+
 ---
 
 ### 3.2 BALDA: GITHUB (1 skill) — "La lupa sobre el código público"
@@ -122,9 +134,9 @@ La balda del trabajo técnico diario de una pyme: publicar su web, comprobar que
 
 ---
 
-### 3.3 BALDA: HERRAMIENTAS (5 skills) — "La caja de utilidades"
+### 3.3 BALDA: HERRAMIENTAS (8 skills) — "La caja de utilidades"
 
-Cinco fichas de herramientas externas de código abierto, con instrucciones de instalación y uso, para resolver necesidades puntuales sin pagar licencias.
+Ocho fichas de herramientas externas de código abierto, con instrucciones de instalación y uso, para resolver necesidades puntuales sin pagar licencias.
 
 #### 1. apps-libres-pyme
 - **Qué resuelve:** una pyme paga cada mes por hoja de cálculo, documentos, presentaciones, correo o CRM en la nube.
@@ -156,9 +168,27 @@ Cinco fichas de herramientas externas de código abierto, con instrucciones de i
 - **Ejemplo real:** un asesor contrasta su tesis sobre una acción con el debate de varios analistas automáticos.
 - **Entregable:** informe de debate con posturas enfrentadas y conclusión.
 
+#### 6. apkstart
+- **Qué resuelve:** probar una app de Android en el PC exige instalar emuladores pesados o herramientas incómodas.
+- **Qué hace por ti:** ficha de ApkStart: doble clic en un APK y la aplicación corre en una ventana independiente del PC, con su icono, sin abrir ningún entorno de desarrollo.
+- **Ejemplo real:** comprobar en el PC del taller la app de reservas antes de enviarla al cliente.
+- **Entregable:** apps de Android ejecutándose en el PC con un doble clic.
+
+#### 7. emulador-android-pc
+- **Qué resuelve:** hay que elegir con qué emulador probar apps de Android y muchos cargan anuncios o envían datos.
+- **Qué hace por ti:** ficha comparada de emuladores con recomendación principal de código abierto (Androidbox) y la auditoría de seguridad de las opciones.
+- **Ejemplo real:** decidir con confianza con qué herramienta probar las apps en el PC del equipo.
+- **Entregable:** decisión documentada + pasos de instalación verificados.
+
+#### 8. markitdown
+- **Qué resuelve:** los clientes envían documentos en formatos cerrados (PDF, Word, Excel, PowerPoint) que el asistente no puede leer directamente.
+- **Qué hace por ti:** convierte esos documentos a texto limpio con la herramienta oficial de Microsoft, sin perder tablas ni datos, para que el asistente trabaje con ellos.
+- **Ejemplo real:** la gestoría manda su contrato y su normativa; el asistente los lee completos al preparar la propuesta.
+- **Entregable:** documentos del cliente en texto limpio, listos para cualquier trabajo.
+
 ---
 
-### 3.4 BALDA: MARKETING (9 skills) — "El universo marketing"
+### 3.4 BALDA: MARKETING (10 skills) — "El universo marketing"
 
 Esta balda es una **cadena de montaje completa**: cada skill es un eslabón y, encadenadas, llevan a una pyme desde "no sé por dónde empezar" hasta "mido resultados cada mes". El orden natural es: diagnóstico → marca → plan → campaña → contenido → control legal → medición.
 
@@ -216,6 +246,12 @@ Esta balda es una **cadena de montaje completa**: cada skill es un eslabón y, e
 - **Ejemplo real:** el dueño de un restaurante pone su propia voz en los vídeos sin grabar cada frase.
 - **Entregable:** locuciones de audio con la voz de la marca, generadas en local.
 
+#### 10. reelmimic
+- **Qué resuelve:** recrear el estilo de un vídeo de referencia (ritmo de montaje, planos, transiciones, color) sin copiar absolutamente nada del original.
+- **Qué hace por ti:** analiza el reel de referencia y produce una animación 2D o motion graphics ORIGINAL con la app local ReelMimic, guiada por agentes y con auditoría de seguridad previa de la herramienta.
+- **Ejemplo real:** una cafetería quiere vídeos con el ritmo de la cuenta que le gusta, pero con su marca y su contenido.
+- **Entregable:** vídeos originales con el estilo aprendido + informes de montaje.
+
 ---
 
 ### 3.5 BALDA: META (4 skills) — "El bibliotecario y el guardia de seguridad"
@@ -229,7 +265,7 @@ Estas cuatro skills no hacen el trabajo: **deciden quién lo hace y comprueban q
 - **Entregable:** plan de trabajo con las skills elegidas y su orden.
 
 #### 2. finding-skills
-- **Qué resuelve:** el catálogo propio son 46 skills; el ecosistema mundial tiene cientos de miles. Encontrar la mejor para una tarea es un trabajo en sí.
+- **Qué resuelve:** el catálogo propio son 53 skills; el ecosistema mundial tiene cientos de miles. Encontrar la mejor para una tarea es un trabajo en sí.
 - **Qué hace por ti:** busca en el directorio mundial de skills (más de 700.000, con contadores de instalaciones), en GitHub y en el catálogo local; propone un **top 3**, audita el repositorio antes de instalar y solo instala con aprobación humana.
 - **Ejemplo real:** se necesita una skill para facturación electrónica española; aparece, se audita y se instala con permiso.
 - **Entregable:** propuesta razonada de 2-3 skills + auditoría de seguridad de cada una.
@@ -248,9 +284,9 @@ Estas cuatro skills no hacen el trabajo: **deciden quién lo hace y comprueban q
 
 ---
 
-### 3.6 BALDA: RÉPLICA (11 skills) — "La fábrica de aplicaciones"
+### 3.6 BALDA: RÉPLICA (12 skills) — "La fábrica de aplicaciones"
 
-Esta balda permite a una pyme **tener su propia versión de una aplicación que ya funciona en el mercado** (por ejemplo, una app de reservas, de reparto o de gestión), construida desde cero con **código y marca propios** — el procedimiento prohíbe copiar código, textos y activos del original. Es una cadena de 11 pasos, del análisis al lanzamiento.
+Esta balda permite a una pyme **tener su propia versión de una aplicación que ya funciona en el mercado** (por ejemplo, una app de reservas, de reparto o de gestión), construida desde cero con **código y marca propios** — el procedimiento prohíbe copiar código, textos y activos del original. Es una cadena de 12 pasos, del análisis al lanzamiento.
 
 #### 1. replica-recon — el reconocimiento
 - **Qué resuelve:** antes de construir, hay que saber exactamente qué hace la aplicación original.
@@ -306,6 +342,12 @@ Esta balda permite a una pyme **tener su propia versión de una aplicación que 
 - **Qué resuelve:** pasar de "funciona en mi ordenador" a "funciona para clientes reales" tiene decenas de detalles.
 - **Qué hace por ti:** publica en dominio propio con puerta de preflight (pruebas en verde, paridad mínima, rebranding limpio, páginas legales arriba), base de datos y variables de producción, DNS y correo, Stripe en modo real, redirecciones de acceso, monitorización y compilaciones móviles para TestFlight y Play.
 - **Entregable:** aplicación publicada, monitorizada y entregable.
+
+#### 12. replica-recon-datos — los datos reales
+- **Qué resuelve:** el reconocimiento inicial mira pantallas públicas; los datos que la app mueve por dentro solo se ven de verdad observando el tráfico real.
+- **Qué hace por ti:** tras el mapa de replica-recon, captura el tráfico de red real del objetivo y verifica el modelo de datos, para que la copia tenga la misma columna vertebral que el original.
+- **Ejemplo real:** la app de reservas del competidor guarda las reservas de un modo que solo se descubre viendo cómo viajan los datos.
+- **Entregable:** modelo de datos verificado + capturas de tráfico documentadas.
 
 ---
 
@@ -369,10 +411,10 @@ Una skill resuelve un trabajo; un **pipeline** resuelve un proyecto entero. El o
 7. **Medición** — informe mensual que realimenta el plan.
 
 ### Pipeline "Réplica" (una app propia, de la idea al lanzamiento)
-Reconocimiento → Investigación de mercado → Arquitectura → Diseño → Construcción → Backend → Rebranding → Pruebas → Comparación → Lanzamiento → Publicación.
+Reconocimiento → Datos reales → Investigación de mercado → Arquitectura → Diseño → Construcción → Backend → Rebranding → Pruebas → Comparación → Lanzamiento → Publicación.
 
 ### Pipeline "Propuesta y entrega" (un proyecto técnico para un cliente)
-Propuesta legalmente correcta → despliegue de la web → pruebas automáticas → auditoría de seguridad → informe en lenguaje llano.
+Documentos del cliente convertidos a texto (MarkItDown, opcional) → Propuesta legalmente correcta → despliegue de la web → pruebas automáticas → auditoría de seguridad → informe en lenguaje llano.
 
 **Regla de oro:** el cliente no necesita saber qué skill se usa. Pide el resultado en español; el sistema elige el camino.
 
@@ -388,7 +430,7 @@ Propuesta legalmente correcta → despliegue de la web → pruebas automáticas 
 | **Gestoría / asesoría** | "Mi web es lenta y me da miedo lo de protección de datos" | analisis-dependencias → despliegue-web → legal-marketing → informe-seguridad-cliente |
 | **Taller / servicio técnico** | "Quiero una app para que mis clientes pidan cita" | replica-recon → architect → build → backend → test → deploy |
 | **Academia / formación** | "Quiero mis cursos con mi marca" | apps-libres-pyme → replica-* → despliegue-web |
-| **Emprendedor** | "He visto una app que funciona; quiero la mía" | replica completa (11 pasos) |
+| **Emprendedor** | "He visto una app que funciona; quiero la mía" | replica completa (12 pasos) |
 | **Inversor / asesor financiero** | "Analiza este valor y pruébame la estrategia" | chart-analysis → strategy-report → replay-practice |
 | **Cualquier pyme** | "No sé qué herramientas de IA me convienen" | orquestador → finding-skills → auditoria-repo-github |
 
@@ -396,7 +438,7 @@ Propuesta legalmente correcta → despliegue de la web → pruebas automáticas 
 
 ## 6. GARANTÍAS Y FORMA DE TRABAJO
 
-1. **Control de calidad automático:** el validador del repositorio revisa todas las skills y exige 0 errores antes de aceptar cambios. Actualmente: 46 skills, 0 errores.
+1. **Control de calidad automático:** el validador del repositorio revisa todas las skills y exige 0 errores antes de aceptar cambios. Actualmente: 53 skills, 0 errores.
 2. **Versionado profesional:** cada skill lleva versión (0.1.0, 0.2.0…). Los cambios que rompen suben la versión mayor; las capacidades nuevas, la menor; los arreglos, la de parche.
 3. **Trazabilidad:** cada skill documenta cuándo debe usarse y qué entrega. Todo queda por escrito.
 4. **Auditoría antes de instalar:** ninguna herramienta externa entra sin pasar revisión de seguridad.
@@ -410,7 +452,7 @@ Propuesta legalmente correcta → despliegue de la web → pruebas automáticas 
 
 - **Skill (habilidad):** manual de procedimiento que enseña a un asistente de IA a ejecutar un trabajo concreto con calidad de empresa.
 - **Agente de IA:** programa que, además de conversar, ejecuta acciones (crear archivos, publicar, consultar datos) siguiendo instrucciones.
-- **Repositorio:** carpeta pública y versionada donde vive el proyecto; aquí, el pañol con las 46 skills.
+- **Repositorio:** carpeta pública y versionada donde vive el proyecto; aquí, el pañol con las 53 skills.
 - **Validador:** programa que comprueba automáticamente que cada skill cumple el formato y las reglas. Debe dar 0 errores.
 - **Pipeline (cadena):** varias skills encadenadas para resolver un proyecto completo.
 - **RGPD / LOPDGDD:** normativa europea y española de protección de datos personales.
@@ -457,8 +499,8 @@ Propuesta legalmente correcta → despliegue de la web → pruebas automáticas 
 
 ## 9. CÓMO CONTARLO EN UNA FRASE
 
-> **"Un pañol de 46 herramientas probadas que convierten a un asistente de IA en un equipo de trabajo completo para una pyme: marketing, web, aplicaciones, seguridad y medición, con control de calidad automático y en español."**
+> **"Un pañol de 53 herramientas probadas que convierten a un asistente de IA en un equipo de trabajo completo para una pyme: marketing, web, aplicaciones, seguridad y medición, con control de calidad automático y en español."**
 
 ---
 
-*Fin del documento fuente. Los datos de conteo, categorías y nombres proceden del registro oficial del repositorio y están verificados por su validador automático (46 skills · 0 errores · CI verde).*
+*Fin del documento fuente. Los datos de conteo, categorías y nombres proceden del registro oficial del repositorio y están verificados por su validador automático (53 skills · 0 errores · CI verde).*

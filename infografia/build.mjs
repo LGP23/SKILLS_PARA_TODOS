@@ -8,10 +8,18 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const KIT_DIR = pathToFileURL("<RUTA_LOCAL>/.config/opencode/skills/anatomy/kit/");
+// Ruta del kit Anatomy: se pasa por variable de entorno, NUNCA versionada
+// (una ruta personal en el repo cuenta como información sensible).
+// [EN] Anatomy kit path comes from an environment variable, never committed.
+// PowerShell:  $env:KIT_ANATOMY_DIR = "$HOME\.config\opencode\skills\anatomy"
+const RAIZ_KIT = (process.env.KIT_ANATOMY_DIR || "").replace(/[\\/]+$/, "");
+if (!RAIZ_KIT) {
+  throw new Error("Define KIT_ANATOMY_DIR con la ruta de la skill anatomy (p. ej. <carpeta-usuario>\\.config\\opencode\\skills\\anatomy). Nunca se versiona una ruta personal.");
+}
+const KIT_DIR = pathToFileURL(RAIZ_KIT + "/kit/");
 const k = await import(KIT_DIR + "iso-kit.mjs");
 const A = await import(KIT_DIR + "audit.mjs");
-const { kitScript } = await import(pathToFileURL("<RUTA_LOCAL>/.config/opencode/skills/anatomy/scripts/inline-kit.mjs"));
+const { kitScript } = await import(pathToFileURL(RAIZ_KIT + "/scripts/inline-kit.mjs"));
 
 const { REPO, CATEGORIES, TOTAL, FASES, aguja } = await import(new URL("./modelo.mjs", import.meta.url));
 
@@ -567,7 +575,7 @@ const body2 = k.plateHtml({
   readout: `${iniciales.name} · ${iniciales.n} skills · prestadas: 0`,
   keys: [
     { mark: "lit", label: "La tarjeta-skill en tránsito: una skill viajando del pañol al proyecto" },
-    { mark: "raised", label: "Las 8 baldas de categorías con su número real de skills (46 en total)" },
+    { mark: "raised", label: `Las 8 baldas de categorías con su número real de skills (${TOTAL} en total)` },
   ],
   caption:
     `El repositorio es un pañol de skills para agentes de código. Las ${TOTAL} herramientas esperan en 8 baldas por categoría — desarrollo 9, herramientas 5, marketing 9, meta 4, replica 11, toolkits 1, tradingview 6, github 1 — y cada balda lleva su número grabado en una placa. Antes de prestar, el validador (python tests/validar_skills.py) revisa la tarjeta y su aguja solo descansa en 0 errores: es la exigencia del repo. Un proyecto pyme pide la suya con \`npx skills add ${REPO}\` y la caja se la queda.`,
