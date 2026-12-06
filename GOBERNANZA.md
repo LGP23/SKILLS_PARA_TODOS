@@ -70,6 +70,41 @@
 | `python tests/validar_skills.py` | Forma, idioma y registro de skills |
 | `python tests/validar_skills.py --generar-registry` | Regenera `registry.json` desde los SKILL.md |
 | `.github/workflows/validar-skills.yml` | CI bloqueante en cada push/PR |
+| `python tests/escanear_sensibles.py` | Sin información sensible en el árbol |
+| `python tests/escanear_sensibles.py --historico` | Auditoría integral del histórico |
+| `python tests/escanear_sensibles.py --dist web/dist` | La web publicada no filtra nada |
+| `.github/workflows/seguridad.yml` | Gitleaks + escáner propio en cada push/PR |
+| `.githooks/pre-commit` | Bloquea el commit antes de que salga de tu máquina |
+
+## Seguridad del repo (obligatorio)
+
+Este repo es público y su contenido se instala y **se ejecuta** en las máquinas
+de clientes y compañeros. Las reglas siguientes no son consejos: son el
+protocolo. [EN] This repo is public and its content runs on client machines.
+These rules are protocol, not advice.
+
+1. **Nunca en el repo:** credenciales, tokens, claves API, datos de clientes,
+   capturas de entornos reales, rutas con nombre de usuario (`C:\Users\…`,
+   `/home/…`), o contenido de terceros instalado localmente (`.opencode/`).
+2. **Definición única de "sensible":** `tests/patrones_sensibles.json`.
+   Amplíala ahí, no en cada sitio.
+3. **Tres capas que bloquean:** hook pre-commit local → CI (`gitleaks` +
+   escáner propio) → escáner de la web antes de publicar. Si una capa
+   encuentra algo, todo se detiene.
+4. **Commit con email noreply de GitHub** (`usuario@users.noreply.github.com`):
+   nunca con un Gmail o email personal en `git config`.
+5. **Ningún PR externo se fusiona sin revisión humana.** Todo repo/PR de
+   terceros pasa por `auditoria-repo-github` antes de aceptarse.
+6. **Protección de rama en `main`:** push directo prohibido, force-push
+   prohibido; solo PR revisados.
+7. **2FA obligatoria** en las cuentas con acceso de escritura.
+
+### Protocolo de fuga (si pese a todo se publica algo sensible)
+
+1. **Rotar inmediatamente** la credencial expuesta (borrar el dato no basta).
+2. Quitar el dato del árbol y regenerar lo que dependa de él.
+3. Evaluar reescritura del histórico (`git filter-repo` + force-push coordinado).
+4. Registrar el incidente en el log de la asociación con fecha y alcance.
 
 ## Roles (equipo actual)
 

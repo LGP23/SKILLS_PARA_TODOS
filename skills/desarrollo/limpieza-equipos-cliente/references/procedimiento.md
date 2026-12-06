@@ -73,7 +73,7 @@ issues #770 y #774 del repo oficial). Protocolo:
 ## Mantenimiento periódico del PC propio (asociación)
 
 BCU no desinstala nada solo (y no debe hacerlo). Montaje real (PC de la
-asociación, 2026-11, BCU 6.3 portable en `C:\Users\M_IA_\Tools\BCUninstaller`):
+asociación, 2026-11, BCU 6.3 portable en una carpeta `Tools\BCUninstaller` del PC):
 
 1. **Informe mensual** (tarea programada `Asociacion-BCU-InformeMensual`,
    día 1 de cada mes a las 10:00): ejecuta

@@ -8,10 +8,10 @@ import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const KIT_DIR = pathToFileURL("C:/Users/M_IA_/.config/opencode/skills/anatomy/kit/");
+const KIT_DIR = pathToFileURL("<RUTA_LOCAL>/.config/opencode/skills/anatomy/kit/");
 const k = await import(KIT_DIR + "iso-kit.mjs");
 const A = await import(KIT_DIR + "audit.mjs");
-const { kitScript } = await import(pathToFileURL("C:/Users/M_IA_/.config/opencode/skills/anatomy/scripts/inline-kit.mjs"));
+const { kitScript } = await import(pathToFileURL("<RUTA_LOCAL>/.config/opencode/skills/anatomy/scripts/inline-kit.mjs"));
 
 const { REPO, CATEGORIES, TOTAL, FASES, aguja } = await import(new URL("./modelo.mjs", import.meta.url));
 

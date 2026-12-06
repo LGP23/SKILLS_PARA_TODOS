@@ -1,0 +1,56 @@
+# CI de seguridad: gitleaks (patrones oficiales) + escáner propio del repo.
+# [EN] Security CI: gitleaks (official patterns) + the repo's own scanner.
+name: seguridad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"  # cada lunes: auditoría integral del histórico
+  workflow_dispatch:
+
+jobs:
+  escaneo-sensibles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Escanear el árbol de trabajo
+        run: python tests/escanear_sensibles.py
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repo (histórico completo)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  auditoria-historica:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repo (histórico completo)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Escáner propio sobre TODO el histórico
+        run: python tests/escanear_sensibles.py --historico

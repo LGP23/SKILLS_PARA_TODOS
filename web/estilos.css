@@ -1,0 +1,272 @@
+/* Web-catálogo SKILLS_PARA_TODOS — estilo papel técnico claro.
+   [EN] Catalog web styles: light technical paper. */
+
+:root {
+  --papel: #F7F3EA;
+  --tinta: #1C1A15;
+  --tinta-suave: #5C564A;
+  --linea: #D9D0BD;
+  --linea-fuerte: #1C1A15;
+  --acento: #B4462B;
+  --acento-claro: #F3E0D8;
+  --teal: #1F6F6B;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.marco {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a { color: var(--teal); }
+a:hover { color: var(--acento); }
+
+code, pre {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: #EFE9DB;
+  border: 1px solid var(--linea);
+}
+
+code { padding: 0.1em 0.35em; }
+pre { padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+pre code { padding: 0; background: none; border: none; }
+
+.saltar {
+  position: absolute; left: -999px; top: 0;
+  background: var(--tinta); color: var(--papel); padding: 8px 14px;
+}
+.saltar:focus { left: 8px; top: 8px; z-index: 50; }
+
+/* ---- cabecera ---- */
+
+.cabecera {
+  border-bottom: 1px solid var(--linea-fuerte);
+  background: var(--papel);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.cabecera .marco {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px; padding-top: 12px; padding-bottom: 12px;
+}
+
+.logo {
+  font-family: var(--mono); font-size: 0.95rem; font-weight: 700;
+  color: var(--tinta); text-decoration: none; letter-spacing: 0.06em;
+}
+.logo-sep { color: var(--acento); }
+
+.nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav a {
+  font-family: var(--mono); font-size: 0.78rem; text-decoration: none;
+  color: var(--tinta); padding: 5px 10px; border: 1px solid transparent;
+}
+.nav a:hover { border-color: var(--linea-fuerte); color: var(--tinta); }
+.nav-ext { color: var(--acento) !important; }
+
+/* ---- hero y secciones ---- */
+
+.hero { padding: 48px 0 8px; }
+
+.etiqueta-seccion {
+  color: var(--acento); text-transform: uppercase;
+  border-top: 1px solid var(--linea-fuerte);
+  padding-top: 10px; margin: 0 0 14px;
+}
+
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 8px 0 14px; }
+h2 { font-size: 1.6rem; line-height: 1.2; margin: 8px 0 10px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; }
+
+section { margin: 56px 0; }
+
+.hero-sub { max-width: 46em; font-size: 1.12rem; }
+.hero-en { color: var(--tinta-suave); font-size: 0.92rem; font-style: italic; }
+
+.instalacion { margin-top: 26px; }
+
+.cifras {
+  display: flex; gap: 40px; flex-wrap: wrap;
+  border: 1px solid var(--linea-fuerte);
+  padding: 18px 24px; margin-top: 30px; max-width: 560px;
+}
+.cifra { display: flex; flex-direction: column; }
+.cifra-num { font-size: 2.2rem; font-weight: 700; line-height: 1; }
+
+/* ---- controles de búsqueda ---- */
+
+.controles { margin: 18px 0 10px; }
+
+#buscar {
+  width: 100%; max-width: 520px; padding: 10px 14px;
+  font-family: var(--mono); font-size: 0.9rem;
+  background: #FDFBF5; border: 1px solid var(--linea-fuerte); color: var(--tinta);
+}
+#buscar:focus { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+.chip {
+  font-family: var(--mono); font-size: 0.75rem;
+  background: none; color: var(--tinta);
+  border: 1px solid var(--linea-fuerte); padding: 4px 10px;
+  cursor: pointer;
+}
+.chip:hover { background: #EFE9DB; }
+.chip.activo { background: var(--tinta); color: var(--papel); }
+.chip span { color: var(--acento); }
+.chip.activo span { color: var(--acento-claro); }
+
+/* ---- grid de tarjetas ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px; margin-top: 16px;
+}
+
+.tarjeta {
+  display: flex; flex-direction: column; gap: 6px;
+  background: #FDFBF5; border: 1px solid var(--linea);
+  padding: 16px 16px 12px; text-decoration: none; color: var(--tinta);
+  position: relative;
+}
+.tarjeta::after {
+  content: ""; position: absolute; right: 6px; bottom: 6px;
+  width: 8px; height: 8px;
+  border-right: 1px solid var(--linea-fuerte); border-bottom: 1px solid var(--linea-fuerte);
+}
+.tarjeta:hover { border-color: var(--linea-fuerte); color: var(--tinta); }
+.tarjeta:hover::after { background: var(--acento); }
+.tarjeta.oculta { display: none; }
+
+.tarjeta-cat { color: var(--tinta-suave); margin: 0; }
+.tarjeta h3 { margin: 0; }
+.tarjeta-desc {
+  margin: 0; font-size: 0.88rem; color: var(--tinta-suave); line-height: 1.5;
+}
+.tarjeta-meta { margin: auto 0 0; color: var(--tinta-suave); }
+
+/* ---- badges de estado ---- */
+
+.badge {
+  font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase;
+  padding: 2px 8px; border: 1px solid currentColor; margin-left: 6px;
+}
+.estado-beta { color: #9A6A12; }
+.estado-estable { color: var(--teal); }
+.estado-deprecada { color: var(--acento); }
+
+/* ---- ficha de skill ---- */
+
+.migas { margin: 26px 0 0; color: var(--tinta-suave); }
+.migas a { color: var(--tinta-suave); }
+
+.ficha-cabecera { margin-top: 10px; }
+.ficha-meta { color: var(--tinta-suave); }
+.ficha-desc { max-width: 48em; font-size: 1.05rem; }
+.disparadores { max-width: 48em; }
+
+.ficha-cuerpo h1, .ficha-cuerpo h2 { font-size: 1.25rem; margin-top: 30px; }
+.ficha-cuerpo table {
+  border-collapse: collapse; width: 100%; font-size: 0.92rem;
+}
+.ficha-cuerpo th, .ficha-cuerpo td {
+  border: 1px solid var(--linea); padding: 7px 10px; text-align: left;
+  vertical-align: top;
+}
+.ficha-cuerpo th { background: #EFE9DB; font-family: var(--mono); font-size: 0.78rem; }
+.ficha-cuerpo blockquote {
+  border-left: 3px solid var(--acento); margin: 14px 0; padding: 4px 18px;
+  color: var(--tinta-suave);
+}
+
+.volver { margin: 40px 0 60px; }
+
+/* ---- pipelines ---- */
+
+.pipeline { border-top: 1px solid var(--linea-fuerte); padding-top: 26px; margin-top: 44px; }
+
+.cadena { list-style: none; margin: 14px 0 0; padding: 0; }
+
+.eslabon {
+  display: flex; gap: 18px; padding: 16px 0;
+  border-bottom: 1px dashed var(--linea);
+}
+.paso-num {
+  color: var(--acento); font-size: 1.3rem; font-weight: 700; min-width: 44px;
+  line-height: 1.2;
+}
+.paso-skill { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
+.paso-skill a { color: var(--tinta); }
+.paso-io { margin: 3px 0; font-size: 0.92rem; color: var(--tinta-suave); }
+.paso-io .mono {
+  background: #EFE9DB; border: 1px solid var(--linea);
+  padding: 1px 6px; margin-right: 6px; color: var(--tinta);
+}
+
+/* ---- gobernanza ---- */
+
+.doc { border-top: 1px solid var(--linea-fuerte); padding-top: 22px; margin-top: 40px; }
+.doc h2 { font-family: var(--mono); font-size: 1.1rem; letter-spacing: 0.03em; }
+.doc table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.doc th, .doc td { border: 1px solid var(--linea); padding: 7px 10px; text-align: left; vertical-align: top; }
+.doc th { background: #EFE9DB; font-family: var(--mono); font-size: 0.78rem; }
+.doc blockquote { border-left: 3px solid var(--acento); margin: 14px 0; padding: 4px 18px; color: var(--tinta-suave); }
+
+/* ---- ciclo / listas ---- */
+
+.ciclo { max-width: 52em; }
+.ciclo li { margin-bottom: 10px; }
+
+.boton {
+  display: inline-block; margin: 4px 8px 4px 0;
+  font-family: var(--mono); font-size: 0.8rem; text-decoration: none;
+  border: 1px solid var(--linea-fuerte); padding: 8px 16px; color: var(--tinta);
+  background: #FDFBF5;
+}
+.boton:hover { background: var(--tinta); color: var(--papel); }
+.boton.secundario { border-style: dashed; }
+
+/* ---- pie ---- */
+
+.pie {
+  border-top: 1px solid var(--linea-fuerte);
+  margin-top: 70px; padding: 26px 0 40px;
+  font-size: 0.92rem; color: var(--tinta-suave);
+}
+.pie .mono { color: var(--tinta-suave); }
+
+/* ---- responsive ---- */
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.8rem; }
+  .cifras { gap: 22px; }
+  .eslabon { gap: 10px; }
+  .paso-num { min-width: 30px; font-size: 1.05rem; }
+}

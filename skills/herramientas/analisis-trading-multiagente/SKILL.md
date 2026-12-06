@@ -51,7 +51,7 @@ Carpeta propia, separada de otros proyectos (sin tocar KRONOS):
 
 ```powershell
 # Carpeta del proyecto
-cd C:\Users\M_IA_\Desktop\PROYECTOS_GITHUB_GALICIABOT
+cd <RUTA_DE_PROYECTO>
 git clone https://github.com/TauricResearch/TradingAgents.git TRADINGAGENTS_
 cd TRADINGAGENTS_
 
@@ -88,7 +88,7 @@ Flujo típico:
 - Repo: https://github.com/TauricResearch/TradingAgents
 - Organización: https://github.com/TauricResearch · Web: https://tauric.ai
 - Paper: https://arxiv.org/abs/2412.20138
-- Instalación local actual: `C:\Users\M_IA_\Desktop\PROYECTOS_GITHUB_GALICIABOT\TRADINGAGENTS_`
+- Instalación local actual: carpeta `TRADINGAGENTS_` dentro del proyecto de la asociación (no publicar rutas personales).
 
 ## Cobertura de datos y puente con datos-cripto
 

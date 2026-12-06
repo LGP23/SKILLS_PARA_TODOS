@@ -33,6 +33,18 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina
    skills de `skills/desarrollo/`. El marketing de clientes usa las de
    `skills/marketing/` (decir "universo marketing" activa el pipeline completo).
    Cumplimiento legal (RGPD, LSSI, etc.) vía `propuesta-pyme` y `security-audit`.
+8. **El repo público nunca lleva información sensible.** Prohibido versionar
+   credenciales, tokens, datos de clientes, capturas de entornos reales o rutas
+   con nombre de usuario. El escáner (`tests/escanear_sensibles.py`) y el hook
+   de pre-commit bloquean lo que se cuele; detalles en GOBERNANZA.md.
+   [EN] The public repo never carries sensitive information: no credentials,
+   client data, real-environment screenshots or personal user paths. The
+   scanner and the pre-commit hook block leaks.
+9. **Ningún PR externo se fusiona sin revisión humana.** Ante un repo, PR o
+   skill de terceros se usa `auditoria-repo-github` antes de aceptar nada:
+   este catálogo se instala en las máquinas de los clientes y un PR malicioso
+   es un ataque de supply chain. [EN] No external PR merges without human
+   review; run `auditoria-repo-github` on any third-party repo/PR first.
 
 ## Eficiencia de tokens
 
@@ -47,8 +59,9 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina
 |---|---|
 | `skills/` | Las skills, por categoría (los pipelines viven en `skills/meta/orquestador/pipelines/`) |
 | `plantillas/` | Plantilla para skills nuevas |
-| `tests/` | Validador de skills y pipelines |
+| `tests/` | Validador de skills y pipelines, escáner de información sensible |
 | `registry.json` | Manifest machine-readable (generado) |
 | `NORMA_IDIOMA.md` | Norma de idioma |
 | `GOBERNANZA.md` | Cómo se añade/versiona/retira |
 | `README.md` | Catálogo público |
+| `web/` | Generador de la web-catalogo pública (salida en CI, nunca versionada) |

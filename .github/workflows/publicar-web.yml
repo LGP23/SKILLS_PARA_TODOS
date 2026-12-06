@@ -1,0 +1,53 @@
+# Publicación de la web-catálogo en GitHub Pages.
+# El HTML se genera en el CI y se escanea antes de publicar: nunca se versiona.
+# [EN] Publishes the catalog web to GitHub Pages; HTML is generated and scanned
+# in CI, never committed.
+name: publicar-web
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "skills/**", "registry.json", "tests/**", "*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  generar-y-publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Descargar el repo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar la web (incluye escáner anti-fuga)
+        run: python web/generar_web.py
+
+      - name: Validar skills también (rojo si el catálogo está roto)
+        run: python tests/validar_skills.py --solo-errors
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

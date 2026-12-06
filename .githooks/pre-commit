@@ -1,0 +1,13 @@
+#!/bin/sh
+# Hook pre-commit: bloquea el commit si lo preparado lleva información sensible.
+# Actívalo una vez por clon:  git config core.hooksPath .githooks
+# [EN] Pre-commit hook: blocks the commit if staged files carry sensitive info.
+# Enable once per clone:  git config core.hooksPath .githooks
+echo "[pre-commit] Escaneando información sensible…"
+python tests/escanear_sensibles.py --staged || {
+  echo ""
+  echo "  COMMIT BLOQUEADO: información sensible en lo preparado."
+  echo "  Quita el dato (y rota la credencial si era real) y vuelve a intentarlo."
+  echo "  Omitir el hook NO está permitido (ver GOBERNANZA.md, protocolo de fuga)."
+  exit 1
+}

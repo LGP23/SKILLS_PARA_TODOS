@@ -59,6 +59,17 @@ registry.json                      # Manifiesto machine-readable (generado)
 Los pipelines (cadenas de skills) viven dentro de `skills/meta/orquestador/pipelines/`
 para que el instalador oficial los copie junto con la skill.
 
+## Web-catálogo pública
+
+Este repo publica una web con todo el catálogo navegable (buscador, fichas por
+skill, pipelines paso a paso y normas). La genera `web/generar_web.py` desde
+`registry.json` con una lista blanca de fuentes, y se escanea contra
+información sensible antes de publicarse. El HTML se genera en el CI y se
+publica en GitHub Pages; nunca se versiona.
+[EN] This repo publishes a browsable catalog website generated from
+`registry.json` with a source whitelist, scanned for sensitive info before
+release; the HTML is built in CI for GitHub Pages and never committed.
+
 ## Gobernanza y normas
 
 Este repositorio se gobierna con tres documentos obligatorios:
@@ -68,6 +79,7 @@ Este repositorio se gobierna con tres documentos obligatorios:
 | [NORMA_IDIOMA.md](NORMA_IDIOMA.md) | Español primero + mini-EN en todo el contenido |
 | [GOBERNANZA.md](GOBERNANZA.md) | Cómo añadir, versionar y retirar skills |
 | [AGENTS.md](AGENTS.md) | Reglas que todo agente lee en cada sesión |
+| [SECURITY.md](SECURITY.md) | Política de seguridad y reporte de vulnerabilidades |
 
 Cada skill tiene frontmatter con `name`, `version`, `estado` (beta/estable/deprecada)
 y `description` con disparadores en [ES] y [EN]. El manifiesto machine-readable es

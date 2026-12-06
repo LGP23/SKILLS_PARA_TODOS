@@ -14,3 +14,12 @@ node_modules/
 # viven en la máquina, NUNCA se suben al repo (solo skills propias)
 .opencode/
 
+# Web-catalogo generada: se construye en CI, nunca versionada
+# [EN] Generated catalog web: built in CI, never committed
+web/dist/
+
+# Bytecode de Python: nunca versionar (puede llevar rutas personales incrustadas)
+# [EN] Python bytecode: never commit (may embed personal user paths)
+__pycache__/
+*.pyc
+

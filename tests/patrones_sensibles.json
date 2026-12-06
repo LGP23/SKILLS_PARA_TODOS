@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "nota": "Definición única de 'información sensible' para: hook pre-commit, CI, auditoría de histórico y escáner de la web. [EN] Single source of truth for what counts as sensitive: pre-commit hook, CI, history audit and the web scanner. Editar aquí, no en cada sitio.",
+  "gravedad_alta": [
+    {
+      "id": "clave-privada",
+      "nombre": "Clave privada incrustada",
+      "regex": "-----BEGIN (RSA |EC |OPENSSH |PGP |DSA )?PRIVATE KEY"
+    },
+    {
+      "id": "aws-access-key",
+      "nombre": "Clave de acceso AWS",
+      "regex": "AKIA[0-9A-Z]{16}"
+    },
+    {
+      "id": "github-token",
+      "nombre": "Token de GitHub",
+      "regex": "gh[pousr]_[A-Za-z0-9]{30,}"
+    },
+    {
+      "id": "github-fine-grained",
+      "nombre": "Token fine-grained de GitHub",
+      "regex": "github_pat_[A-Za-z0-9_]{20,}"
+    },
+    {
+      "id": "openai-key",
+      "nombre": "Clave de API estilo OpenAI",
+      "regex": "sk-[A-Za-z0-9_-]{20,}"
+    },
+    {
+      "id": "slack-token",
+      "nombre": "Token de Slack",
+      "regex": "xox[baprs]-[A-Za-z0-9-]{10,}"
+    },
+    {
+      "id": "google-api-key",
+      "nombre": "Clave de API de Google",
+      "regex": "AIza[0-9A-Za-z_-]{35}"
+    },
+    {
+      "id": "stripe-live-key",
+      "nombre": "Clave live de Stripe",
+      "regex": "sk_live_[A-Za-z0-9]{10,}"
+    },
+    {
+      "id": "jwt",
+      "nombre": "Token JWT",
+      "regex": "eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{5,}"
+    },
+    {
+      "id": "asignacion-secreto",
+      "nombre": "Asignación de secreto con valor",
+      "regex": "(?i)(api[_-]?key|secret|password|passwd|pwd|token)\\s*[:=]\\s*[\"'][^\"']{8,}[\"']"
+    }
+  ],
+  "gravedad_media": [
+    {
+      "id": "email",
+      "nombre": "Dirección de correo",
+      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+    },
+    {
+      "id": "ip-privada-o-publica",
+      "nombre": "Dirección IP",
+      "regex": "\\b(?!0\\.0\\.0\\.0|127\\.0\\.0\\.1|255\\.255\\.255\\.255)(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\b"
+    },
+    {
+      "id": "ruta-usuario",
+      "nombre": "Ruta con nombre de usuario real",
+      "regex": "(?i)(C:\\\\+Users\\\\+[^\\s\"']+|/home/[A-Za-z0-9_.-]{2,}|/Users/[A-Za-z0-9_.-]{2,})"
+    }
+  ],
+  "permisos": {
+    "nota": "Cadenas que NO cuentan como hallazgo. La clave debe coincidir con el id del patrón. [EN] Strings that do NOT count as findings (documentation, examples, official noreply).",
+    "email": [
+      "example.com",
+      "example.test",
+      "example.org",
+      "usuario@users.noreply.github.com",
+      "@users.noreply.github.com",
+      "suscripciones@galiciabot.org"
+    ],
+    "ip-privada-o-publica": [
+      "0.0.0.0",
+      "127.0.0.1",
+      "255.255.255.255",
+      "192.0.2.1",
+      "10.0.0.1"
+    ],
+    "ruta-usuario": [
+      "C:\\Users\\…",
+      "/home/…",
+      "/Users/…"
+    ],
+    "asignacion-secreto": [
+      "process.env",
+      "os.environ",
+      "os.getenv",
+      "variables de entorno",
+      "environment variable",
+      "<TU_CLAVE>",
+      "TU_TOKEN",
+      "example-key",
+      "PLACEHOLDER"
+    ]
+  },
+  "excluir_rutas": {
+    "nota": "Rutas que el escáner nunca analiza (contienen la definición de los patrones o archivos generados). [EN] Paths never scanned (they hold the pattern definitions or generated files).",
+    "patrones": [
+      "tests/patrones_sensibles.json",
+      "tests/escanear_sensibles.py",
+      ".githooks/",
+      "web/dist/",
+      "web/generar_web.py"
+    ]
+  }
+}
