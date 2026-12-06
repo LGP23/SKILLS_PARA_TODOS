@@ -1,0 +1,911 @@
+EVIDENCIA DIRECTA DEL REPOSITORIO LGP23/SKILLS_PARA_TODOS
+Documento complementario del catálogo empresarial. Recoge, sin interpretación, el contenido real del repositorio: README oficial, normas de gobernanza y la ficha registrada de cada una de las 46 skills (nombre, categoría, versión, estado y descripción original en español).
+
+USO RECOMENDADO EN NOTEBOOKLM: este documento es la evidencia; el documento 01 es el relato para clientes. Si hay discrepancia entre ambos, prevalece este.
+
+===========================================================
+PARTE 1 - README OFICIAL DEL REPOSITORIO
+===========================================================
+
+# SKILLS_PARA_TODOS
+
+Repositorio central de **skills reutilizables** para agentes de código (OpenCode, Claude Code, Codex, Cursor, etc.).
+
+Cada carpeta bajo `skills/` es una skill independiente con su propio archivo `SKILL.md`. OpenCode las detecta y las carga bajo demanda cuando son relevantes para la tarea.
+
+## Instalación
+
+Desde cualquier proyecto:
+
+```bash
+# Instalar todas las skills de este repo en el proyecto actual
+npx skills add LGP23/SKILLS_PARA_TODOS
+
+# Instalar globalmente (disponible en cualquier proyecto de la máquina)
+npx skills add LGP23/SKILLS_PARA_TODOS -g
+```
+
+## Estructura
+
+```
+skills/
+├── tradingview/
+│   ├── mcp-connect/              # Conexión MCP TradingView (Fase 1)
+│   ├── chart-analysis/           # Análisis técnico de chart
+│   ├── replay-practice/          # Modo replay TradingView
+│   ├── multi-symbol-scan/        # Escáner multi-símbolo
+│   └── strategy-report/          # Informes de estrategia
+├── desarrollo/                   # Negocio pyme (antes: development)
+│   ├── propuesta-pyme/           # Propuestas legales y comerciales para pymes
+│   ├── despliegue-web/           # Deploy, dominio, SSL y rollback
+│   ├── vision-pymes/             # Visión por computador + checklist RGPD
+│   ├── pine-script/              # Desarrollo Pine Script
+│   └── security-audit/           # Auditoría de seguridad read-only
+├── github/
+│   └── url-tricks/               # Trucos de URL: gitdiagram, gitingest, gitreverse, gitmcp
+├── herramientas/                 # Referencias de herramientas externas
+│   ├── descarga-multi-host/      # cyberdrop-dl: descargas masivas multi-host asíncronas
+│   └── descarga-redes-sociales/  # cobalt: descargar vídeo/audio/subtítulos de redes sociales
+├── meta/
+│   └── finding-skills/           # Buscador de skills: skills.sh + GitHub + local
+├── replica/                      # Pack MIT de clonado de apps (11 skills encadenadas)
+│   └── ...                       # recon → architect → … → deploy (crédito: Jake Schincariol)
+├── toolkits/
+│   └── ecc/                      # ECC "Everything Claude Code": 63 agentes, 249 skills
+```
+
+Junto a `skills/`, en la raíz del repo:
+
+```
+plantillas/                        # Plantilla para skills nuevas
+tests/validar_skills.py            # Validador de forma, idioma, registro y pipelines
+tests/generar_catalogo_readme.py   # Regenera el catálogo del README
+registry.json                      # Manifiesto machine-readable (generado)
+.github/workflows/validar-skills.yml  # CI: valida idioma y forma en cada push
+```
+
+Los pipelines (cadenas de skills) viven dentro de `skills/meta/orquestador/pipelines/`
+para que el instalador oficial los copie junto con la skill.
+
+## Gobernanza y normas
+
+Este repositorio se gobierna con tres documentos obligatorios:
+
+| Documento | Qué garantiza |
+|---|---|
+| [NORMA_IDIOMA.md](NORMA_IDIOMA.md) | Español primero + mini-EN en todo el contenido |
+| [GOBERNANZA.md](GOBERNANZA.md) | Cómo añadir, versionar y retirar skills |
+| [AGENTS.md](AGENTS.md) | Reglas que todo agente lee en cada sesión |
+
+Cada skill tiene frontmatter con `name`, `version`, `estado` (beta/estable/deprecada)
+y `description` con disparadores en [ES] y [EN]. El manifiesto machine-readable es
+`registry.json` (generado, no editar a mano):
+
+```bash
+python tests/validar_skills.py                      # validar (CI rojo si hay errores)
+python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
+```
+
+
+
+
+
+## Catálogo de skills propias (46)
+
+| Skill | Categoría | Versión | Estado | Qué hace |
+|---|---|---|---|---|
+| analisis-dependencias | desarrollo | 0.1.0 | beta | Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras |
+| despliegue-web | desarrollo | 0.1.0 | beta | Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro |
+| informe-seguridad-cliente | desarrollo | 0.1.0 | beta | Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso |
+| limpieza-equipos-cliente | desarrollo | 0.1.0 | beta | Limpia equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller (BCU, open source Apache-2.0) siguiendo el procedimiento seguro de la asociac |
+| pine-script | desarrollo | 0.1.0 | beta | Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis |
+| playwright-web-testing | desarrollo | 0.1.0 | beta | Crear, depurar y mejorar tests end-to-end de navegador con Playwright: validar una app desplegada, reproducir un bug de interfaz, rellenar formularios, capturar pantallas y grabar sesiones de nav |
+| propuesta-pyme | desarrollo | 0.1.0 | beta | Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, EN |
+| security-audit | desarrollo | 0.1.0 | beta | Auditoría de seguridad de solo lectura para proyectos TradingView MCP: ejecuta security-audit.ps1 y verifica el código de salida |
+| vision-pymes | desarrollo | 0.1.0 | beta | Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi |
+| url-tricks | github | 0.1.0 | beta | Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt |
+| analisis-trading-multiagente | herramientas | 0.1.1 | beta | Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate |
+| apps-libres-pyme | herramientas | 0.1.0 | beta | Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc |
+| datos-cripto | herramientas | 0.1.0 | beta | Consultas de datos cripto de calidad con presupuesto controlado: precios, OHLC, mercado y trending de CoinGecko (plan Demo, 10k llamadas/mes con bloqueo local a 9.000) y TVL, fees e yields on-cha |
+| descarga-multi-host | herramientas | 0.1.0 | beta | Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI |
+| descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) |
+| campania-pyme | marketing | 0.1.0 | beta | Lleva una campaña de marketing de una pyme desde el brief hasta el lanzamiento y el seguimiento: objetivo único, oferta, audiencia, creativos, presupuesto de ads, control legal previo (RGPD, LSSI |
+| contenido-pyme | marketing | 0.1.0 | beta | Operación de contenido de una pyme: banco de ideas, producción aplicando la voz de marca, ritmo del calendario y flujo de aprobación humana antes de publicar |
+| diagnostico-marketing | marketing | 0.1.0 | beta | Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades |
+| legal-marketing | marketing | 0.1.0 | beta | Control legal del marketing en España: RGPD/LOPDGDD (datos, imágenes, consentimientos), LSSI (email comercial, opt-out), Ley 13/2022 (etiquetado de publicidad y patrocinios en redes), marca regis |
+| marca-pyme | marketing | 0.1.0 | beta | Crea el kit de marca completo de una pyme en un documento vivo: fundamentos, naming verificado, voz de marca, identidad visual y brief de logo |
+| medicion-ciclo | marketing | 0.1.0 | beta | Cierra el ciclo del universo marketing: mide los KPIs del plan contra la realidad (objetivos, canales, campañas, redes), produce el informe mensual con qué funcionó y qué no, y realimenta el plan |
+| plan-marketing-pyme | marketing | 0.1.0 | beta | Plan estratégico de marketing semestral para una pyme: objetivos medibles, buyer persona, canales elegidos por donde están los clientes, presupuesto realista y calendario |
+| psicologia-marketing | marketing | 0.1.0 | beta | Aplica psicología del marketing a cualquier pieza del universo: por qué la gente presta atención (ciencia de ganchos, sesgos, principios de Cialdini), y por qué los algoritmos la muestran (señale |
+| voz-marca-local | marketing | 0.1.0 | beta | Ficha de Voicebox (jamiepine/voicebox): estudio de voz open source que corre 100% local en el PC del cliente — clona la voz propia, genera TTS con varios motores y produce locuciones para reels, |
+| auditoria-repo-github | meta | 0.1.0 | beta | Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas |
+| finding-skills | meta | 0.1.0 | beta | Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local |
+| orquestador | meta | 0.1.0 | beta | Puerta de entrada del repositorio: lee la intención del usuario, consulta registry.json y elige el pipeline (cadena de skills) que corresponde |
+| revision-automatizacion | meta | 0.1.0 | beta | Revisa flujos de automatización, scripts, APIs, GitHub Actions y agentes de IA antes de conectarlos a sistemas o datos de clientes: seguridad, trazabilidad, reversibilidad |
+| replica-architect | replica | 0.1.0 | beta | Planifica el stack, el esquema de base de datos y la API del clon a partir del mapa de reconocimiento: elige tecnología aburrida y gestionada, convierte el modelo de datos en SQL real con índices |
+| replica-backend | replica | 0.1.0 | beta | Construye el backend del clon: auth, migraciones de base de datos y reglas de acceso, pagos con Stripe, correo, trabajos en segundo plano e integraciones de terceros solo a través de APIs oficial |
+| replica-brand | replica | 0.1.0 | beta | Nombra y rebrandea el clon para que sea del usuario: candidatos de nombre con comprobación de marca, dominio, store y handles que hay que ejecutar; nueva paleta con control de contraste; brief de |
+| replica-build | replica | 0.1.0 | beta | Reconstruye la app pantalla a pantalla desde el mapa de reconocimiento: primero el esqueleto, después el flujo principal como corte vertical, luego cada pantalla con todos sus estados, marcando l |
+| replica-deploy | replica | 0.1.0 | beta | Publica el clon en vivo en tu propio dominio: puerta de preflight (tests en verde, paridad mínima completada, barrido de rebranding limpio, listado revisado, páginas legales arriba), base de dato |
+| replica-design | replica | 0.1.0 | beta | Reconstruye el sistema de diseño del clon: roles de color, escala tipográfica, espaciado, radios, sombras y cada componente con sus estados, como tokens de diseño más especificaciones, con activo |
+| replica-diff | replica | 0.1.0 | beta | Compara el clon contra el original: puntuación de paridad de funcionalidades ponderada (imprescindible / debería / podría) con la lista de faltantes en orden de construcción, más un diff de captu |
+| replica-entrepreneur | replica | 0.1.0 | beta | Investiga la app que se clona y lee lo que sus usuarios reales dicen en reseñas públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, su propio tablero de peticiones); |
+| replica-launch | replica | 0.1.0 | beta | Escribe el lanzamiento del clon: la landing construida sobre el ángulo de posicionamiento, el precio fijado contra el precio público del original y las quejas de sus usuarios, y los listados de A |
+| replica-recon | replica | 0.1.0 | beta | Ingeniería inversa de cualquier app para producir un mapa de reconocimiento: inventario de pantallas, flujos de usuario, lista de componentes, modelo de datos inferido y matriz de funcionalidades |
+| replica-test | replica | 0.1.0 | beta | Hace clic en cada flujo del clon y lo prueba buscando bugs: plan de pruebas generado desde los flujos con caminos felices y casos límite, tests Playwright end-to-end donde se pueda, recorrido man |
+| ecc | toolkits | 0.1.0 | beta | ECC "Everything Claude Code" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración |
+| chart-analysis | tradingview | 0.1.0 | beta | Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar |
+| mcp-connect | tradingview | 0.1.0 | beta | Conectividad MCP con TradingView Desktop (Fase 1): lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas), control del chart y capturas |
+| multi-symbol-scan | tradingview | 0.1.0 | beta | Escanea varios símbolos buscando configuraciones, patrones o rendimiento de estrategias |
+| pinescript-trading-bot | tradingview | 0.1.0 | beta | Especialista en Pine Script v6 para TradingView: indicadores, estrategias, alertas, backtesting, gestión de riesgo y detección de repintado |
+| replay-practice | tradingview | 0.1.0 | beta | Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar resultados sin riesgo |
+| strategy-report | tradingview | 0.1.0 | beta | Genera un informe completo de rendimiento de estrategia: métricas, análisis de operaciones, curva de equidad y recomendaciones accionables a partir del Strategy Tester |
+
+> Catálogo derivado de `registry.json` (generado por el validador). Para regenerar: `python tests/generar_catalogo_readme.py`.
+
+## Replica Skill — clona cualquier app con IA (MIT)
+
+Incluimos las 11 skills de [Jakeschincariol/replica-skill](https://github.com/Jakeschincariol/replica-skill) — crédito a su autor, Jake Schincariol ([opusjake.ai](https://opusjake.ai)), licencia MIT.
+
+Se ejecutan en orden; cada una escribe en `replica/` dentro del proyecto y la siguiente lee de ahí:
+
+```
+recon → architect → design → build → backend → test → diff → entrepreneur → brand → launch → deploy
+```
+
+Las herramientas Python (solo librería estándar, Python ≥ 3.8) van junto a cada skill:
+
+```bash
+python3 skills/replica/replica-diff/parity.py replica/features.csv           # parity score del clon
+python3 skills/replica/replica-entrepreneur/reviews.py replica/reviews.csv   # qué odian los usuarios
+python3 skills/replica/replica-brand/sweep.py . --avoid "App Original"       # sweep anti-restos
+python3 -m unittest discover -s skills/replica/tests -v                      # tests de las herramientas
+```
+
+> Clean-room: reconstruyen funcionalidad y flujos, nunca el código, marcas ni contenido del original. Revisa licencias y marcas antes de vender.
+
+## ECC — Everything Claude Code (toolkit)
+
+63 agentes, 249 skills, 79 comandos y **AgentShield** (red team que encuentra agujeros de seguridad en tu propia configuración antes que un hacker) — MIT, de Affaan Mustafa ([affaan-m/ECC](https://github.com/affaan-m/ECC)). En OpenCode la paridad es menor: 12 agentes y ~37 skills con hooks.
+
+```bash
+# Claude Code
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
+
+# OpenCode / multiplataforma
+npx ecc-universal install --profile minimal --target opencode
+```
+
+> Usa solo UN método de instalación (apilarlos duplica componentes). Detalles completos en `skills/toolkits/ecc/SKILL.md`.
+
+## Skills de diseño recomendadas (instalación global)
+
+Las dos que pasan el filtro de criterio para que las webs no parezcan "hechas con IA":
+
+| Skill | Qué hace | Instalar |
+|---|---|---|
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | Criterio estético "anti-slop": copia con voz propia, fotografía real, micro-interacciones y gate de acabado | `npx skills add Leonxlnx/taste-skill -g` |
+| [Web Interface Guidelines](https://github.com/vercel-labs/agent-skills) (Vercel) | Audita la UI construida contra 100+ reglas de accesibilidad, UX y rendimiento | `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g` |
+
+Combinadas con las propias (`replica-design` para reconstruir sistemas de diseño y `browser-qa`/`playwright-web-testing` para verificar en navegador): criterio → construir → auditar → mirar.
+
+## Visión por computador para pymes (stack abierto)
+
+[`supervision`](https://github.com/roboflow/supervision) (MIT, Roboflow) permite construir con pocas líneas: contador de clientes por línea/zona, mapas de calor, tiempo de cola, aparcamiento — con modelos abiertos y procesado local. La skill `vision-pymes` captura el catálogo de servicios vendibles, la receta mínima, el hardware honesto y el **checklist RGPD/AEPD** (cartel, anonimato por diseño, sin biometría) que toda instalación de cámaras en comercio exige en España. Regla de oro: la librería se instala por proyecto, no aquí.
+
+## Trading con proceso (no con señales)
+
+Las 6 skills de [tradermonty/claude-trading-skills](https://github.com/tradermonty/claude-trading-skills) que pasan el filtro — son de **proceso**, no de señales mágicas: `position-sizer` (riesgo y tamaño por operación), `pre-trade-discipline-gate` (puerta de disciplina: bloquea entradas sin plan, excesivas o de venganza), `trader-memory-core` (diario/memoria del trader: tesis, postmortems, errores repetidos), `edge-strategy-reviewer` (revisión crítica de estrategias: sobreajuste, muestra, ejecutabilidad), `macro-regime-detector` (régimen macro 1-2 años), `economic-calendar-fetcher` (calendario macro, API FMP con tier gratis).
+
+**Política:** ninguna de estas skills promete rentabilidad — obligan al proceso que la evidencia asocia a la consistencia (riesgo fijo, diario, disciplina, validación de edge). Las de análisis están sesgadas a bolsa USA; las de proceso son universales. Combinadas con el TradingView MCP local y `pinescript-trading-bot`.
+
+## Auditoría de seguridad adversarial (Cloudflare, oficial)
+
+[`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) (MIT) — la skill que Cloudflare usó para auditar **su propio código** antes de abrirlo. Convierte el agente en auditor de seguridad en 6 fases: reconocimiento → caza guiada por cobertura (12 guías de clases de ataque: web/auth, client-side, supply chain, memoria, cloud, IPC…) → y ningún hallazgo entra al reporte si **un agente independiente no ha intentado refutarlo y ha fallado**. Reporte con severidades + esquema JSON + validadores con tests.
+
+**Política de uso:** solo proyectos propios o autorizados. Modo "guidance" por defecto — el workflow completo solo bajo petición explícita de auditoría. Y el consejo de Cloudflare: **nunca una sola pasada** — una pasada encuentra ~la mitad; se itera hasta que los hallazgos nuevos se agoten.
+
+Circuit con el arsenal: `security-reviewer` (PR) → `security-audit` (auditoría profunda pre-entrega) → `npx ecc-agentshield scan` (configuración del agente) → `verification-loop` (gate).
+
+## Universo Marketing — el sistema operativo de marketing para pymes (LA PIEZA PROPIA II)
+
+**9 skills propias + 1 pipeline encadenado**, en español y con normativa española de fábrica — lo que ningún repo del mundo tiene. Cada eslabón deja su salida escrita en el proyecto del cliente (`marketing/*.md`) y el siguiente la lee: **memoria viva, no herramientas sueltas**.
+
+```
+diagnóstico → marca → psicología → plan → contenido → campaña → voz → legal → medición
+     ↓                                                                                            ↑
+     └────────────────────────── el círculo se cierra: medir → ajustar → repetir ────────────────┘
+```
+
+| Eslabón | Skill | Qué deja en el proyecto |
+|---|---|---|
+| 1 | `diagnostico-marketing` | `marketing/diagnostico.md` — puntuación por ejes, competencia, hueco |
+| 2 | `marca-pyme` | `marketing/marca.md` — naming verificado, voz de marca, visual |
+| 3 | `psicologia-marketing` | principios con mecanismo + señales de algoritmo por red |
+| 4 | `plan-marketing-pyme` | `marketing/plan.md` + `calendario.md` — presupuesto de tiempo y dinero |
+| 5 | `contenido-pyme` | banco de ideas; delega en `ig-*`/`yt-*` con la voz de marca |
+| 6 | `campania-pyme` | `marketing/campanias/<nombre>/` — brief, creativos, resultados |
+| 7 | `voz-marca-local` | locuciones 100% locales (Voicebox) — gratis, pendiente de probar |
+| 8 | `legal-marketing` | checklist RGPD/LSSI/Ley 13/2022/AI Act — **puerta de lanzamiento** |
+| 9 | `medicion-ciclo` | informe mensual → doblar, cortar, probar |
+
+Para ejecutarlo entero, solo decir **"universo marketing"** al agente: el orquestador activa el primer eslabón pendiente y reanuda donde lo dejaste. Reglas del sistema: nada se publica sin aprobación humana; sin checklist legal firmado no se lanza una campaña; la medición se devuelve al plan (el marketing de pyme se muere por abandono, no por estrategia).
+
+## Propuesta y cumplimiento para pymes (LA PIEZA PROPIA del catálogo)
+
+**`propuesta-pyme`** — la primera skill del ecosistema para propuestas a pymes **españolas** con normativa verificada en vivo: descubrimiento (10 preguntas) → **mapa de obligaciones** (LSSI aviso legal/cookies, RGPD art. 28 encargo, TRLGDCU si vende, AI Act art. 50 etiquetado, NIS2/ENS según cliente, accesibilidad, Kit Digital) con doble fuente + fecha y caducidad de 90 días → integración con el arsenal (`product-lens`, `brand-identity`, Spec Kit, `security-audit`, `informe-seguridad-cliente`) → propuesta de 8 secciones con presupuesto por supuestos y disclaimers de plantilla.
+
+Skills legales instaladas localmente (de [lawve-ai/awesome-legal-skills](https://github.com/lawve-ai/awesome-legal-skills), ⚠️ CC BY-NC-ND: uso interno, sin redistribución, sin modificación): `eu-ai-act-quick-assessment`, `eu-ai-act-role-determination`, `eu-ai-act-transparency-assessor`, `eu-ai-act-obligations-mapper`, `nis2-navigator` (perfil España), `privacy-notice-generator` (cubre ES, genera .docx).
+
+## Vibe-Trading — agente personal de análisis y backtesting (HKUDS)
+
+[`HKUDS/Vibe-Trading`](https://github.com/HKUDS/Vibe-Trading) (MIT, 37K+ ⭐, #1 en backtesting de GitHub) instalado como **servidor MCP global**: 81 herramientas — datos de mercado con 28 fuentes gratuitas y provenance (ccxt, yfinance, akshare…), indicadores técnicos, backtesting con validación fuera de muestra, factorías de alfa (Fama-French, Kakushadze 101…), análisis de opciones, sentimiento, paper trading y diarios. **No ejecuta órdenes reales** — análisis y simulación, con cada dato trazado a su origen.
+
+```bash
+pip install vibe-trading-ai          # Python 3.11+
+opencode mcp add vibe-trading        # o la entrada "mcp" de la config global
+```
+
+El circuito completo: `macro-regime-detector` → análisis con TradingView MCP (chart en vivo) + Vibe-Trading (datos/backtest) → `pre-trade-discipline-gate` → `position-sizer` → `trader-memory-core`.
+
+## Capa de acceso a datos (AgentReach + Reverse API Engineer)
+
+Dos skills que llenan el último hueco del arsenal: leer la web que no tiene API.
+
+- **[AgentReach](https://github.com/Panniantong/Agent-Reach)** (MIT, 1.6.1, instalado) — capa de capacidad para plataformas curadas: GitHub, YouTube (subtítulos/transcripción), Bilibili, V2EX y web activos por defecto; Twitter, Reddit, Instagram, LinkedIn y demás **opt-in con login del propio usuario**. Solo lectura: nunca publica, nunca pide contraseñas, lo público primero con las herramientas del agente y Reach solo cubre el déficit. ⚠️ No instalar nunca el paquete `agent-reach` de PyPI — no es este proyecto (aviso del propio mantenedor).
+- **[Reverse API Engineer](https://github.com/nottelabs/reverse-api-engineer)** (MIT, instalado) — captura el tráfico de red real de cualquier web (tú o un agente navegáis) y genera un **cliente API tipado en 10 lenguajes** de los endpoints que el sitio usa de verdad. Cuatro modos: manual, agente, engineer (regenerar desde captura) y collector (JSON/CSV estructurado). Criterio integrado: si ya hay API oficial, no se usa.
+
+**Política compartida:** solo datos públicos; sesiones de Chrome solo con cuentas propias, nunca de clientes; revisar el código generado antes de ejecutarlo; límites de tasa razonables; sitios con anti-bot agresivo, fuera.
+
+## YouTube con criterio (pack de Jake Schincariol)
+
+Las 11 skills de [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) (MIT, mismo autor que Replica e Instagram): `yt-viral` (qué funciona en tu nicho, rankeado por outlier), `yt-script` (21 fórmulas de gancho puntuadas), `yt-package` (título + miniatura como pareja, con linting), `yt-retention` (lee el export de retención de YouTube Studio y localiza dónde se van los espectadores), `yt-shorts` (corta Shorts de vídeos largos por transcripción), `yt-edit` (lista de decisiones de edición), `yt-seo`, `yt-chapters`, `yt-plan`, `yt-audit`, `yt-comment`.
+
+Con el pack de Instagram completa la trilogía: **Instagram ×13 + TikTok (finales de becario-reels) + YouTube ×11** — un mismo estándar: borrador siempre, nada se publica sin aprobación humana.
+
+## Instagram con criterio (pack de Jake Schincariol)
+
+Las 13 skills de [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT, mismo autor que Replica), instaladas globalmente: `ig-viral` (investiga qué funciona en tu nicho), `ig-reel` (26 fórmulas de gancho puntuadas), `ig-caption`, `ig-carousel`, `ig-story`, `ig-plan`, `ig-profile` (rubrica de 100 puntos), `ig-audit` (post-mortem de tus posts), `ig-repurpose` (1 vídeo → semana de contenido), `ig-human` (quitador de "pinta de IA"), `ig-comment`, `ig-reply`, `ig-dm`.
+
+**Política de uso (obligatoria):**
+- **Nada se publica sin aprobación humana** — todo sale como borrador. Publicar a mano o vía servicio oficial de programación; **jamás con cookies**.
+- Nunca iniciar sesión en cuentas de clientes ni pedir contraseñas: lectura solo de páginas públicas, con el usuario presente.
+- Hashtags: máximo **5 por post** (límite real de Instagram desde diciembre 2025).
+- Fallback cuando Instagram bloquea la lectura: YouTube Shorts (público, sin login).
+
+## Ecosistema skills.sh — el banco de skills de Vercel
+
+[skills.sh](https://skills.sh) es el directorio oficial de skills para agentes (~700K, con contadores de instalación). Este repo se instala igual que cualquier skill de allí:
+
+```bash
+npx skills add LGP23/SKILLS_PARA_TODOS
+```
+
+Cada instalación ayuda a indexar y rankear el repo en el buscador de Vercel (`find-skills`). Para encontrar la skill correcta para cualquier tarea, usad la skill `finding-skills`: busca en skills.sh + GitHub + local, y solo instala tras auditoría del repo (`auditoria-repo-github`) y aprobación humana.
+
+## Metodología — Spec-Driven Development (Spec Kit, oficial de GitHub)
+
+[`github/spec-kit`](https://github.com/github/spec-kit) (MIT, 148K+ ⭐) — instalado como CLI (`specify` v1.3.2, vía `uv tool install specify-cli`). Con **integración nativa de OpenCode** entre sus ~45 agentes.
+
+Definir el QUÉ antes del código: `constitution → specify → plan → tasks → implement → converge` (bucle hasta convergencia). Las skills se ejecutan en el chat del agente, una a la vez, revisando cada resultado.
+
+```bash
+specify init mi-proyecto --integration opencode   # por proyecto de cliente
+```
+
+**Cuándo usarlo:** proyectos de cliente de verdad (la constitution y los specs son archivos que la pyme puede leer y aprobar en español antes de escribir código). Para decisiones rápidas y ajustes: la skill `intent-driven-development` es la versión mini — se complementan.
+
+## 📝 Anotadas — herramientas reales, sin caso de uso todavía
+
+El aparcamiento con fecha de caducidad: buenas herramientas anotadas para no olvidarlas, con el criterio de por qué no entran hoy.
+
+**SolidCraft** (Tangency Labs) — [github.com/tangency-labs/solidcraft](https://github.com/tangency-labs/solidcraft) · 14,9K ⭐ · Rust · Apache-2.0
+CAD paramétrico 3D (desktop, web y automatización por **MCP nativo**). Diseño de piezas con asistente de IA. Para clientes industriales/manufactura: se activa cuando aparezca ese caso de uso.
+
+**MoneyPrinterTurbo** (harry0703) — [github.com/harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) · 133K ⭐ · Python · MIT
+Pipeline de vídeo corto con LLM + stock + TTS (9:16/16:9/1:1). Como render de **volumen** complementando a `becario-reels` — nunca auto-publicar (política del catálogo), siempre revisión editorial y verificación de licencias de los clips. Despliegue: Docker, media hora cuando haya caso real.
+
+**VibeVoice-ASR-BitNet** (Microsoft) — [github.com/microsoft/VibeVoice](https://github.com/microsoft/VibeVoice) · Python · pesos marcados "research"
+Transcripción local en **CPU** (1,58 GB, sin GPU) — los audios de clientes nunca salen del ordenador. Única pieza viable de la familia VibeVoice: el TTS queda fuera (licencia research + requisito de GPU). Para alimentar `ig-repurpose` con privacidad total.
+
+**Stickman Video Director** (kaomei) — [github.com/kaomei/stickman-video-director](https://github.com/kaomei/stickman-video-director) · 5K ⭐ · MIT
+Guion → vídeos animados estilo stickman multi-estilo para canales YouTube "faceless": visuales, voz, subtítulos y SFX automatizados. El render que falta para YouTube largo/horizontal (el vertical lo cubre `becario-reels`). Para un cliente con canal faceless: `yt-viral` → `yt-script` → esto → `yt-package`. Ojo: nicho saturado — solo con guiones con criterio.
+
+**CLI-Anything** (HKUDS, el lab de Vibe-Trading) — [github.com/HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) · 58K+ ⭐ · Apache-2.0
+Generador de CLIs para software de escritorio: le das cualquier programa (`/cli-anything ./gimp`) y fabrica una interfaz de comandos completa para que el agente lo opere. Con **CLI-Hub**, registro comunitario de CLIs listas (`cli-hub install <nombre>`). Hermano filosófico de Agent Desktop (árbol de accesibilidad vs CLI generada — la CLI es más determinista). Para clientes que usen software nativo concreto; si dudáis, buscar primero en CLI-Hub. Requiere Git for Windows (bash) en Windows.
+
+**Sellbird / Harvey** (ethanplusai) — [github.com/ethanplusai/harvey](https://github.com/ethanplusai/harvey) · MIT
+Agente comercial que corre sobre vuestro plan Claude/Codex: encuentra empresas y decisores, verifica emails, redacta cold emails personalizados y gestiona respuestas con panel de embudo. Por defecto **nada se envía sin aprobación**. Para captación de clientes de GaliciaBot — ANTES de activar: base legal LSSI art. 21.2 (B2B análogo, origen lícito, opt-out visible) + RGPD (interés legítimo documentado, nada de listas compradas), límite diario bajo con calentamiento y **dominio de envío separado** de galiciabot.org para proteger su reputación.
+
+**Monid** (monid-ai) — [monid.ai](https://monid.ai) · servicio de pago (micropagos, key de API) · [github.com/monid-ai/monid](https://github.com/monid-ai/monid)
+Colector que conecta el agente a 2.800 APIs (TikHub, Apify, Ploid…) con precios por llamada: búsqueda de creadores TikTok/Instagram/LinkedIn, ranking de vídeos por **outlier vs. la mediana propia del creador**, emails de negocio, "remake" del vídeo ganador con actores IA. La idea del outlier ya la cubrimos gratis con `ig-viral`/`yt-viral` (público, sin login); el hueco real es el **influencer marketing para clientes pyme** (buscar creadores del nicho para una campaña). Para activarlo: presupuesto del cliente aprobado + política de scraping/TOS revisada + etiquetado AI Act si se remezclan vídeos con IA — integración con `campania-pyme`/`legal-marketing` cuando haya caso real.
+
+**Astryx** (Meta, oficial) — [astryx.atmeta.com](https://astryx.atmeta.com) · [github.com/meta/astryx](https://github.com/meta/astryx) · MIT · beta
+Sistema de diseño open source de Meta (abierta jun 2026, 8 años de uso interno): 180+ componentes React accesibles, temas de marca, plantillas productivas y **docs agent-ready con CLI y MCP**. La alternativa seria a shadcn/ui para React. Para webs-app y dashboards de clientes (reservas, inventario, pedidos): encaja de fábrica con nuestro flujo (design + `playwright-web-testing`). Condiciones para activar: proyecto React 19 real (NO para landings estáticas de Cloudflare Pages), estado estable o caso de uso concreto, y pasar `auditoria-repo-github` antes de instalar. Combinar con `taste-skill` (criterio) y `web-design-guidelines` (auditoría) para que no parezca "tema de plantilla".
+
+## Cómo agregar una nueva skill
+
+1. Crear carpeta: `skills/<categoria>/<nombre-skill>/`
+2. Agregar archivo `SKILL.md` con frontmatter:
+
+```md
+---
+name: nombre-skill
+description: Descripción corta de qué hace la skill.
+---
+
+# Nombre
+
+Contenido de la skill...
+```
+
+3. Subir cambios al repo. Cualquier proyecto puede instalarlas con `npx skills add LGP23/SKILLS_PARA_TODOS`.
+
+===========================================================
+PARTE 2 - GOBERNANZA: COMO SE AÑADE, VERSIONA Y RETIRA UNA SKILL
+===========================================================
+
+# GOBERNANZA DEL REPOSITORIO
+
+> Cómo añadimos, versionamos y retiramos skills — para que varios trabajando
+> nunca diverjamos. [EN] Governance: how to add, version and retire skills.
+
+## Principios
+
+1. **El repo es la única fuente de verdad.** La carpeta global de la máquina
+   (`~\.config\opencode\skills`) solo contiene lo instalado desde este repo
+   con `npx skills add LGP23/SKILLS_PARA_TODOS`. Nunca se edita a mano.
+2. **Una skill, un hogar.** Cada skill vive en una sola categoría. Prohibido duplicar.
+3. **La norma de idioma se obliga con CI**, no con memoria ([NORMA_IDIOMA.md](NORMA_IDIOMA.md)).
+4. **Lo que no está en el registro, no existe.** Toda skill aparece en `registry.json`.
+
+## Categorías (carpetas bajo `skills/`)
+
+| Carpeta | Contenido | Público |
+|---|---|---|
+| `tradingview/` | Análisis y automatización TradingView | Interno |
+| `desarrollo/` | Negocio pyme: propuestas, despliegues, visión, seguridad | Clientes |
+| `marketing/` | Universo Marketing: diagnóstico, marca, psicología, plan, contenido, campañas, voz local, legal, medición | Clientes |
+| `github/` | Utilidades de GitHub | Interno |
+| `herramientas/` | Referencias de herramientas externas guardadas "por si acaso" | Interno |
+| `meta/` | Gobernanza: buscar skills, auditar calidad, normas | Interno |
+| `replica/` | Pack MIT de clonado de apps (11 skills encadenadas) | Interno |
+| `toolkits/` | Metapaquetes grandes (ECC) | Interno |
+| `plantillas/` | Plantillas para crear skills nuevas (fuera de `skills/`) | Interno |
+| `skills/meta/orquestador/pipelines/` | Cadenas de skills para procesos completos — viajan con la skill orquestador al instalarse | Interno |
+
+## Estados de madurez
+
+| Estado | Significado | Se puede usar |
+|---|---|---|
+| `beta` | En pruebas, puede cambiar | Sí, con cautela |
+| `estable` | Probada, versión congelada salvo parches | Sí, confianza |
+| `deprecada` | Retirada en camino; se indica el sustituto | Evitar |
+
+## Cómo añadir una skill nueva (checklist)
+
+1. Copiar `plantillas/SKILL_PLANTILLA.md` a `skills/<categoría>/<nombre>/SKILL.md`.
+2. Rellenar frontmatter completo (name, version 0.1.0, estado beta, description ES+EN).
+3. Cuerpo en español, con disparadores en la description.
+4. Ejecutar `python tests/validar_skills.py` → debe pasar sin errores.
+5. Añadir entrada al `CHANGELOG.md` de la categoría (o el global si aún no existe).
+6. Commit: `nueva(skill): <nombre> v0.1.0`.
+
+## Versionado semántico de skills
+
+- **MAYOR** (1.x.x → 2.0.0): cambia cómo se usa, rompe compatibilidad.
+- **MENOR** (x.1.x → x.2.x): añade capacidades, no rompe.
+- **PARCHE** (x.x.1 → x.x.2): correcciones.
+
+## Cómo añadir una herramienta externa (como cyberdrop-dl)
+
+1. Crear `skills/herramientas/<nombre-funcional>/SKILL.md` con la ficha:
+   qué es, cuándo usarlo, cuándo NO, comandos, enlaces, estado de prueba.
+2. El `name` describe la **función** (descarga-multi-host), no la marca (cyberdrop-dl).
+3. Estado inicial siempre `beta` y marcada "pendiente de probar" hasta que se use.
+
+## Retirar una skill
+
+1. Cambiar `estado: deprecada` + indicar sustituto en la description.
+2. Una versión después, moverla a `skills/_archivo/` (no borrar: historial útil).
+3. Actualizar `registry.json` y README.
+
+## Automatización
+
+| Mecanismo | Qué garantiza |
+|---|---|
+| `python tests/validar_skills.py` | Forma, idioma y registro de skills |
+| `python tests/validar_skills.py --generar-registry` | Regenera `registry.json` desde los SKILL.md |
+| `.github/workflows/validar-skills.yml` | CI bloqueante en cada push/PR |
+
+## Roles (equipo actual)
+
+- **Propuesta**: cualquiera puede proponer una skill nueva (issue o PR).
+- **Revisión**: otro miembro del equipo la valida con `skill-stocktake` antes
+  de `estado: estable`.
+- **Responsable de repo**: acepta el PR y hace la publicación.
+
+===========================================================
+PARTE 3 - NORMA DE IDIOMA
+===========================================================
+
+# NORMA DE IDIOMA — Español primero, mini-EN después
+
+> Esta norma es **obligatoria** para todo el contenido del repo.
+> La aplica automáticamente `tests/validar_skills.py` (ver [GOBERNANZA.md](GOBERNANZA.md)).
+
+## 1. Regla de oro
+
+**Todo texto nuevo se escribe en español. Debajo, un mini-resumen en inglés (1–2 líneas).**
+
+- **[ES]** = cuerpo principal. Es lo que leemos el 95% del tiempo.
+- **[EN]** = resumen del significado, **no** traducción palabra por palabra.
+  Si un día solo hay tiempo para español, se escribe `[ES]` y se deja
+  `[EN] pendiente` marcado. El validador lo señala como aviso, no como error.
+  Mejor español solo que nada.
+
+**¿Por qué español primero?** Los LLM modernos activan skills por *significado*
+en cualquier idioma: "descarga masiva" dispara igual que "bulk downloader".
+El inglés va después como anexo didáctico: poco a poco aprendemos la definición
+de todo en ambos idiomas, sin renunciar a nuestra lengua de trabajo.
+
+## 2. Frontmatter obligatorio de toda skill
+
+```yaml
+---
+name: descarga-multi-host              # en español, sin tildes ni ñ
+version: 1.0.0                          # semántica: MAYOR.MENOR.PARCHE
+estado: beta                            # beta | estable | deprecada
+categoria: herramientas                 # categoría = carpeta contenedora
+description: |
+  [ES] Para qué sirve y cuándo usarla, en español claro.
+       Disparadores: descargar en masa, bajar muchos enlaces,
+       hospedaje de archivos, bulk downloader, TUI.
+  [EN] English version: same meaning in 1–2 lines. Triggers: bulk
+       download, file hosts, TUI downloader.
+---
+```
+
+Campos obligatorios: `name`, `version`, `estado`, `description` con `[ES]`.
+El campo `description` **siempre** lleva disparadores (frases que el usuario
+diría en la vida real) en las dos secciones.
+
+## 3. Nombres de carpetas y archivos
+
+- En español, sin tildes ni ñ (compatibilidad Windows/git/CLI):
+  `despliegue-web`, `propuesta-pyme`, `descarga-multi-host`.
+- Términos técnicos del sector que NO se traducen, permitidos dentro del
+  texto español: *skill, commit, deploy, repo, TUI, bulk, prompt, agent*.
+  En la parte [EN] se explican.
+
+## 4. Se aplica a
+
+| Contenido | Regla |
+|---|---|
+| `SKILL.md` (frontmatter + cuerpo) | ES primero + mini-EN en description |
+| README, GOBERNANZA, AGENTS, plantillas | ES primero |
+| Comentarios de código | ES primero |
+| Propuestas y documentos para clientes | Siempre ES (cliente español) |
+| Enlaces/URLs, identificadores, variables de código | Sin cambios (técnicos) |
+
+## 5. Cómo se garantiza (no se promete, se obliga)
+
+1. `tests/validar_skills.py` — valida cada skill nueva/actualizada:
+   frontmatter completo, sección `[ES]`, sección `[EN]` (aviso si falta),
+   disparadores presentes (aviso si faltan).
+2. `.github/workflows/validar-skills.yml` — CI bloqueante en cada push/PR.
+3. `AGENTS.md` — el agente lee estas reglas en cada sesión de trabajo.
+
+## 6. Glosario didáctico (crece con el tiempo)
+
+| Español | English | Nota |
+|---|---|---|
+| disparador | trigger | frase que activa una skill |
+| repositorio | repository / repo | |
+| despliegue | deploy | poner en producción |
+| confirmar cambios | commit | |
+| fusión | merge | |
+| rama | branch | |
+| cadena de habilidades | skill pipeline | ruta encadenada de skills |
+
+===========================================================
+PARTE 4 - REGLAS DE TRABAJO (AGENTS.md)
+===========================================================
+
+# AGENTS.md — Reglas de trabajo en este repositorio
+
+> Léelas al empezar cada sesión. [EN] Working rules for any AI agent in this repo.
+
+## Qué es este repo
+
+Repositorio central de **skills reutilizables** para agentes de código
+(OpenCode, Claude Code, Codex…), propiedad de una asociación de desarrollo
+para pymes. Instalable en cualquier proyecto con:
+
+```bash
+npx skills add LGP23/SKILLS_PARA_TODOS        # en el proyecto
+npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina
+```
+
+## Reglas invariables
+
+1. **Idioma: español primero, mini-EN después.** Todo texto que añadas o
+   modifiques sigue [NORMA_IDIOMA.md](NORMA_IDIOMA.md). Nombres de carpetas
+   en español sin tildes ni ñ.
+2. **La forma de una skill se valida, no se promete.** Antes de terminar
+   cualquier cambio: `python tests/validar_skills.py` → cero errores.
+3. **Una skill, un hogar.** No dupliques skills entre categorías ni entre
+   el repo y la carpeta global. Si dudas, mira [GOBERNANZA.md](GOBERNANZA.md).
+4. **Skills de terceros nunca se suben.** Lo instalado con `npx skills add`
+   en `.opencode/` está en `.gitignore`. Solo se versionan skills propias.
+5. **Toda skill nueva pasa por la plantilla** `plantillas/SKILL_PLANTILLA.md`
+   y aparece en `registry.json` (regenerar con
+   `python tests/validar_skills.py --generar-registry`).
+6. **Versionado semántico** en el frontmatter de cada skill. Cambio que rompe
+   = MAYOR; capacidad nueva = MENOR; arreglo = PARCHE.
+7. **Trabajamos con pymes:** propuestas, despliegues y auditorías usan las
+   skills de `skills/desarrollo/`. El marketing de clientes usa las de
+   `skills/marketing/` (decir "universo marketing" activa el pipeline completo).
+   Cumplimiento legal (RGPD, LSSI, etc.) vía `propuesta-pyme` y `security-audit`.
+
+## Eficiencia de tokens
+
+- No invoques una skill salvo que su `description` encaje claramente con la tarea.
+- No leas un `SKILL.md` entero si el frontmatter ya responde la pregunta.
+- Documentación larga de una skill → `references/` dentro de su carpeta,
+  se lee solo si hace falta (carga progresiva).
+
+## Dónde está cada cosa
+
+| Ruta | Qué es |
+|---|---|
+| `skills/` | Las skills, por categoría (los pipelines viven en `skills/meta/orquestador/pipelines/`) |
+| `plantillas/` | Plantilla para skills nuevas |
+| `tests/` | Validador de skills y pipelines |
+| `registry.json` | Manifest machine-readable (generado) |
+| `NORMA_IDIOMA.md` | Norma de idioma |
+| `GOBERNANZA.md` | Cómo se añade/versiona/retira |
+| `README.md` | Catálogo público |
+
+===========================================================
+PARTE 5 - MAPA DE ESTRUCTURA
+===========================================================
+
+# MAPA_ESTRUCTURA.md — Mapa del repositorio (generado con codebase-memory)
+
+> Generado el 2026-11-15 indexando el repo con el grafo de conocimiento de código
+> (codebase-memory-mcp). Datos: **933 nodos, 1.803 relaciones, 81 archivos, 54 carpetas**.
+> Regenerar: indexar de nuevo el repo con `get_architecture` y refrescar este documento.
+
+## 1. Visión general
+
+Repositorio de **skills reutilizables** para agentes de código, organizadas en
+**7 categorías con 36 skills** (ver `registry.json`). El contenido es mayoritariamente
+documentación de skills (349 secciones de Markdown indexadas) más **17 archivos Python**
+(validador, tests y scripts auxiliares).
+
+| Categoría | Skills | Contenido notable |
+|---|---|---|
+| `skills/desarrollo/` | 9 | Skills para pymes (despliegue, legal, seguridad, visión por computador) |
+| `skills/meta/` | 4 | Orquestador (puerta de entrada), finding-skills, auditoría de repos |
+| `skills/replica/` | 11 | Pipeline completo de clonado de apps + sus tests |
+| `skills/herramientas/` | 4 | Catálogo de apps libres, datos cripto (con script Python) |
+| `skills/tradingview/` | 6 | Análisis técnico y trading con TradingView |
+| `skills/github/` | 1 | Trucos de URL de GitHub |
+| `skills/toolkits/` | 1 | ECC (kit de agentes/skills de terceros) |
+
+## 2. Árbol de estructura
+
+```
+CONFIGURACION_OPEN_CODE_SKILLS_/
+├── .github/workflows/validar-skills.yml   # CI: valida skills en cada push
+├── AGENTS.md                              # Reglas de trabajo del agente
+├── CHANGELOG.md · GOBERNANZA.md · NORMA_IDIOMA.md · README.md
+├── opencode.json                          # Config de OpenCode
+├── registry.json                          # Manifest de 36 skills (generado)
+├── plantillas/SKILL_PLANTILLA.md          # Plantilla para skills nuevas
+├── tests/                                 # ★ Validador raíz
+│   ├── validar_skills.py                  # Puerta de calidad: 0 errores exigidos
+│   └── generar_catalogo_readme.py         # Genera el catálogo del README
+└── skills/
+    ├── desarrollo/        9 skills  (+references/ en limpieza-equipos, playwright, propuesta-pyme)
+    ├── github/            url-tricks
+    ├── herramientas/      4 skills  (datos-cripto lleva scripts/cripto_consulta.py)
+    ├── meta/              4 skills  (orquestador lleva pipelines/)
+    ├── replica/           11 skills
+    │   ├── replica-brand/      + sweep.py
+    │   ├── replica-design/     + contrast.py, tokens.json
+    │   ├── replica-diff/       + imgdiff.py, parity.py
+    │   ├── replica-entrepreneur/ + reviews.py, themes.json
+    │   ├── replica-launch/     + listing.py, listing.example.json
+    │   ├── replica-recon/      + recon-map.md, features.csv
+    │   ├── replica-test/       + test-plan.md, bug-report.md, e2e.example.spec.ts
+    │   └── tests/              7 tests Python + _load.py (ayudante)
+    ├── toolkits/          ecc
+    └── tradingview/       6 skills
+```
+
+## 3. Código vivo (lo que ejecuta Python)
+
+**7 puntos de entrada** (scripts con `main()`):
+
+| Script | Skill |
+|---|---|
+| `skills/replica/replica-diff/parity.py` | Paridad de funcionalidades del clon |
+| `skills/replica/replica-diff/imgdiff.py` | Diff visual de capturas (PNG) |
+| `skills/replica/replica-design/contrast.py` | Comprobador de contraste WCAG |
+| `skills/replica/replica-brand/sweep.py` | Barrido de restos de la app original |
+| `skills/replica/replica-entrepreneur/reviews.py` | Reseñas públicas de usuarios |
+| `skills/replica/replica-launch/listing.py` | Lint de listados de App Store/Play |
+| `skills/herramientas/datos-cripto/scripts/cripto_consulta.py` | Consultas CoinGecko con presupuesto |
+
+**Punto caliente (hotspot):** `parity.load` es la función con más llamadas entrantes
+del proyecto (10 llamadores) — es el núcleo del calculador de paridad.
+
+**Lenguajes:** Python 17 · TypeScript 1 (spec E2E de ejemplo) · YAML 1 (CI).
+
+## 4. Qué permite el grafo a partir de ahora
+
+- `get_architecture` → este mapa, actualizable cuando el repo cambie.
+- `search_graph` / `search_code` → localizar funciones y secciones de skills sin grep.
+- `trace_path` → saber quién llama a una función (p. ej. `validar_skill`).
+- `detect_changes` → impacto de un commit sobre skills y tests.
+- `compare_graphs` → comparar dos instantáneas del repo (evolución entre versiones).
+- `manage_adr` → registrar decisiones de arquitectura (ADR) del repositorio.
+
+===========================================================
+PARTE 6 - REGISTRO OFICIAL: LAS 46 SKILLS, TAL COMO ESTAN REGISTRADAS
+===========================================================
+
+Total de skills registradas: 46. Categorias: 8.
+Reparto: replica 11 · desarrollo 9 · marketing 9 · tradingview 6 · herramientas 5 · meta 4 · github 1 · toolkits 1.
+
+### CATEGORIA: REPLICA (11 skills)
+
+SKILL: replica-architect
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-architect
+  Descripcion original: Planifica el stack, el esquema de base de datos y la API del clon a partir del mapa de reconocimiento: elige tecnología aburrida y gestionada, convierte el modelo de datos en SQL real con índices
+
+SKILL: replica-backend
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-backend
+  Descripcion original: Construye el backend del clon: auth, migraciones de base de datos y reglas de acceso, pagos con Stripe, correo, trabajos en segundo plano e integraciones de terceros solo a través de APIs oficial
+
+SKILL: replica-brand
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-brand
+  Descripcion original: Nombra y rebrandea el clon para que sea del usuario: candidatos de nombre con comprobación de marca, dominio, store y handles que hay que ejecutar; nueva paleta con control de contraste; brief de
+
+SKILL: replica-build
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-build
+  Descripcion original: Reconstruye la app pantalla a pantalla desde el mapa de reconocimiento: primero el esqueleto, después el flujo principal como corte vertical, luego cada pantalla con todos sus estados, marcando l
+
+SKILL: replica-deploy
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-deploy
+  Descripcion original: Publica el clon en vivo en tu propio dominio: puerta de preflight (tests en verde, paridad mínima completada, barrido de rebranding limpio, listado revisado, páginas legales arriba), base de dato
+
+SKILL: replica-design
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-design
+  Descripcion original: Reconstruye el sistema de diseño del clon: roles de color, escala tipográfica, espaciado, radios, sombras y cada componente con sus estados, como tokens de diseño más especificaciones, con activo
+
+SKILL: replica-diff
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-diff
+  Descripcion original: Compara el clon contra el original: puntuación de paridad de funcionalidades ponderada (imprescindible / debería / podría) con la lista de faltantes en orden de construcción, más un diff de captu
+
+SKILL: replica-entrepreneur
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-entrepreneur
+  Descripcion original: Investiga la app que se clona y lee lo que sus usuarios reales dicen en reseñas públicas (App Store, Google Play, G2, Capterra, Trustpilot, Reddit, Hacker News, su propio tablero de peticiones);
+
+SKILL: replica-launch
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-launch
+  Descripcion original: Escribe el lanzamiento del clon: la landing construida sobre el ángulo de posicionamiento, el precio fijado contra el precio público del original y las quejas de sus usuarios, y los listados de A
+
+SKILL: replica-recon
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-recon
+  Descripcion original: Ingeniería inversa de cualquier app para producir un mapa de reconocimiento: inventario de pantallas, flujos de usuario, lista de componentes, modelo de datos inferido y matriz de funcionalidades
+
+SKILL: replica-test
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/replica/replica-test
+  Descripcion original: Hace clic en cada flujo del clon y lo prueba buscando bugs: plan de pruebas generado desde los flujos con caminos felices y casos límite, tests Playwright end-to-end donde se pueda, recorrido man
+
+### CATEGORIA: DESARROLLO (9 skills)
+
+SKILL: analisis-dependencias
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/analisis-dependencias
+  Descripcion original: Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras. Antes de instalar, actualizar, desplegar o entregar a un cliente. Disparado
+
+SKILL: despliegue-web
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/despliegue-web
+  Descripcion original: Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro. Usar cuando el usuario qu
+
+SKILL: informe-seguridad-cliente
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/informe-seguridad-cliente
+  Descripcion original: Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso. Usar cuando ya exista
+
+SKILL: limpieza-equipos-cliente
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/limpieza-equipos-cliente
+  Descripcion original: Limpia equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller (BCU, open source Apache-2.0) siguiendo el procedimiento seguro de la asociac
+
+SKILL: pine-script
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/pine-script
+  Descripcion original: Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis. Usar para crear o depurar indicadores y estrategias desde el agente. Disparadore
+
+SKILL: playwright-web-testing
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/playwright-web-testing
+  Descripcion original: Crear, depurar y mejorar tests end-to-end de navegador con Playwright: validar una app desplegada, reproducir un bug de interfaz, rellenar formularios, capturar pantallas y grabar sesiones de nav
+
+SKILL: propuesta-pyme
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/propuesta-pyme
+  Descripcion original: Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, EN
+
+SKILL: security-audit
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/security-audit
+  Descripcion original: Auditoría de seguridad de solo lectura para proyectos TradingView MCP: ejecuta security-audit.ps1 y verifica el código de salida. Usar antes de conectar automatizaciones a sistemas de clientes. D
+
+SKILL: vision-pymes
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/desarrollo/vision-pymes
+  Descripcion original: Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi
+
+### CATEGORIA: MARKETING (9 skills)
+
+SKILL: campania-pyme
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/campania-pyme
+  Descripcion original: Lleva una campaña de marketing de una pyme desde el brief hasta el lanzamiento y el seguimiento: objetivo único, oferta, audiencia, creativos, presupuesto de ads, control legal previo (RGPD, LSSI
+
+SKILL: contenido-pyme
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/contenido-pyme
+  Descripcion original: Operación de contenido de una pyme: banco de ideas, producción aplicando la voz de marca, ritmo del calendario y flujo de aprobación humana antes de publicar. Eslabón 5 del pipeline marketing-uni
+
+SKILL: diagnostico-marketing
+  Version: 0.2.0 | Estado: beta
+  Ruta: skills/marketing/diagnostico-marketing
+  Descripcion original: Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades. La puerta del pipeline marketing-universo, con Cuestion
+
+SKILL: legal-marketing
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/legal-marketing
+  Descripcion original: Control legal del marketing en España: RGPD/LOPDGDD (datos, imágenes, consentimientos), LSSI (email comercial, opt-out), Ley 13/2022 (etiquetado de publicidad y patrocinios en redes), marca regis
+
+SKILL: marca-pyme
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/marca-pyme
+  Descripcion original: Crea el kit de marca completo de una pyme en un documento vivo: fundamentos, naming verificado, voz de marca, identidad visual y brief de logo. Eslabón 2 del pipeline marketing-universo. Usar cua
+
+SKILL: medicion-ciclo
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/medicion-ciclo
+  Descripcion original: Cierra el ciclo del universo marketing: mide los KPIs del plan contra la realidad (objetivos, canales, campañas, redes), produce el informe mensual con qué funcionó y qué no, y realimenta el plan
+
+SKILL: plan-marketing-pyme
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/plan-marketing-pyme
+  Descripcion original: Plan estratégico de marketing semestral para una pyme: objetivos medibles, buyer persona, canales elegidos por donde están los clientes, presupuesto realista y calendario. Eslabón 4 del pipeline
+
+SKILL: psicologia-marketing
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/psicologia-marketing
+  Descripcion original: Aplica psicología del marketing a cualquier pieza del universo: por qué la gente presta atención (ciencia de ganchos, sesgos, principios de Cialdini), y por qué los algoritmos la muestran (señale
+
+SKILL: voz-marca-local
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/marketing/voz-marca-local
+  Descripcion original: Ficha de Voicebox (jamiepine/voicebox): estudio de voz open source que corre 100% local en el PC del cliente — clona la voz propia, genera TTS con varios motores y produce locuciones para reels,
+
+### CATEGORIA: TRADINGVIEW (6 skills)
+
+SKILL: chart-analysis
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/tradingview/chart-analysis
+  Descripcion original: Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar. Usar cuando se pida analizar un gráfico, leer indi
+
+SKILL: mcp-connect
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/tradingview/mcp-connect
+  Descripcion original: Conectividad MCP con TradingView Desktop (Fase 1): lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas), control del chart y capturas. Usar para comprobar la conexión, leer
+
+SKILL: multi-symbol-scan
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/tradingview/multi-symbol-scan
+  Descripcion original: Escanea varios símbolos buscando configuraciones, patrones o rendimiento de estrategias. Usar para comparar entre instrumentos, escanear una watchlist o buscar operaciones válidas en varios merca
+
+SKILL: pinescript-trading-bot
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/tradingview/pinescript-trading-bot
+  Descripcion original: Especialista en Pine Script v6 para TradingView: indicadores, estrategias, alertas, backtesting, gestión de riesgo y detección de repintado. Usar para escribir, revisar o validar scripts antes de
+
+SKILL: replay-practice
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/tradingview/replay-practice
+  Descripcion original: Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar resultados sin riesgo. Usar para entrenar decisiones en datos
+
+SKILL: strategy-report
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/tradingview/strategy-report
+  Descripcion original: Genera un informe completo de rendimiento de estrategia: métricas, análisis de operaciones, curva de equidad y recomendaciones accionables a partir del Strategy Tester. Usar al terminar un backte
+
+### CATEGORIA: HERRAMIENTAS (5 skills)
+
+SKILL: analisis-trading-multiagente
+  Version: 0.1.1 | Estado: beta
+  Ruta: skills/herramientas/analisis-trading-multiagente
+  Descripcion original: Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate
+
+SKILL: apps-libres-pyme
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/herramientas/apps-libres-pyme
+  Descripcion original: Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc
+
+SKILL: datos-cripto
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/herramientas/datos-cripto
+  Descripcion original: Consultas de datos cripto de calidad con presupuesto controlado: precios, OHLC, mercado y trending de CoinGecko (plan Demo, 10k llamadas/mes con bloqueo local a 9.000) y TVL, fees e yields on-cha
+
+SKILL: descarga-multi-host
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/herramientas/descarga-multi-host
+  Descripcion original: Referencia de cyberdrop-dl: descargador masivo asíncrono para múltiples sitios de hospedaje de archivos con TUI. Cuándo usarla: pedirle al agente bajar muchos enlaces a la vez, descarga masiva de
+
+SKILL: descarga-redes-sociales
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/herramientas/descarga-redes-sociales
+  Descripcion original: Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…)
+
+### CATEGORIA: META (4 skills)
+
+SKILL: auditoria-repo-github
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/meta/auditoria-repo-github
+  Descripcion original: Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas. Disparadores: auditar repo antes de usa
+
+SKILL: finding-skills
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/meta/finding-skills
+  Descripcion original: Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local. Propone un top 2-3, audita el r
+
+SKILL: orquestador
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/meta/orquestador
+  Descripcion original: Puerta de entrada del repositorio: lee la intención del usuario, consulta registry.json y elige el pipeline (cadena de skills) que corresponde. Usar cuando el usuario pida un proceso completo de
+
+SKILL: revision-automatizacion
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/meta/revision-automatizacion
+  Descripcion original: Revisa flujos de automatización, scripts, APIs, GitHub Actions y agentes de IA antes de conectarlos a sistemas o datos de clientes: seguridad, trazabilidad, reversibilidad. Disparadores: revisar
+
+### CATEGORIA: GITHUB (1 skills)
+
+SKILL: url-tricks
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/github/url-tricks
+  Descripcion original: Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt
+
+### CATEGORIA: TOOLKITS (1 skills)
+
+SKILL: ecc
+  Version: 0.1.0 | Estado: beta
+  Ruta: skills/toolkits/ecc
+  Descripcion original: ECC "Everything Claude Code" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración.
+
+===========================================================
+FIN DE LA EVIDENCIA. 46 fichas · 8 categorias · registro generado por el validador del repositorio.
