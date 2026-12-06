@@ -51,6 +51,11 @@
       "id": "asignacion-secreto",
       "nombre": "Asignación de secreto con valor",
       "regex": "(?i)(api[_-]?key|secret|password|passwd|pwd|token)\\s*[:=]\\s*[\"'][^\"']{8,}[\"']"
+    },
+    {
+      "id": "ruta-usuario",
+      "nombre": "Ruta con nombre de usuario real",
+      "regex": "(?i)(C:\\\\+Users\\\\+[^\\s\"']+|/home/[A-Za-z0-9_.-]{2,}|/Users/[A-Za-z0-9_.-]{2,})"
     }
   ],
   "gravedad_media": [
@@ -63,11 +68,6 @@
       "id": "ip-privada-o-publica",
       "nombre": "Dirección IP",
       "regex": "\\b(?!0\\.0\\.0\\.0|127\\.0\\.0\\.1|255\\.255\\.255\\.255)(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3})\\b"
-    },
-    {
-      "id": "ruta-usuario",
-      "nombre": "Ruta con nombre de usuario real",
-      "regex": "(?i)(C:\\\\+Users\\\\+[^\\s\"']+|/home/[A-Za-z0-9_.-]{2,}|/Users/[A-Za-z0-9_.-]{2,})"
     }
   ],
   "permisos": {
