@@ -150,6 +150,21 @@ section { margin: 64px 0; }
   font-size: 2.3rem; line-height: 1; letter-spacing: -0.02em;
 }
 
+/* ---- barra de objetivos ---- */
+
+.objetivos { margin-bottom: 8px; }
+.objetivos .etiqueta-seccion { margin-bottom: 10px; }
+
+.objetivo {
+  font-family: var(--sans); font-size: 0.85rem; font-weight: 600;
+  background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--linea-fuerte); border-radius: 999px;
+  padding: 7px 16px; margin: 0 6px 8px 0; cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.objetivo:hover { background: var(--acento-suave); }
+.objetivo.activo { background: var(--tinta); color: var(--papel); }
+
 /* ---- controles de búsqueda ---- */
 
 .controles { margin: 20px 0 8px; }
@@ -198,6 +213,14 @@ section { margin: 64px 0; }
 }
 .tarjeta.oculta { display: none; }
 
+.sin-resultados {
+  display: none;
+  font-family: var(--sans); font-size: 0.95rem; color: var(--tinta-suave);
+  border: 1px dashed var(--linea-fuerte); border-radius: 8px;
+  padding: 20px 24px; margin-top: 18px; background: var(--superficie);
+}
+.sin-resultados:not(.oculta) { display: block; }
+
 .tarjeta-cat { color: var(--tinta-suave); margin: 0; }
 .tarjeta h3 { margin: 0; font-size: 1.02rem; }
 .tarjeta-desc {
@@ -225,6 +248,7 @@ section { margin: 64px 0; }
 
 .ficha-cabecera { margin-top: 12px; }
 .ficha-meta { color: var(--tinta-suave); }
+.sirve-para { color: var(--teal); margin: 8px 0; }
 .ficha-desc { max-width: 48em; font-size: 1.06rem; }
 .disparadores { max-width: 48em; }
 
