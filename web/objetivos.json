@@ -63,6 +63,19 @@
     "auditoria-repo-github": ["proteger-el-proyecto", "gobernar-el-trabajo"],
     "revision-automatizacion": ["proteger-el-proyecto"],
     "url-tricks": ["gobernar-el-trabajo"],
-    "ecc": ["gobernar-el-trabajo"]
+    "ecc": ["gobernar-el-trabajo"],
+    "browser-qa": ["probar-que-funciona", "publicar-una-web"],
+    "production-audit": ["publicar-una-web", "proteger-el-proyecto"],
+    "product-lens": ["preparar-propuestas", "gobernar-el-trabajo"],
+    "security-review": ["proteger-el-proyecto"],
+    "api-design": ["publicar-una-web"],
+    "error-handling": ["publicar-una-web"],
+    "git-workflow": ["gobernar-el-trabajo"],
+    "tdd-workflow": ["probar-que-funciona"],
+    "verification-loop": ["probar-que-funciona", "proteger-el-proyecto"],
+    "ai-regression-testing": ["probar-que-funciona"],
+    "click-path-audit": ["probar-que-funciona"],
+    "architecture-decision-records": ["gobernar-el-trabajo"],
+    "intent-driven-development": ["preparar-propuestas", "gobernar-el-trabajo"]
   }
 }
