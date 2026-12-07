@@ -33,6 +33,7 @@ WEB = RAIZ / "web"
 DIST = WEB / "dist"
 REGISTRY = RAIZ / "registry.json"
 PIPELINES = RAIZ / "skills" / "meta" / "orquestador" / "pipelines"
+OBJETIVOS = json.loads((WEB / "objetivos.json").read_text(encoding="utf-8"))
 DOCS = ["NORMA_IDIOMA.md", "GOBERNANZA.md", "AGENTS.md", "SECURITY.md", "README.md"]
 GITHUB = "https://github.com/LGP23/SKILLS_PARA_TODOS"
 
@@ -291,9 +292,20 @@ def badge_estado(estado: str) -> str:
     return f'<span class="badge estado-{escapar(estado)}">{escapar(estado)}</span>'
 
 
+def usos_de(nombre: str) -> list[str]:
+    return OBJETIVOS.get("mapa", {}).get(nombre, [])
+
+
+def etiquetas_uso(nombre: str) -> str:
+    usos = set(usos_de(nombre))
+    return " · ".join(o["etiqueta"] for o in OBJETIVOS.get("objetivos", []) if o["id"] in usos)
+
+
 def tarjeta_skill(s: dict) -> str:
+    usos = " ".join(usos_de(s["name"]))
     return f"""<a class="tarjeta" href="skills/{escapar(s['name'])}/index.html"
      data-cat="{escapar(s['categoria'])}"
+     data-usos="{escapar(usos)}"
      data-busca="{escapar((s['name'] + ' ' + s['categoria'] + ' ' + s.get('resumen', '')).lower())}">
   <p class="tarjeta-cat mono">{escapar(CATEGORIAS.get(s['categoria'], s['categoria']))}</p>
   <h3>{escapar(s['name'])}</h3>
@@ -365,8 +377,13 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina</code></pre
   <h2>Todas las skills</h2>
   <p>Busca por nombre o contenido, o filtra por categoría. Cada tarjeta lleva a
   su ficha completa: qué hace, versión, estado y cómo invocarla.</p>
+  <div class="objetivos" id="objetivos" role="group" aria-label="¿Qué quieres conseguir?">
+    <p class="mono etiqueta-seccion">¿Qué quieres conseguir?</p>
+    <button class="objetivo activo" data-objetivo="todos">Todas</button>
+    {"".join(f'<button class="objetivo" data-objetivo="{escapar(o["id"])}">{escapar(o["etiqueta"])}</button>' for o in OBJETIVOS.get("objetivos", []))}
+  </div>
   <div class="controles">
-    <input id="buscar" type="search" placeholder="Buscar skill… (nombre, categoría, descripción)" autocomplete="off" aria-label="Buscar skill">
+    <input id="buscar" type="search" placeholder="Buscar skill… (una o varias palabras)" autocomplete="off" aria-label="Buscar skill">
     <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría">
       <button class="chip mono activo" data-filtro="todas">Todas</button>
       {chips}
@@ -374,6 +391,7 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina</code></pre
   </div>
   <p class="mono" id="contador" aria-live="polite">{total} skills</p>
   <div class="grid" id="grid">{tarjetas}</div>
+  <p id="sin-resultados" class="sin-resultados oculta">No hay coincidencias — prueba con menos palabras, cambia el objetivo o la categoría.</p>
 </section>
 
 <section>
@@ -414,6 +432,7 @@ def pagina_skill(s: dict) -> str:
   <p class="ficha-meta mono">versión v{escapar(s['version'])} · estado {badge_estado(s['estado'])} · <code>{escapar(s['ruta'] + '/SKILL.md')}</code></p>
   <p class="ficha-desc">{escapar(s['desc_es'])}</p>
   {f'<p class="hero-en">[EN] {escapar(s["desc_en"])}</p>' if s['desc_en'] else ''}
+  {f'<p class="mono sirve-para">Sirve para: {escapar(etiquetas_uso(s["name"]))}</p>' if etiquetas_uso(s['name']) else ''}
   {f'<div class="disparadores"><p class="mono etiqueta-seccion">Cómo invocarla</p><p>{escapar(disparadores_desc or disparadores_m.group(1) if disparadores_m else "")}</p></div>' if (disparadores_desc or disparadores_m) else ''}
 </section>
 <section class="ficha-cuerpo">
