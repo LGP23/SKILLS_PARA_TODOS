@@ -267,6 +267,7 @@ def plantilla(titulo: str, cuerpo: str, profundo: bool = False, descripcion: str
     <nav class="nav">
       <a href="{p}index.html#catalogo">Catálogo</a>
       <a href="{p}pipelines.html">Pipelines</a>
+      <a href="{p}proyectos.html">Proyectos</a>
       <a href="{p}gobernanza.html">Gobernanza</a>
       <a href="{p}como-funciona.html">Cómo funciona</a>
       <a class="nav-ext" href="{GITHUB}" rel="noopener">GitHub ↗</a>
@@ -517,6 +518,30 @@ def pagina_gobernanza() -> str:
     return plantilla("Gobernanza", cuerpo, descripcion="Normas obligatorias del repositorio: idioma, gobernanza, reglas para agentes y política de seguridad.")
 
 
+def pagina_proyectos() -> str:
+    proyectos = json.loads(leer(WEB / "proyectos.json"))["proyectos"]
+    tarjetas = "".join(f"""<a class="tarjeta tarjeta-repo" href="{escapar(p['url'])}" rel="noopener">
+  <p class="tarjeta-cat mono">{escapar(p['tipo'])}</p>
+  <h3>{escapar(p['nombre'])}</h3>
+  <p class="tarjeta-desc">{escapar(p['descripcion'])}</p>
+  <p class="tarjeta-meta mono">Ver en GitHub ↗</p>
+</a>""" for p in proyectos)
+    cuerpo = f"""
+<section>
+  <p class="mono etiqueta-seccion">01 · Proyectos</p>
+  <h1>Los proyectos de la asociación en GitHub</h1>
+  <p>Todos los repositorios públicos de la asociación: el catálogo de skills y los
+  proyectos de cliente e integraciones. Esta página se genera desde una lista curada
+  (<code>web/proyectos.json</code>) — nada aparece aquí sin pasar por revisión.</p>
+  <p class="hero-en">[EN] All public GitHub repos of the association, generated from a curated list.</p>
+</section>
+<section>
+  <div class="grid">{tarjetas}</div>
+</section>
+"""
+    return plantilla("Proyectos", cuerpo, descripcion="Repositorios públicos de la asociación en GitHub.")
+
+
 def pagina_como_funciona(cat: list[dict]) -> str:
     por_cat: dict[str, list] = {}
     for s in cat:
@@ -597,6 +622,7 @@ def main():
     paginas = {
         "index.html": pagina_index(cat),
         "pipelines.html": pagina_pipelines(),
+        "proyectos.html": pagina_proyectos(),
         "gobernanza.html": pagina_gobernanza(),
         "como-funciona.html": pagina_como_funciona(cat),
     }

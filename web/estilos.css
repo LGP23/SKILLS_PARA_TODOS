@@ -213,6 +213,9 @@ section { margin: 64px 0; }
 }
 .tarjeta.oculta { display: none; }
 
+.tarjeta-repo { border-style: solid; }
+.tarjeta-repo .tarjeta-desc { font-family: var(--sans); }
+
 .sin-resultados {
   display: none;
   font-family: var(--sans); font-size: 0.95rem; color: var(--tinta-suave);

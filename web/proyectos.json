@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "nota": "Proyectos (repos de GitHub) de la asociación, mostrados en la página Proyectos de la web. Lista curada: no se publica nada que no esté aquí. Completar las descripciones marcadas como pendientes. [EN] Association GitHub repos shown on the web Projects page; curated list only.",
+  "proyectos": [
+    {
+      "nombre": "SKILLS_PARA_TODOS",
+      "url": "https://github.com/LGP23/SKILLS_PARA_TODOS",
+      "tipo": "catálogo",
+      "descripcion": "Este catálogo: procedimientos propios de la asociación y fichas de referencia externas, con validador, escáner de seguridad y CI que publica esta web."
+    },
+    {
+      "nombre": "a-penela-propuesta",
+      "url": "https://github.com/LGP23/a-penela-propuesta",
+      "tipo": "propuesta",
+      "descripcion": "Propuesta comercial para HIOPOS Ferrol (A Penela). Descripción completa pendiente de redactar en proyectos.json."
+    },
+    {
+      "nombre": "app-lepetitcan-chatwoot",
+      "url": "https://github.com/LGP23/app-lepetitcan-chatwoot",
+      "tipo": "integración",
+      "descripcion": "Integración de la app LPE Petit Can con Chatwoot para atención al cliente. Descripción completa pendiente de redactar en proyectos.json."
+    },
+    {
+      "nombre": "FINCA_DOS_MARES",
+      "url": "https://github.com/LGP23/FINCA_DOS_MARES",
+      "tipo": "cliente",
+      "descripcion": "Proyecto para FINCA DOS MARES. Descripción completa pendiente de redactar en proyectos.json."
+    },
+    {
+      "nombre": "dseo_studio",
+      "url": "https://github.com/LGP23/dseo_studio",
+      "tipo": "cliente",
+      "descripcion": "Proyecto DSEO Studio. Descripción completa pendiente de redactar en proyectos.json."
+    },
+    {
+      "nombre": "DSEO_STUDIO_",
+      "url": "https://github.com/LGP23/DSEO_STUDIO_",
+      "tipo": "cliente",
+      "descripcion": "Duplicado de dseo_studio — pendiente de fusionar o retirar antes de darlo por activo."
+    }
+  ]
+}
