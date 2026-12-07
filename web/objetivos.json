@@ -90,6 +90,16 @@
     "configure-ecc": ["gobernar-el-trabajo"],
     "ecc-guide": ["gobernar-el-trabajo"],
     "vibe-wise-learn": ["gobernar-el-trabajo"],
-    "vibe-wise-reset": ["gobernar-el-trabajo"]
+    "vibe-wise-reset": ["gobernar-el-trabajo"],
+    "trader-alerts": ["analizar-mercados"],
+    "trader-analyst": ["analizar-mercados"],
+    "trader-screener": ["analizar-mercados"],
+    "trader-copycat": ["analizar-mercados"],
+    "trader-budget": ["analizar-mercados"],
+    "trader-risk": ["analizar-mercados", "proteger-el-proyecto"],
+    "trader-rebalance": ["analizar-mercados"],
+    "trader-tax": ["analizar-mercados"],
+    "trader-news": ["analizar-mercados"],
+    "trader-pelosi": ["analizar-mercados"]
   }
 }
