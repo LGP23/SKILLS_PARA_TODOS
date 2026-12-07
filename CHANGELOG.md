@@ -2,6 +2,12 @@
 
 > Una línea por cambio, la más nueva arriba.
 
+## 2026-12-07
+
+- `mejora(web)`: búsqueda del catálogo por palabras sueltas (arreglo del fallo reportado con frases de varias palabras), barra «¿Qué quieres conseguir?» con 10 objetivos, mensaje visible sin resultados y prueba de comportamiento del buscador en `tests/probar_buscador.mjs` (PR #1).
+- `nueva(skill)`: 13 fichas de referencia externa en `desarrollo/` — Lote A del plan de referencias: `browser-qa`, `production-audit`, `product-lens`, `security-review`, `api-design`, `error-handling`, `git-workflow`, `tdd-workflow`, `verification-loop`, `ai-regression-testing`, `click-path-audit`, `architecture-decision-records`, `intent-driven-development`. Origen ECC (MIT) o comunidad, con crédito y licencia en cada ficha y bloque "Cómo invocarla" primero. Estado beta.
+- `docs`: `tests/fusionar_pr.py` — crea y fusiona PRs por API (flujo rama → PR → fusión con main protegida).
+
 ## 2026-12-06
 
 - `nueva(skill)`: `desarrollo/aprendizaje-vibewise` v0.1.0 — integra y gobierna VibeWise en OpenCode: modo de aprendizaje primero (checkpoints de diseño antes de que el agente escriba código) con notas de aprendizaje por proyecto; commit upstream anclado y auditoría en `references/`. Estado beta.

@@ -1,8 +1,16 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 53,
+  "total": 66,
   "skills": [
+    {
+      "name": "ai-regression-testing",
+      "ruta": "skills/desarrollo/ai-regression-testing",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa ai-regression-testing (origen: ECC, MIT): estrategias de regresión para desarrollo asistido por IA — pruebas de API en modo sandbox sin dependencias de bas"
+    },
     {
       "name": "analisis-dependencias",
       "ruta": "skills/desarrollo/analisis-dependencias",
@@ -10,6 +18,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras. Antes de instalar, actualizar, desplegar o entregar a un cliente. Disparado"
+    },
+    {
+      "name": "api-design",
+      "ruta": "skills/desarrollo/api-design",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa api-design (origen: ECC, MIT): patrones de diseño de APIs REST — nombrado de recursos, códigos de estado, paginación, filtrado, respuestas de error, versio"
     },
     {
       "name": "aprendizaje-vibewise",
@@ -20,12 +36,36 @@
       "description": "[ES] Instala, activa y gobierna VibeWise en OpenCode: modo de aprendizaje primero (checkpoints de diseño antes de que el agente escriba código), con notas de aprendizaje por proyecto. Úsala cuando alg"
     },
     {
+      "name": "architecture-decision-records",
+      "ruta": "skills/desarrollo/architecture-decision-records",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa architecture-decision-records (origen: ECC, MIT): captura las decisiones de arquitectura como fichas numeradas en docs/adr/ con contexto, alternativas cons"
+    },
+    {
       "name": "auditoria-red-wiretap",
       "ruta": "skills/desarrollo/auditoria-red-wiretap",
       "categoria": "desarrollo",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Auditoría de red local para pymes con Wiretap (firewall y monitor de red open source, AGPL-3.0): instalación verificada paso a paso (hash SHA256, Npcap, UAC, modo demo), lectura de su puntuación "
+    },
+    {
+      "name": "browser-qa",
+      "ruta": "skills/desarrollo/browser-qa",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa browser-qa (origen: ECC, MIT): verificación automática de una web desplegada con un navegador — errores de consola, Core Web Vitals, formularios y flujos d"
+    },
+    {
+      "name": "click-path-audit",
+      "ruta": "skills/desarrollo/click-path-audit",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa click-path-audit (origen: comunidad): traza el recorrido completo de cada botón o punto de contacto de una interfaz a través de su secuencia de cambios de "
     },
     {
       "name": "despliegue-web",
@@ -36,12 +76,36 @@
       "description": "[ES] Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro. Usar cuando el usuario qu"
     },
     {
+      "name": "error-handling",
+      "ruta": "skills/desarrollo/error-handling",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa error-handling (origen: ECC, MIT): patrones de manejo robusto de errores en TypeScript, Python y Go — errores tipados, límites de error, reintentos, cortac"
+    },
+    {
+      "name": "git-workflow",
+      "ruta": "skills/desarrollo/git-workflow",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa git-workflow (origen: ECC, MIT): patrones de trabajo con Git — estrategias de ramas, convenciones de commits, historia limpia y legible, ordenar commits lo"
+    },
+    {
       "name": "informe-seguridad-cliente",
       "ruta": "skills/desarrollo/informe-seguridad-cliente",
       "categoria": "desarrollo",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso. Usar cuando ya exista "
+    },
+    {
+      "name": "intent-driven-development",
+      "ruta": "skills/desarrollo/intent-driven-development",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa intent-driven-development (origen: ECC, MIT): convierte cambios de producto o de ingeniería ambiguos o de alto impacto en criterios de aceptación concretos"
     },
     {
       "name": "limpieza-equipos-cliente",
@@ -68,6 +132,22 @@
       "description": "[ES] Crear, depurar y mejorar tests end-to-end de navegador con Playwright: validar una app desplegada, reproducir un bug de interfaz, rellenar formularios, capturar pantallas y grabar sesiones de nav"
     },
     {
+      "name": "product-lens",
+      "ruta": "skills/desarrollo/product-lens",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa product-lens (origen: ECC, MIT): valida el \"por qué\" de un producto antes de construirlo con cuatro diagnósticos — un diagnóstico de producto estilo YC que"
+    },
+    {
+      "name": "production-audit",
+      "ruta": "skills/desarrollo/production-audit",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa production-audit (origen: comunidad): auditoría de preparación para producción basada solo en evidencia local — sin enviar datos del repo a servicios exter"
+    },
+    {
       "name": "propuesta-pyme",
       "ruta": "skills/desarrollo/propuesta-pyme",
       "categoria": "desarrollo",
@@ -82,6 +162,30 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Auditoría de seguridad de solo lectura para proyectos TradingView MCP: ejecuta security-audit.ps1 y verifica el código de salida. Usar antes de conectar automatizaciones a sistemas de clientes. D"
+    },
+    {
+      "name": "security-review",
+      "ruta": "skills/desarrollo/security-review",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa security-review (origen: ECC, MIT): checklist y patrones de seguridad para usar al añadir autenticación, manejar datos de usuario, secretos, endpoints de A"
+    },
+    {
+      "name": "tdd-workflow",
+      "ruta": "skills/desarrollo/tdd-workflow",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa tdd-workflow (origen: ECC, MIT): flujo de desarrollo dirigido por pruebas — escribir primero una prueba que falle, verla fallar, implementar el cambio míni"
+    },
+    {
+      "name": "verification-loop",
+      "ruta": "skills/desarrollo/verification-loop",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa verification-loop (origen: ECC, MIT): verificación en seis fases del trabajo de una sesión — build, comprobación de tipos, lint, pruebas con cobertura, ras"
     },
     {
       "name": "vision-pymes",

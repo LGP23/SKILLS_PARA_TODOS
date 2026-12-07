@@ -96,19 +96,34 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (51)
+
+## Catálogo de skills propias (66)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
+| ai-regression-testing | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa ai-regression-testing (origen: ECC, MIT): estrategias de regresión para desarrollo asistido por IA — pruebas de API en modo sandbox sin dependencias de bas |
 | analisis-dependencias | desarrollo | 0.1.0 | beta | Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras |
+| api-design | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa api-design (origen: ECC, MIT): patrones de diseño de APIs REST — nombrado de recursos, códigos de estado, paginación, filtrado, respuestas de error, versio |
+| aprendizaje-vibewise | desarrollo | 0.1.0 | beta | Instala, activa y gobierna VibeWise en OpenCode: modo de aprendizaje primero (checkpoints de diseño antes de que el agente escriba código), con notas de aprendizaje por proyecto |
+| architecture-decision-records | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa architecture-decision-records (origen: ECC, MIT): captura las decisiones de arquitectura como fichas numeradas en docs/adr/ con contexto, alternativas cons |
 | auditoria-red-wiretap | desarrollo | 0.1.0 | beta | Auditoría de red local para pymes con Wiretap (firewall y monitor de red open source, AGPL-3.0): instalación verificada paso a paso (hash SHA256, Npcap, UAC, modo demo), lectura de su puntuación |
+| browser-qa | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa browser-qa (origen: ECC, MIT): verificación automática de una web desplegada con un navegador — errores de consola, Core Web Vitals, formularios y flujos d |
+| click-path-audit | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa click-path-audit (origen: comunidad): traza el recorrido completo de cada botón o punto de contacto de una interfaz a través de su secuencia de cambios de |
 | despliegue-web | desarrollo | 0.1.0 | beta | Despliega y opera webs de clientes pymes — estático (Cloudflare Pages) o Node (Vercel/wrangler) — con dominio, DNS y SSL, verificación post-despliegue y rollback seguro |
+| error-handling | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa error-handling (origen: ECC, MIT): patrones de manejo robusto de errores en TypeScript, Python y Go — errores tipados, límites de error, reintentos, cortac |
+| git-workflow | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa git-workflow (origen: ECC, MIT): patrones de trabajo con Git — estrategias de ramas, convenciones de commits, historia limpia y legible, ordenar commits lo |
 | informe-seguridad-cliente | desarrollo | 0.1.0 | beta | Convierte una auditoría técnica (repos, dependencias, automatizaciones) en un informe claro y comercial para una pyme no técnica: riesgos, recomendaciones y siguiente paso |
+| intent-driven-development | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa intent-driven-development (origen: ECC, MIT): convierte cambios de producto o de ingeniería ambiguos o de alto impacto en criterios de aceptación concretos |
 | limpieza-equipos-cliente | desarrollo | 0.1.0 | beta | Limpia equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller (BCU, open source Apache-2.0) siguiendo el procedimiento seguro de la asociac |
 | pine-script | desarrollo | 0.1.0 | beta | Desarrollo de Pine Script en TradingView: inyectar código, compilar, revisar errores, guardar y ejecutar análisis |
 | playwright-web-testing | desarrollo | 0.1.0 | beta | Crear, depurar y mejorar tests end-to-end de navegador con Playwright: validar una app desplegada, reproducir un bug de interfaz, rellenar formularios, capturar pantallas y grabar sesiones de nav |
+| product-lens | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa product-lens (origen: ECC, MIT): valida el "por qué" de un producto antes de construirlo con cuatro diagnósticos — un diagnóstico de producto estilo YC que |
+| production-audit | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa production-audit (origen: comunidad): auditoría de preparación para producción basada solo en evidencia local — sin enviar datos del repo a servicios exter |
 | propuesta-pyme | desarrollo | 0.1.0 | beta | Prepara propuestas profesionales para pymes españolas — de la primera reunión al documento firmable — con el mapa de obligaciones legales verificadas en vivo (LSSI, RGPD/LOPDGDD, AI Act, NIS2, EN |
 | security-audit | desarrollo | 0.1.0 | beta | Auditoría de seguridad de solo lectura para proyectos TradingView MCP: ejecuta security-audit.ps1 y verifica el código de salida |
+| security-review | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa security-review (origen: ECC, MIT): checklist y patrones de seguridad para usar al añadir autenticación, manejar datos de usuario, secretos, endpoints de A |
+| tdd-workflow | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa tdd-workflow (origen: ECC, MIT): flujo de desarrollo dirigido por pruebas — escribir primero una prueba que falle, verla fallar, implementar el cambio míni |
+| verification-loop | desarrollo | 0.1.0 | beta | Ficha de referencia de la skill externa verification-loop (origen: ECC, MIT): verificación en seis fases del trabajo de una sesión — build, comprobación de tipos, lint, pruebas con cobertura, ras |
 | vision-pymes | desarrollo | 0.1.0 | beta | Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi |
 | url-tricks | github | 0.1.0 | beta | Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt |
 | analisis-trading-multiagente | herramientas | 0.1.1 | beta | Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate |
@@ -127,6 +142,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | medicion-ciclo | marketing | 0.1.0 | beta | Cierra el ciclo del universo marketing: mide los KPIs del plan contra la realidad (objetivos, canales, campañas, redes), produce el informe mensual con qué funcionó y qué no, y realimenta el plan |
 | plan-marketing-pyme | marketing | 0.1.0 | beta | Plan estratégico de marketing semestral para una pyme: objetivos medibles, buyer persona, canales elegidos por donde están los clientes, presupuesto realista y calendario |
 | psicologia-marketing | marketing | 0.1.0 | beta | Aplica psicología del marketing a cualquier pieza del universo: por qué la gente presta atención (ciencia de ganchos, sesgos, principios de Cialdini), y por qué los algoritmos la muestran (señale |
+| reelmimic | marketing | 0.1.0 | beta | Recrea el estilo de un reel o video de referencia (ritmo de montaje, planos, transiciones, color) en una animación 2D o motion graphics ORIGINAL, con la app local ReelMimic guiada por agentes de |
 | voz-marca-local | marketing | 0.1.0 | beta | Ficha de Voicebox (jamiepine/voicebox): estudio de voz open source que corre 100% local en el PC del cliente — clona la voz propia, genera TTS con varios motores y produce locuciones para reels, |
 | auditoria-repo-github | meta | 0.1.0 | beta | Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas |
 | finding-skills | meta | 0.1.0 | beta | Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local |
