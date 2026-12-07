@@ -100,6 +100,27 @@
     "trader-rebalance": ["analizar-mercados"],
     "trader-tax": ["analizar-mercados"],
     "trader-news": ["analizar-mercados"],
-    "trader-pelosi": ["analizar-mercados"]
+    "trader-pelosi": ["analizar-mercados"],
+    "hiopos-presupuesto": ["preparar-propuestas"],
+    "landing-page": ["publicar-una-web", "hacer-marketing"],
+    "pricing-page": ["publicar-una-web", "hacer-marketing"],
+    "product-proof-saas": ["publicar-una-web", "hacer-marketing"],
+    "logo-design": ["hacer-marketing"],
+    "no-ai-design-slop": ["publicar-una-web"],
+    "html-explainer-video": ["hacer-marketing"],
+    "html-reel": ["hacer-marketing"],
+    "elevenlabs-tts": ["hacer-marketing"],
+    "digital-twin": ["hacer-marketing"],
+    "create-ai-avatar": ["hacer-marketing"],
+    "company-logos": ["publicar-una-web"],
+    "unsplash-asset-images": ["publicar-una-web"],
+    "tailwindcss": ["publicar-una-web"],
+    "gsap": ["publicar-una-web"],
+    "animation-systems": ["publicar-una-web"],
+    "coleccion-3d-web": ["publicar-una-web"],
+    "coleccion-juegos-web": ["hacer-marketing"],
+    "coleccion-ilustracion-svg": ["publicar-una-web", "hacer-marketing"],
+    "coleccion-diseno-animacion-web": ["publicar-una-web"],
+    "coleccion-flujo-agentes": ["gobernar-el-trabajo", "probar-que-funciona"]
   }
 }

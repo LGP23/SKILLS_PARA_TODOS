@@ -4,6 +4,12 @@
 
 ## 2026-12-08
 
+- `nueva(skill)`: `herramientas/hiopos-presupuesto` v1.0.0 — ADOPCIÓN de skill propia que solo vivía en la máquina (riesgo de pérdida): presupuestos HIOPOS con tarifa canónica del repo HIPOS_FERROL, nunca inventa precios. Sanitizada al versionar (rutas personales y datos de cliente fuera).
+- `nueva(skill)`: 15 fichas de referencia externa de valor de negocio — `marketing/` (landing-page, pricing-page, product-proof-saas, logo-design, no-ai-design-slop, html-explainer-video, html-reel, elevenlabs-tts, digital-twin, create-ai-avatar, company-logos, unsplash-asset-images) y `desarrollo/` (tailwindcss, gsap, animation-systems).
+- `nueva(skill)`: 5 fichas de COLECCIÓN externa (índices, no ficha por skill): `coleccion-3d-web` (≈53), `coleccion-juegos-web` (≈21), `coleccion-ilustracion-svg` (14), `coleccion-diseno-animacion-web` (≈54), `coleccion-flujo-agentes` (≈33). Con esto TODO lo instalado en la máquina tiene sitio en el catálogo: propio como nativa, externo como ficha o índice.
+- `nueva(web)`: página **Proyectos** con los 6 repos públicos de la asociación (`web/proyectos.json` curada; descripciones pendientes marcadas y duplicado dseo_studio anotado).
+- `docs`: 8 auditorías de terceros versionadas en `auditorias/` (twenty, freqtrade, lean, nautilus, vectorbt, backtesting — con una ruta personal corregida antes de subir —, trader-skill, cookout) + `tests/escanear_auditorias_local.py` para escanear ficheros no versionados antes de subirlos.
+
 - `nueva(skill)`: 10 fichas del pack trader en `herramientas/` — `trader-alerts`, `trader-analyst`, `trader-screener`, `trader-copycat`, `trader-budget`, `trader-risk`, `trader-rebalance`, `trader-tax`, `trader-news`, `trader-pelosi`. Pack de terceros instalado en el proyecto (SEC EDGAR, Yahoo, Alpaca, STOCK Act), **sin licencia declarada** — cada ficha lo declara y la auditoría consta como pendiente. Flujo de uso documentado: copiat → presupuesto → riesgo → broker. 90 skills en el catálogo. Estado beta.
 
 ## 2026-12-07

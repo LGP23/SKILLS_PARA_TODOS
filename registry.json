@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 90,
+  "total": 111,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -18,6 +18,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Analiza las dependencias de un proyecto: vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras. Antes de instalar, actualizar, desplegar o entregar a un cliente. Disparado"
+    },
+    {
+      "name": "animation-systems",
+      "ruta": "skills/desarrollo/animation-systems",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa animation-systems (origen: comunidad): principios y guía para diseñar e implementar movimiento de nivel producto (Stripe, Linear, Apple, Vercel) — principi"
     },
     {
       "name": "api-design",
@@ -90,6 +98,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Ficha de referencia de la skill externa git-workflow (origen: ECC, MIT): patrones de trabajo con Git — estrategias de ramas, convenciones de commits, historia limpia y legible, ordenar commits lo"
+    },
+    {
+      "name": "gsap",
+      "ruta": "skills/desarrollo/gsap",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa gsap (origen: comunidad): animaciones web profesionales con GSAP — timelines, ScrollTrigger, stagger y transforms en HTML/CSS/JS/ React, con patrones de mo"
     },
     {
       "name": "informe-seguridad-cliente",
@@ -172,6 +188,14 @@
       "description": "[ES] Ficha de referencia de la skill externa security-review (origen: ECC, MIT): checklist y patrones de seguridad para usar al añadir autenticación, manejar datos de usuario, secretos, endpoints de A"
     },
     {
+      "name": "tailwindcss",
+      "ruta": "skills/desarrollo/tailwindcss",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa tailwindcss (origen: comunidad): diseño e implementación de interfaz con Tailwind CSS — maquetación, tipografía, responsive, theming y patrones de componen"
+    },
+    {
       "name": "tdd-workflow",
       "ruta": "skills/desarrollo/tdd-workflow",
       "categoria": "desarrollo",
@@ -228,6 +252,46 @@
       "description": "[ES] Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc"
     },
     {
+      "name": "coleccion-3d-web",
+      "ruta": "skills/herramientas/coleccion-3d-web",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de una COLECCIÓN externa de ~53 skills de 3D y efectos para la web (Three.js/WebGL): materiales hiperrealistas (madera, metal, tela, papel, agua), entornos (cielo, niebla, esc"
+    },
+    {
+      "name": "coleccion-diseno-animacion-web",
+      "ruta": "skills/herramientas/coleccion-diseno-animacion-web",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de una COLECCIÓN externa de ≈54 skills de diseño y animación web: sistemas de diseño completos (temas light/dark, agencia, editorial, técnico, skeuomórfico...), micro-interacc"
+    },
+    {
+      "name": "coleccion-flujo-agentes",
+      "ruta": "skills/herramientas/coleccion-flujo-agentes",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de una COLECCIÓN externa de ≈33 skills de flujo de trabajo y calidad para agentes: verificación y entrega (workflow-verify/ship/threads/score, iterate-until-verified, publish-"
+    },
+    {
+      "name": "coleccion-ilustracion-svg",
+      "ruta": "skills/herramientas/coleccion-ilustracion-svg",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de una COLECCIÓN externa de 14 skills de ilustración vectorial SVG dibujada a mano por código: estilos flat, bold-pop, halftone, gouache, tinta, emblema vintage, isométrico, u"
+    },
+    {
+      "name": "coleccion-juegos-web",
+      "ruta": "skills/herramientas/coleccion-juegos-web",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de una COLECCIÓN externa de ≈21 skills de desarrollo de juegos para web (Three.js): combate y enemigos (design-action-combat, tune-enemy-ai, game-dev-combat-animation...), niv"
+    },
+    {
       "name": "datos-cripto",
       "ruta": "skills/herramientas/datos-cripto",
       "categoria": "herramientas",
@@ -258,6 +322,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados. Incluye la auditoría de s"
+    },
+    {
+      "name": "hiopos-presupuesto",
+      "ruta": "skills/herramientas/hiopos-presupuesto",
+      "categoria": "herramientas",
+      "version": "1.0.0",
+      "estado": "beta",
+      "description": "[ES] Genera presupuestos profesionales HIOPOS (Excel con fórmulas + PDF con diseño moderno) usando la tarifa canónica del repo HIPOS_FERROL de la asociación. Skill propia: nunca inventa precios — todo"
     },
     {
       "name": "markitdown",
@@ -356,12 +428,28 @@
       "description": "[ES] Lleva una campaña de marketing de una pyme desde el brief hasta el lanzamiento y el seguimiento: objetivo único, oferta, audiencia, creativos, presupuesto de ads, control legal previo (RGPD, LSSI"
     },
     {
+      "name": "company-logos",
+      "ruta": "skills/marketing/company-logos",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa company-logos (origen: comunidad): logos de empresas con Iconify Simple Icons (64x64) en lugar de logos en texto — para secciones \"trabajamos con\", integra"
+    },
+    {
       "name": "contenido-pyme",
       "ruta": "skills/marketing/contenido-pyme",
       "categoria": "marketing",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Operación de contenido de una pyme: banco de ideas, producción aplicando la voz de marca, ritmo del calendario y flujo de aprobación humana antes de publicar. Eslabón 5 del pipeline marketing-uni"
+    },
+    {
+      "name": "create-ai-avatar",
+      "ruta": "skills/marketing/create-ai-avatar",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa create-ai-avatar (origen: comunidad): avatar de IA del propio usuario — gemelo digital en HeyGen entrenado con minutos de vídeo propio que dice líneas nunc"
     },
     {
       "name": "diagnostico-marketing",
@@ -372,12 +460,60 @@
       "description": "[ES] Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades. La puerta del pipeline marketing-universo, con Cuestion"
     },
     {
+      "name": "digital-twin",
+      "ruta": "skills/marketing/digital-twin",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa digital-twin (origen: comunidad): construye un gemelo digital de UNO MISMO — fotonrealismo en el propio espacio, clips hablados y voz clonada propia que la"
+    },
+    {
+      "name": "elevenlabs-tts",
+      "ruta": "skills/marketing/elevenlabs-tts",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa elevenlabs-tts (origen: comunidad): generación de voz con ElevenLabs a partir de guiones o texto — lee la clave de API del entorno o del .env local (NUNCA "
+    },
+    {
+      "name": "html-explainer-video",
+      "ruta": "skills/marketing/html-explainer-video",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa html-explainer-video (origen: comunidad, colección Fil): convierte un producto, funcionalidad o idea en un vídeo explicativo de un minuto terminado — guion"
+    },
+    {
+      "name": "html-reel",
+      "ruta": "skills/marketing/html-reel",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa html-reel (origen: comunidad, colección Fil): convierte un post, vídeo o landing en un reel vertical 9:16 (Instagram Reels, TikTok, Shorts) que dice lo mis"
+    },
+    {
+      "name": "landing-page",
+      "ruta": "skills/marketing/landing-page",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa landing-page (origen: comunidad): diseño y redacción de páginas de aterrizaje de alta conversión para una oferta única (SaaS/apps/servicios) — estructura, "
+    },
+    {
       "name": "legal-marketing",
       "ruta": "skills/marketing/legal-marketing",
       "categoria": "marketing",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Control legal del marketing en España: RGPD/LOPDGDD (datos, imágenes, consentimientos), LSSI (email comercial, opt-out), Ley 13/2022 (etiquetado de publicidad y patrocinios en redes), marca regis"
+    },
+    {
+      "name": "logo-design",
+      "ruta": "skills/marketing/logo-design",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa logo-design (origen: comunidad): diseño profesional de logotipos y marcas, del brief a los ficheros de producción — discovery y brief, generación de concep"
     },
     {
       "name": "marca-pyme",
@@ -396,12 +532,36 @@
       "description": "[ES] Cierra el ciclo del universo marketing: mide los KPIs del plan contra la realidad (objetivos, canales, campañas, redes), produce el informe mensual con qué funcionó y qué no, y realimenta el plan"
     },
     {
+      "name": "no-ai-design-slop",
+      "ruta": "skills/marketing/no-ai-design-slop",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa no-ai-design-slop (origen: comunidad): previene y elimina los defectos típicos del diseño generado por IA — defaults genéricos, elecciones visuales incoher"
+    },
+    {
       "name": "plan-marketing-pyme",
       "ruta": "skills/marketing/plan-marketing-pyme",
       "categoria": "marketing",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Plan estratégico de marketing semestral para una pyme: objetivos medibles, buyer persona, canales elegidos por donde están los clientes, presupuesto realista y calendario. Eslabón 4 del pipeline "
+    },
+    {
+      "name": "pricing-page",
+      "ruta": "skills/marketing/pricing-page",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa pricing-page (origen: comunidad): diseño y redacción de páginas de precios de alta conversión para SaaS — estructura, diseño de planes, copywriting, SEO/AE"
+    },
+    {
+      "name": "product-proof-saas",
+      "ruta": "skills/marketing/product-proof-saas",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa product-proof-saas (origen: comunidad): páginas de aterrizaje de SaaS/AI donde la PRUEBA es el producto — un flujo real, interfaz o demo determinista en el"
     },
     {
       "name": "psicologia-marketing",
@@ -418,6 +578,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Recrea el estilo de un reel o video de referencia (ritmo de montaje, planos, transiciones, color) en una animación 2D o motion graphics ORIGINAL, con la app local ReelMimic guiada por agentes de "
+    },
+    {
+      "name": "unsplash-asset-images",
+      "ruta": "skills/marketing/unsplash-asset-images",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa unsplash-asset-images (origen: comunidad): selección de imágenes de alta calidad de Unsplash para recursos de producto/diseño (avatares, retratos, fondos g"
     },
     {
       "name": "voz-marca-local",
