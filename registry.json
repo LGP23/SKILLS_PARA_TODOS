@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 80,
+  "total": 90,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -266,6 +266,86 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos. Convierte PDF, Word (docx), Excel (xlsx), PowerPoint (pptx), HTML, C"
+    },
+    {
+      "name": "trader-alerts",
+      "ruta": "skills/herramientas/trader-alerts",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-alerts (pack trader, instalada en proyecto): avisos de precio que suenan una sola vez — objetivo de precio, stop o campanada de apertura del NYSE — "
+    },
+    {
+      "name": "trader-analyst",
+      "ruta": "skills/herramientas/trader-analyst",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-analyst (pack trader, instalada en proyecto): el Analista de Resultados — lee los números reportados de una empresa directamente de SEC EDGAR (hecho"
+    },
+    {
+      "name": "trader-budget",
+      "ruta": "skills/herramientas/trader-budget",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-budget (pack trader, instalada en proyecto): el Gestor de Presupuesto — dimensiona cada posición a tu presupuesto antes de comprar nada: guarda un c"
+    },
+    {
+      "name": "trader-copycat",
+      "ruta": "skills/herramientas/trader-copycat",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-copycat (pack trader, instalada en proyecto): el Ingeniero Inverso — lee las presentaciones públicas de SEC de un inversor famoso (13F-HR trimestral"
+    },
+    {
+      "name": "trader-news",
+      "ruta": "skills/herramientas/trader-news",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-news (pack trader, instalada en proyecto): el Monitor de Noticias — vigila noticias de mercado y presentaciones ante la SEC de los valores que posee"
+    },
+    {
+      "name": "trader-pelosi",
+      "ruta": "skills/herramientas/trader-pelosi",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-pelosi (pack trader, instalada en proyecto): el Seguidor del Congreso — vigila las operaciones bursátiles que los miembros del Congreso de EE. UU. d"
+    },
+    {
+      "name": "trader-rebalance",
+      "ruta": "skills/herramientas/trader-rebalance",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-rebalance (pack trader, instalada en proyecto): el Reequilibrador — devuelve la cartera a sus pesos objetivo cuando se desvía: valora cada posición "
+    },
+    {
+      "name": "trader-risk",
+      "ruta": "skills/herramientas/trader-risk",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-risk (pack trader, instalada en proyecto): el Gestor de Riesgo — comprueba cada orden propuesta contra tus límites antes de que llegue al broker y b"
+    },
+    {
+      "name": "trader-screener",
+      "ruta": "skills/herramientas/trader-screener",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-screener (pack trader, instalada en proyecto): el Rastreador de Valores — comprueba una lista de empresas contra las reglas propias del usuario (cre"
+    },
+    {
+      "name": "trader-tax",
+      "ruta": "skills/herramientas/trader-tax",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-tax (pack trader, instalada en proyecto): el Optimizador Fiscal — lleva el coste base por lotes de cada posición (FIFO, coste más alto primero o lot"
     },
     {
       "name": "campania-pyme",

@@ -2,7 +2,13 @@
 
 > Una línea por cambio, la más nueva arriba.
 
+## 2026-12-08
+
+- `nueva(skill)`: 10 fichas del pack trader en `herramientas/` — `trader-alerts`, `trader-analyst`, `trader-screener`, `trader-copycat`, `trader-budget`, `trader-risk`, `trader-rebalance`, `trader-tax`, `trader-news`, `trader-pelosi`. Pack de terceros instalado en el proyecto (SEC EDGAR, Yahoo, Alpaca, STOCK Act), **sin licencia declarada** — cada ficha lo declara y la auditoría consta como pendiente. Flujo de uso documentado: copiat → presupuesto → riesgo → broker. 90 skills en el catálogo. Estado beta.
+
 ## 2026-12-07
+
+- `docs`: auditoría de terceros versionada en `auditorias/auditoria-cookout-2026-12-07.md` (mattpocock/cookout, veredicto APTO CON LIMITACIONES, riesgo BAJO; hallazgo principal: sin licencia en repo ni paquete npm — no redistribuir, solo usar el binario instalado). Dos herramientas anotadas en el README (sección 📝 Anotadas, sin instalar): `rust-anything` (portado a Rust verificado con el agente, auditoría pendiente antes de aceptar) y `cookout` (tablero persona+agentes, auditoría hecha).
 
 - `nueva(skill)`: 14 fichas de referencia externa — Lotes B y C del plan de referencias: `meta/` (`agent-self-evaluation`, `codebase-onboarding`, `context-budget`, `inherit-legacy-style`, `living-docs-governance`, `skill-stocktake`, `strategic-compact`) y `toolkits/` (`anatomy`, `codebase-memory`, `codebase-memory-mcp`, `configure-ecc`, `ecc-guide`, `vibe-wise-learn`, `vibe-wise-reset`, estas dos últimas con nota de gobernanza hacia `aprendizaje-vibewise`). 80 skills en el catálogo, validador y escáner en verde. Estado beta.
 

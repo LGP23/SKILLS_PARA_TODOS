@@ -98,7 +98,9 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (80)
+
+
+## Catálogo de skills propias (90)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
@@ -135,6 +137,16 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) |
 | emulador-android-pc | herramientas | 0.1.0 | beta | Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados |
 | markitdown | herramientas | 0.1.0 | beta | Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos |
+| trader-alerts | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-alerts (pack trader, instalada en proyecto): avisos de precio que suenan una sola vez — objetivo de precio, stop o campanada de apertura del NYSE — |
+| trader-analyst | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-analyst (pack trader, instalada en proyecto): el Analista de Resultados — lee los números reportados de una empresa directamente de SEC EDGAR (hecho |
+| trader-budget | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-budget (pack trader, instalada en proyecto): el Gestor de Presupuesto — dimensiona cada posición a tu presupuesto antes de comprar nada: guarda un c |
+| trader-copycat | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-copycat (pack trader, instalada en proyecto): el Ingeniero Inverso — lee las presentaciones públicas de SEC de un inversor famoso (13F-HR trimestral |
+| trader-news | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-news (pack trader, instalada en proyecto): el Monitor de Noticias — vigila noticias de mercado y presentaciones ante la SEC de los valores que posee |
+| trader-pelosi | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-pelosi (pack trader, instalada en proyecto): el Seguidor del Congreso — vigila las operaciones bursátiles que los miembros del Congreso de EE |
+| trader-rebalance | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-rebalance (pack trader, instalada en proyecto): el Reequilibrador — devuelve la cartera a sus pesos objetivo cuando se desvía: valora cada posición |
+| trader-risk | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-risk (pack trader, instalada en proyecto): el Gestor de Riesgo — comprueba cada orden propuesta contra tus límites antes de que llegue al broker y b |
+| trader-screener | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-screener (pack trader, instalada en proyecto): el Rastreador de Valores — comprueba una lista de empresas contra las reglas propias del usuario (cre |
+| trader-tax | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-tax (pack trader, instalada en proyecto): el Optimizador Fiscal — lleva el coste base por lotes de cada posición (FIFO, coste más alto primero o lot |
 | campania-pyme | marketing | 0.1.0 | beta | Lleva una campaña de marketing de una pyme desde el brief hasta el lanzamiento y el seguimiento: objetivo único, oferta, audiencia, creativos, presupuesto de ads, control legal previo (RGPD, LSSI |
 | contenido-pyme | marketing | 0.1.0 | beta | Operación de contenido de una pyme: banco de ideas, producción aplicando la voz de marca, ritmo del calendario y flujo de aprobación humana antes de publicar |
 | diagnostico-marketing | marketing | 0.2.0 | beta | Auditoría 360° del marketing de una pyme: negocio, competencia, presencia digital y posicionamiento, con puntuación por ejes y prioridades |
@@ -365,6 +377,12 @@ Colector que conecta el agente a 2.800 APIs (TikHub, Apify, Ploid…) con precio
 
 **Astryx** (Meta, oficial) — [astryx.atmeta.com](https://astryx.atmeta.com) · [github.com/meta/astryx](https://github.com/meta/astryx) · MIT · beta
 Sistema de diseño open source de Meta (abierta jun 2026, 8 años de uso interno): 180+ componentes React accesibles, temas de marca, plantillas productivas y **docs agent-ready con CLI y MCP**. La alternativa seria a shadcn/ui para React. Para webs-app y dashboards de clientes (reservas, inventario, pedidos): encaja de fábrica con nuestro flujo (design + `playwright-web-testing`). Condiciones para activar: proyecto React 19 real (NO para landings estáticas de Cloudflare Pages), estado estable o caso de uso concreto, y pasar `auditoria-repo-github` antes de instalar. Combinar con `taste-skill` (criterio) y `web-design-guidelines` (auditoría) para que no parezca "tema de plantilla".
+
+**Rust Anything** (erkamyaman) — [github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) · 15K+ ⭐ · MIT · creado nov 2026, muy activo
+Porta apps a Rust pieza a pieza con el agente y **verifica que el puerto se comporta igual**: graba qué devuelve/lanza/imprime el original y `gate` solo pasa con todos los casos idénticos byte a byte. Soporta TS/JS, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell, Swift. Instalable con `npx skills add erkamyaman/rust-anything` y `rust-anything setup` (OpenCode incluido). Casos: Prettier (17.224/17.224 casos, CLI 18×), ESLint, ffmpeg libavutil. **Advertencia honesta (su propio README):** "Rust no es automáticamente más rápido" — gana en cómputo pesado; una función puenteada suelta puede quedar más lenta que el JIT, y el `bench` existe para comprobarlo antes de portar. **Sin instalar.** Se activa solo si un cliente tiene un CLI/servicio/script lento cuyo cuello de botella es computacional — para webs de pyme, optimizar query/caché casi siempre cuesta menos. Antes de aceptar: `auditoria-repo-github` (regla 9), pendiente de hacer.
+
+**Cookout** (mattpocock, oficial) — [github.com/mattpocock/cookout](https://github.com/mattpocock/cookout) · 439 ⭐ · ⚠️ SIN LICENCIA (all rights reserved) · v0.20.2, creado nov 2026
+Tablero auto-hospedado estilo Slack donde personas y agentes de código comparten canales y threads como identidades propias: el agente entra como sí mismo, le mencionas como a cualquiera, tiene bandeja de entrada con lo que le espera y responde en el hilo. Resuelve el problema real de coordinar agentes que se quedan parados esperando una revisión/aprobación en una ventana que nadie mira — encaja con nuestra regla de "nada sin aprobación humana" y con `workflow-threads-manager`. Muy bien hecho (publicación npm con provenance SLSA, Docker non-root, gate de release). Auditoría propia: **APTO CON LIMITACIONES, riesgo BAJO** en [`auditorias/auditoria-cookout-2026-12-07.md`](auditorias/auditoria-cookout-2026-12-07.md) — la limitación es legal: sin LICENSE en repo ni npm, no se redistribuye ni bifurca el código (usar el binario instalado de npm). Condiciones para activar: caso de uso real de coordinación de varios agentes/tareas, tablero propio en Docker/Fly, versión fijada, y resolver la licencia con el autor si algún día hiciera falta redistribuir.
 
 ## Cómo agregar una nueva skill
 
