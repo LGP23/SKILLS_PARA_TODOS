@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 66,
+  "total": 80,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -348,6 +348,14 @@
       "description": "[ES] Ficha de Voicebox (jamiepine/voicebox): estudio de voz open source que corre 100% local en el PC del cliente — clona la voz propia, genera TTS con varios motores y produce locuciones para reels, "
     },
     {
+      "name": "agent-self-evaluation",
+      "ruta": "skills/meta/agent-self-evaluation",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa agent-self-evaluation (origen: ECC): el agente se autoevalúa tras una tarea no trivial en 5 ejes — precisión, exhaustividad, claridad, capacidad de actuaci"
+    },
+    {
       "name": "auditoria-repo-github",
       "ruta": "skills/meta/auditoria-repo-github",
       "categoria": "meta",
@@ -356,12 +364,44 @@
       "description": "[ES] Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas. Disparadores: auditar repo antes de usa"
     },
     {
+      "name": "codebase-onboarding",
+      "ruta": "skills/meta/codebase-onboarding",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa codebase-onboarding (origen: ECC): analiza un código desconocido y genera una guía de incorporación estructurada — mapa de arquitectura, puntos de entrada "
+    },
+    {
+      "name": "context-budget",
+      "ruta": "skills/meta/context-budget",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa context-budget (origen: ECC): audita el consumo de ventana de contexto en Claude Code a través de agentes, skills, servidores MCP y reglas. Identifica lo q"
+    },
+    {
       "name": "finding-skills",
       "ruta": "skills/meta/finding-skills",
       "categoria": "meta",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local. Propone un top 2-3, audita el r"
+    },
+    {
+      "name": "inherit-legacy-style",
+      "ruta": "skills/meta/inherit-legacy-style",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa inherit-legacy-style (origen: comunidad): evita que los agentes \"deriven\" el estilo en proyectos heredados — escanea el código en busca de convenciones imp"
+    },
+    {
+      "name": "living-docs-governance",
+      "ruta": "skills/meta/living-docs-governance",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa living-docs-governance (origen: ECC): impide que la documentación de un proyecto longevo se pudra — asigna a cada documento existente un rol claro (constit"
     },
     {
       "name": "orquestador",
@@ -378,6 +418,22 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Revisa flujos de automatización, scripts, APIs, GitHub Actions y agentes de IA antes de conectarlos a sistemas o datos de clientes: seguridad, trazabilidad, reversibilidad. Disparadores: revisar "
+    },
+    {
+      "name": "skill-stocktake",
+      "ruta": "skills/meta/skill-stocktake",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa skill-stocktake (origen: ECC): audita la calidad de las skills y comandos de Claude — modos de escaneo rápido (solo lo cambiado) y recuento completo, con e"
+    },
+    {
+      "name": "strategic-compact",
+      "ruta": "skills/meta/strategic-compact",
+      "categoria": "meta",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa strategic-compact (origen: ECC): sugiere compactar el contexto manualmente en momentos lógicos del trabajo — para conservar lo importante a través de las f"
     },
     {
       "name": "replica-architect",
@@ -476,12 +532,68 @@
       "description": "[ES] Hace clic en cada flujo del clon y lo prueba buscando bugs: plan de pruebas generado desde los flujos con caminos felices y casos límite, tests Playwright end-to-end donde se pueda, recorrido man"
     },
     {
+      "name": "anatomy",
+      "ruta": "skills/toolkits/anatomy",
+      "categoria": "toolkits",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa anatomy (licencia MIT): construye figuras SVG isométricas interactivas y muy detalladas que explican una idea técnica como un objeto físico real (un banco "
+    },
+    {
+      "name": "codebase-memory",
+      "ruta": "skills/toolkits/codebase-memory",
+      "categoria": "toolkits",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa codebase-memory (origen: comunidad): uso del grafo de conocimiento del código para consultas estructurales — explorar el codebase, entender la arquitectura"
+    },
+    {
+      "name": "codebase-memory-mcp",
+      "ruta": "skills/toolkits/codebase-memory-mcp",
+      "categoria": "toolkits",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia del conector MCP codebase-memory-mcp (origen: comunidad): servidor MCP con ~17 herramientas que mantiene el grafo de conocimiento del código (search_graph, trace_path, get_cod"
+    },
+    {
+      "name": "configure-ecc",
+      "ruta": "skills/toolkits/configure-ecc",
+      "categoria": "toolkits",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa configure-ecc (origen: ECC): asistente conversacional de configuración de ECC (Everything Claude Code) — inventaría la instalación, recoge alcance (proyect"
+    },
+    {
       "name": "ecc",
       "ruta": "skills/toolkits/ecc",
       "categoria": "toolkits",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] ECC \"Everything Claude Code\" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración. "
+    },
+    {
+      "name": "ecc-guide",
+      "ruta": "skills/toolkits/ecc-guide",
+      "categoria": "toolkits",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa ecc-guide (origen: comunidad): responde preguntas sobre ECC leyendo la superficie viva del repo — agentes, skills, comandos, hooks, reglas, perfiles de ins"
+    },
+    {
+      "name": "vibe-wise-learn",
+      "ruta": "skills/toolkits/vibe-wise-learn",
+      "categoria": "toolkits",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa vibe-wise-learn (VibeWise): desarrollo de software orientado a aprendizaje con puntos de control de Build, Diseño e Implementación. Nota de gobernanza: en "
+    },
+    {
+      "name": "vibe-wise-reset",
+      "ruta": "skills/toolkits/vibe-wise-reset",
+      "categoria": "toolkits",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa vibe-wise-reset (VibeWise): reinicia con seguridad las notas de aprendizaje de VibeWise, con previsualización, confirmación explícita y copia de respaldo. "
     },
     {
       "name": "chart-analysis",

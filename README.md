@@ -97,7 +97,8 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (66)
+
+## Catálogo de skills propias (80)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
@@ -144,10 +145,17 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | psicologia-marketing | marketing | 0.1.0 | beta | Aplica psicología del marketing a cualquier pieza del universo: por qué la gente presta atención (ciencia de ganchos, sesgos, principios de Cialdini), y por qué los algoritmos la muestran (señale |
 | reelmimic | marketing | 0.1.0 | beta | Recrea el estilo de un reel o video de referencia (ritmo de montaje, planos, transiciones, color) en una animación 2D o motion graphics ORIGINAL, con la app local ReelMimic guiada por agentes de |
 | voz-marca-local | marketing | 0.1.0 | beta | Ficha de Voicebox (jamiepine/voicebox): estudio de voz open source que corre 100% local en el PC del cliente — clona la voz propia, genera TTS con varios motores y produce locuciones para reels, |
+| agent-self-evaluation | meta | 0.1.0 | beta | Ficha de referencia de la skill externa agent-self-evaluation (origen: ECC): el agente se autoevalúa tras una tarea no trivial en 5 ejes — precisión, exhaustividad, claridad, capacidad de actuaci |
 | auditoria-repo-github | meta | 0.1.0 | beta | Audita un repositorio de GitHub antes de clonarlo, instalarlo o ejecutarlo: detecta riesgos de supply chain, scripts peligrosos y dependencias sospechosas |
+| codebase-onboarding | meta | 0.1.0 | beta | Ficha de referencia de la skill externa codebase-onboarding (origen: ECC): analiza un código desconocido y genera una guía de incorporación estructurada — mapa de arquitectura, puntos de entrada |
+| context-budget | meta | 0.1.0 | beta | Ficha de referencia de la skill externa context-budget (origen: ECC): audita el consumo de ventana de contexto en Claude Code a través de agentes, skills, servidores MCP y reglas |
 | finding-skills | meta | 0.1.0 | beta | Encuentra la mejor skill para cualquier tarea buscando en skills.sh (directorio de Vercel, ~700K skills con contadores de instalación), GitHub y el catálogo local |
+| inherit-legacy-style | meta | 0.1.0 | beta | Ficha de referencia de la skill externa inherit-legacy-style (origen: comunidad): evita que los agentes "deriven" el estilo en proyectos heredados — escanea el código en busca de convenciones imp |
+| living-docs-governance | meta | 0.1.0 | beta | Ficha de referencia de la skill externa living-docs-governance (origen: ECC): impide que la documentación de un proyecto longevo se pudra — asigna a cada documento existente un rol claro (constit |
 | orquestador | meta | 0.1.0 | beta | Puerta de entrada del repositorio: lee la intención del usuario, consulta registry.json y elige el pipeline (cadena de skills) que corresponde |
 | revision-automatizacion | meta | 0.1.0 | beta | Revisa flujos de automatización, scripts, APIs, GitHub Actions y agentes de IA antes de conectarlos a sistemas o datos de clientes: seguridad, trazabilidad, reversibilidad |
+| skill-stocktake | meta | 0.1.0 | beta | Ficha de referencia de la skill externa skill-stocktake (origen: ECC): audita la calidad de las skills y comandos de Claude — modos de escaneo rápido (solo lo cambiado) y recuento completo, con e |
+| strategic-compact | meta | 0.1.0 | beta | Ficha de referencia de la skill externa strategic-compact (origen: ECC): sugiere compactar el contexto manualmente en momentos lógicos del trabajo — para conservar lo importante a través de las f |
 | replica-architect | replica | 0.1.0 | beta | Planifica el stack, el esquema de base de datos y la API del clon a partir del mapa de reconocimiento: elige tecnología aburrida y gestionada, convierte el modelo de datos en SQL real con índices |
 | replica-backend | replica | 0.1.0 | beta | Construye el backend del clon: auth, migraciones de base de datos y reglas de acceso, pagos con Stripe, correo, trabajos en segundo plano e integraciones de terceros solo a través de APIs oficial |
 | replica-brand | replica | 0.1.0 | beta | Nombra y rebrandea el clon para que sea del usuario: candidatos de nombre con comprobación de marca, dominio, store y handles que hay que ejecutar; nueva paleta con control de contraste; brief de |
@@ -160,7 +168,14 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | replica-recon | replica | 0.1.0 | beta | Ingeniería inversa de cualquier app para producir un mapa de reconocimiento: inventario de pantallas, flujos de usuario, lista de componentes, modelo de datos inferido y matriz de funcionalidades |
 | replica-recon-datos | replica | 0.1.0 | beta | Eslabón de datos reales del pack Replica: tras el mapa de reconocimiento de replica-recon, captura el tráfico de red real del objetivo con rae (reverse-api-engineer) y verifica el modelo de datos |
 | replica-test | replica | 0.1.0 | beta | Hace clic en cada flujo del clon y lo prueba buscando bugs: plan de pruebas generado desde los flujos con caminos felices y casos límite, tests Playwright end-to-end donde se pueda, recorrido man |
+| anatomy | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa anatomy (licencia MIT): construye figuras SVG isométricas interactivas y muy detalladas que explican una idea técnica como un objeto físico real (un banco |
+| codebase-memory | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa codebase-memory (origen: comunidad): uso del grafo de conocimiento del código para consultas estructurales — explorar el codebase, entender la arquitectura |
+| codebase-memory-mcp | toolkits | 0.1.0 | beta | Ficha de referencia del conector MCP codebase-memory-mcp (origen: comunidad): servidor MCP con ~17 herramientas que mantiene el grafo de conocimiento del código (search_graph, trace_path, get_cod |
+| configure-ecc | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa configure-ecc (origen: ECC): asistente conversacional de configuración de ECC (Everything Claude Code) — inventaría la instalación, recoge alcance (proyect |
 | ecc | toolkits | 0.1.0 | beta | ECC "Everything Claude Code" (affaan-m/ECC) — kit MIT con 63 agentes y 249 skills para Claude Code (12 agentes / ~37 skills en OpenCode) más AgentShield para red team de tu propia configuración |
+| ecc-guide | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa ecc-guide (origen: comunidad): responde preguntas sobre ECC leyendo la superficie viva del repo — agentes, skills, comandos, hooks, reglas, perfiles de ins |
+| vibe-wise-learn | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa vibe-wise-learn (VibeWise): desarrollo de software orientado a aprendizaje con puntos de control de Build, Diseño e Implementación |
+| vibe-wise-reset | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa vibe-wise-reset (VibeWise): reinicia con seguridad las notas de aprendizaje de VibeWise, con previsualización, confirmación explícita y copia de respaldo |
 | chart-analysis | tradingview | 0.1.0 | beta | Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar |
 | mcp-connect | tradingview | 0.1.0 | beta | Conectividad MCP con TradingView Desktop (Fase 1): lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas), control del chart y capturas |
 | multi-symbol-scan | tradingview | 0.1.0 | beta | Escanea varios símbolos buscando configuraciones, patrones o rendimiento de estrategias |

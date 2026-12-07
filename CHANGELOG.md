@@ -4,6 +4,8 @@
 
 ## 2026-12-07
 
+- `nueva(skill)`: 14 fichas de referencia externa — Lotes B y C del plan de referencias: `meta/` (`agent-self-evaluation`, `codebase-onboarding`, `context-budget`, `inherit-legacy-style`, `living-docs-governance`, `skill-stocktake`, `strategic-compact`) y `toolkits/` (`anatomy`, `codebase-memory`, `codebase-memory-mcp`, `configure-ecc`, `ecc-guide`, `vibe-wise-learn`, `vibe-wise-reset`, estas dos últimas con nota de gobernanza hacia `aprendizaje-vibewise`). 80 skills en el catálogo, validador y escáner en verde. Estado beta.
+
 - `mejora(web)`: búsqueda del catálogo por palabras sueltas (arreglo del fallo reportado con frases de varias palabras), barra «¿Qué quieres conseguir?» con 10 objetivos, mensaje visible sin resultados y prueba de comportamiento del buscador en `tests/probar_buscador.mjs` (PR #1).
 - `nueva(skill)`: 13 fichas de referencia externa en `desarrollo/` — Lote A del plan de referencias: `browser-qa`, `production-audit`, `product-lens`, `security-review`, `api-design`, `error-handling`, `git-workflow`, `tdd-workflow`, `verification-loop`, `ai-regression-testing`, `click-path-audit`, `architecture-decision-records`, `intent-driven-development`. Origen ECC (MIT) o comunidad, con crédito y licencia en cada ficha y bloque "Cómo invocarla" primero. Estado beta.
 - `docs`: `tests/fusionar_pr.py` — crea y fusiona PRs por API (flujo rama → PR → fusión con main protegida).
