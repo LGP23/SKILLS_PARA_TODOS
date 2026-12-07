@@ -76,6 +76,20 @@
     "ai-regression-testing": ["probar-que-funciona"],
     "click-path-audit": ["probar-que-funciona"],
     "architecture-decision-records": ["gobernar-el-trabajo"],
-    "intent-driven-development": ["preparar-propuestas", "gobernar-el-trabajo"]
+    "intent-driven-development": ["preparar-propuestas", "gobernar-el-trabajo"],
+    "agent-self-evaluation": ["gobernar-el-trabajo"],
+    "codebase-onboarding": ["gobernar-el-trabajo"],
+    "context-budget": ["gobernar-el-trabajo"],
+    "inherit-legacy-style": ["gobernar-el-trabajo"],
+    "living-docs-governance": ["gobernar-el-trabajo"],
+    "skill-stocktake": ["gobernar-el-trabajo"],
+    "strategic-compact": ["gobernar-el-trabajo"],
+    "anatomy": ["publicar-una-web", "hacer-marketing"],
+    "codebase-memory": ["gobernar-el-trabajo"],
+    "codebase-memory-mcp": ["gobernar-el-trabajo"],
+    "configure-ecc": ["gobernar-el-trabajo"],
+    "ecc-guide": ["gobernar-el-trabajo"],
+    "vibe-wise-learn": ["gobernar-el-trabajo"],
+    "vibe-wise-reset": ["gobernar-el-trabajo"]
   }
 }
