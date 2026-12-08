@@ -4,6 +4,9 @@
 
 ## 2026-12-08
 
+- `mejora(web)`: página de Pipelines con PESTAÑAS — barra pegajosa con un botón por pipeline (13), se muestra solo el pipeline elegido (cero scroll de búsqueda), eslabones opcionales marcados y prueba de comportamiento en `tests/probar_pestanas.mjs` (PR #11).
+- `parche(ci)`: reintento automático del paso de publicación en `publicar-web.yml` — hoy falló dos veces el deploy de forma intermitente (artefacto correcto, "Publicar" sin verlo); con este paso el fallo se recupera solo.
+
 - `nueva(skill)`: `herramientas/chatwoot-unificado` v1.0.0 — bandeja de mensajería unificada (WhatsApp, Messenger, Instagram DM, Telegram, chat web) con el patrón propio verificado en producción (LPE Petit Can).
 - `parche(pipelines)`: 10 pipelines NUEVOS y 1 mejorado — todos con eslabones existentes en el registro y verificados por el validador: `rutina-trading` (9 eslabones, del calendario al diario), `revision-cartera` (5), `instagram-semana` (3), `video-youtube` (3), `redes-semana` (4, IG + YT + legal cruzada + medición), `onboarding-marca` (4), `app-escritorio-rune` (2, con autoverificación de la app), `revision-web` (5, plan de mantenimiento), `seguridad-pyme` (5), `atencion-mensajes` (2, Chatwoot). Y `negocio-pyme` de 7 a 10 eslabones: entra `hiopos-presupuesto`, `eu-ai-act-quick-assessment` y `nis2-navigator` como pasos opcionales. Pendiente declarado: publicación unificada de Facebook/Telegram/WhatsApp espera la auditoría de Postiz — NO se creó nada que dependa de skills inexistentes.
 

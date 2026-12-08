@@ -51,3 +51,7 @@ jobs:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Reintentar publicación (fallos intermitentes de Pages)
+        if: failure()
+        uses: actions/deploy-pages@v4
