@@ -4,6 +4,9 @@
 
 ## 2026-12-08
 
+- `nueva(skill)`: 3 fichas del arsenal local — `rune-framework` (apps de escritorio nativas Rust con autoverificación --snap/--tree/--script/--video; instalación verificada: Rust 1.99.1 + MSVC, commit upstream fijado), `stirling-pdf` (PDFs de clientes en local, arranque pendiente tras reinicio) y `lemo-opuscar` (en cola de evaluación, SIN instalar — la ficha lo declara).
+- `docs(reglas)`: regla nueva en GOBERNANZA (Seguridad del repo, punto 8) — toda instalación local de framework/herramienta nueva genera ficha y PR en el mismo turno: la web informa, no distribuye.
+
 - `nueva(skill)`: 4 fichas del arsenal de trading con memoria (`tradingview/`): `macro-regime-detector`, `position-sizer`, `pre-trade-discipline-gate` y `trader-memory-core` — las skills que el README cita en "Motores de trading auditados" ya tienen ficha en el catálogo (instaladas en `~\.agents\skills` del agente de trabajo).
 - `docs`: README commiteado con la sección "Motores de trading auditados — los cinco grandes" (backtesting.py, vectorbt, freqtrade, Lean, nautilus_trader + política de tres niveles) que otro agente dejó sin versionar; nota de trabajo `notas/ladybird-navegador.md` versionada; `tests/verificar_final.py` versionado; `package.json` autogenerado por npm eliminado (era basura de `npm init` sin función).
 

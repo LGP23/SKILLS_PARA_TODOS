@@ -98,6 +98,14 @@ These rules are protocol, not advice.
 6. **Protección de rama en `main`:** push directo prohibido, force-push
    prohibido; solo PR revisados.
 7. **2FA obligatoria** en las cuentas con acceso de escritura.
+8. **Nueva regla del arsenal (2026-12-08): toda instalación local de un framework
+   o herramienta nueva genera su ficha y su PR EN EL MISMO TURNO.** La web informa,
+   no distribuye: la ficha documenta qué es, cómo se invoca, dónde vive (clon local
+   con commit fijado) y su estado de auditoría, enlazando al repo original — nunca
+   sube el código. Si una sesión instala algo y no lo versiona, la web miente por
+   omisión y eso es un bug de proceso. [EN] Rule: every local install of a new
+   framework/tool produces its ficha and a PR in the same turn; the web informs, it
+   does not distribute.
 
 ### Protocolo de fuga (si pese a todo se publica algo sensible)
 

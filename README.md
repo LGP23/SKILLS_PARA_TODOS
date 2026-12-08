@@ -102,7 +102,8 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (115)
+
+## Catálogo de skills propias (118)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
@@ -147,7 +148,10 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) |
 | emulador-android-pc | herramientas | 0.1.0 | beta | Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados |
 | hiopos-presupuesto | herramientas | 1.0.0 | beta | Genera presupuestos profesionales HIOPOS (Excel con fórmulas + PDF con diseño moderno) usando la tarifa canónica del repo HIPOS_FERROL de la asociación |
+| lemo-opuscar | herramientas | 0.1.0 | beta | Ficha de referencia de lemo-opuscar: herramienta candidata del arsenal — REGISTRADA EN COLA, SIN INSTALAR |
 | markitdown | herramientas | 0.1.0 | beta | Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos |
+| rune-framework | herramientas | 0.1.0 | beta | Ficha de referencia del framework Rune (anomalyco/rune, clon local auditado): apps de escritorio NATIVAS en Rust con GPU — sin Electron — donde la app se verifica a sí misma: captura de pantalla |
+| stirling-pdf | herramientas | 0.1.0 | beta | Ficha de referencia de Stirling-PDF (suite PDF de código abierto, autoalojada): manipulación completa de PDF en local — dividir, fusionar, convertir, comprimir, OCR, firmar, proteger y editar — s |
 | trader-alerts | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-alerts (pack trader, instalada en proyecto): avisos de precio que suenan una sola vez — objetivo de precio, stop o campanada de apertura del NYSE — |
 | trader-analyst | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-analyst (pack trader, instalada en proyecto): el Analista de Resultados — lee los números reportados de una empresa directamente de SEC EDGAR (hecho |
 | trader-budget | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-budget (pack trader, instalada en proyecto): el Gestor de Presupuesto — dimensiona cada posición a tu presupuesto antes de comprar nada: guarda un c |

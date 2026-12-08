@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 115,
+  "total": 118,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -332,12 +332,36 @@
       "description": "[ES] Genera presupuestos profesionales HIOPOS (Excel con fórmulas + PDF con diseño moderno) usando la tarifa canónica del repo HIPOS_FERROL de la asociación. Skill propia: nunca inventa precios — todo"
     },
     {
+      "name": "lemo-opuscar",
+      "ruta": "skills/herramientas/lemo-opuscar",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de lemo-opuscar: herramienta candidata del arsenal — REGISTRADA EN COLA, SIN INSTALAR. La sesión que la propuso dejó anotados sus requisitos, que hay que completar aquí antes "
+    },
+    {
       "name": "markitdown",
       "ruta": "skills/herramientas/markitdown",
       "categoria": "herramientas",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos. Convierte PDF, Word (docx), Excel (xlsx), PowerPoint (pptx), HTML, C"
+    },
+    {
+      "name": "rune-framework",
+      "ruta": "skills/herramientas/rune-framework",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia del framework Rune (anomalyco/rune, clon local auditado): apps de escritorio NATIVAS en Rust con GPU — sin Electron — donde la app se verifica a sí misma: captura de pantalla "
+    },
+    {
+      "name": "stirling-pdf",
+      "ruta": "skills/herramientas/stirling-pdf",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de Stirling-PDF (suite PDF de código abierto, autoalojada): manipulación completa de PDF en local — dividir, fusionar, convertir, comprimir, OCR, firmar, proteger y editar — s"
     },
     {
       "name": "trader-alerts",
