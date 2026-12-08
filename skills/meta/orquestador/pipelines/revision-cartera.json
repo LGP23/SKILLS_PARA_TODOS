@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "nombre": "revision-cartera",
+  "descripcion": {
+    "ES": "Mantenimiento periódico de la cartera (mensual o trimestral): noticias y contexto del periodo, desviaciones frente a los objetivos, operaciones de reequilibrio propuestas, impacto fiscal de cualquier venta y postmortems de las tesis que cierran. Todo como propuestas — el socio decide.",
+    "EN": "Periodic portfolio maintenance: period news and context, drift vs targets, rebalance proposals, tax impact and postmortems of closing theses. Proposals only."
+  },
+  "disparadores": [
+    "revisión de cartera",
+    "reequilíbrame la cartera",
+    "mantenimiento mensual de la inversión",
+    "¿estoy sobreponderado?"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "trader-news",
+      "entrada": "Valores en cartera y periodo desde la última revisión",
+      "salida": "Novedades del periodo por valor, marcadas por impacto",
+      "opcional": false
+    },
+    {
+      "paso": 2,
+      "skill": "macro-regime-detector",
+      "entrada": "Contexto cross-asset del periodo",
+      "salida": "Régimen macro vigente y su implicación para la asignación",
+      "opcional": true
+    },
+    {
+      "paso": 3,
+      "skill": "trader-rebalance",
+      "entrada": "Cartera actual, objetivos vigentes y banda de desviación (5 puntos por defecto)",
+      "salida": "Propuestas de reequilibrio en trader/orders.json (ventas antes que compras)",
+      "opcional": false
+    },
+    {
+      "paso": 4,
+      "skill": "trader-tax",
+      "entrada": "Las ventas propuestas del reequilibrio y los lotes de coste",
+      "salida": "Impacto fiscal de cada venta simulada + candidatas a recolección de pérdidas",
+      "opcional": false,
+      "nota": "Nunca vender sin esta pasada"
+    },
+    {
+      "paso": 5,
+      "skill": "trader-memory-core",
+      "entrada": "Tesis con fecha de revisión vencida o posiciones cerradas",
+      "salida": "Postmortems con P&L y MAE/MFE + diario al día",
+      "opcional": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "nombre": "app-escritorio-rune",
+  "descripcion": {
+    "ES": "App de escritorio NATIVA en Rust (sin Electron) construida y verificada por el agente con el framework Rune: se parte del patrón examples/hello del clon verificado, el agente escribe la interfaz, y la app se examina a sí misma (captura, árbol accesible, script determinista) hasta que la evidencia confirma la interfaz. Termina con verificación completa del trabajo y demo grabada.",
+    "EN": "Native Rust desktop app (no Electron) built and verified by the agent with the Rune framework: start from the verified clone's hello pattern, write the UI, self-verify via snap/tree/script until evidence confirms the interface. Ends with full verification and a recorded demo."
+  },
+  "disparadores": [
+    "app de escritorio nativa",
+    "app rust sin electron",
+    "panel de escritorio para el negocio",
+    "app que se verifica a sí misma"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "rune-framework",
+      "entrada": "Funcionalidad que pide el cliente y datos que tocará la app",
+      "salida": "App construida en el clon local (RUNE_FRAMEWORK_) con evidencia: captura (--snap), árbol accesible (--tree), reproducción determinista (--script) y demo (--video)",
+      "opcional": false,
+      "nota": "Requiere el clon verificado y Rust 1.99.1 + MSVC (instalación ya comprobada en el equipo)"
+    },
+    {
+      "paso": 2,
+      "skill": "verification-loop",
+      "entrada": "El trabajo de la sesión completo",
+      "salida": "Informe PASS/FAIL de verificación: build, tipos, lint, pruebas, sensibilidad y diff",
+      "opcional": false
+    }
+  ]
+}

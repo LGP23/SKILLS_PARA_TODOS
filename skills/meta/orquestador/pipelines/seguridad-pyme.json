@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "nombre": "seguridad-pyme",
+  "descripcion": {
+    "ES": "Auditoría de seguridad de una pyme cliente, de dentro a fuera: dependencias del proyecto, automatizaciones y APIs en uso, red local con monitor verificado, encuadre NIS2 si el sector lo pide, y el informe comercial en lenguaje claro. Es el recorrido completo que produce el entregable con el que el cliente entiende su riesgo.",
+    "EN": "Security audit of an SME client, inside out: project dependencies, automations and APIs in use, local network with a verified monitor, NIS2 framing if the sector requires it, and the plain-language commercial report."
+  },
+  "disparadores": [
+    "audita la seguridad del cliente",
+    "auditoría de seguridad de la pyme",
+    "seguridad de la red y del proyecto",
+    "informe de seguridad completo"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "analisis-dependencias",
+      "entrada": "Proyecto del cliente y sus dependencias actuales",
+      "salida": "Informe de vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras",
+      "opcional": false
+    },
+    {
+      "paso": 2,
+      "skill": "revision-automatizacion",
+      "entrada": "Flujos de automatización, scripts, APIs y agentes de IA en uso del cliente",
+      "salida": "Revisión de permisos, tokens, OAuth y cuentas conectadas antes de conectar nada a datos de clientes",
+      "opcional": false
+    },
+    {
+      "paso": 3,
+      "skill": "auditoria-red-wiretap",
+      "entrada": "Red local del cliente (wifi, ordenadores, impresoras)",
+      "salida": "Monitor de red instalado con puntuación de seguridad y mejoras priorizadas",
+      "opcional": true,
+      "nota": "Solo si el cliente acepta instalar el monitor en su red"
+    },
+    {
+      "paso": 4,
+      "skill": "nis2-navigator",
+      "entrada": "Sector y tamaño del cliente",
+      "salida": "Encuadre NIS2: ¿es entidad esencial/importante?, madurez art. 21 y hoja de ruta",
+      "opcional": true,
+      "nota": "Solo si el sector está regulado o el cliente pregunta por NIS2"
+    },
+    {
+      "paso": 5,
+      "skill": "informe-seguridad-cliente",
+      "entrada": "Todos los informes técnicos de los pasos anteriores",
+      "salida": "Informe comercial en español claro: riesgos, recomendaciones y siguiente paso",
+      "opcional": false
+    }
+  ]
+}

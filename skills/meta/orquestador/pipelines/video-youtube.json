@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "nombre": "video-youtube",
+  "descripcion": {
+    "ES": "Producción de un vídeo de YouTube con la suite completa: plan dentro de la capacidad real del creador, guion con gancho y retención marcada, título y miniatura lintados contra las reglas de YouTube, edición guiada por la transcripción, SEO y capítulos validados. La grabación es del dueño; el método es del catálogo.",
+    "EN": "YouTube video production with the full suite: plan within real capacity, script with hook and retention beats, linted title and thumbnail, transcription-guided editing, SEO and validated chapters. Filming is the owner's; the method is the catalog's."
+  },
+  "disparadores": [
+    "vídeo de youtube para el cliente",
+    "produce un vídeo para el canal",
+    "guion y miniatura de youtube",
+    "siguiente vídeo del canal"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "suite-youtube",
+      "entrada": "Tema del vídeo, canal del creador y capacidad real de grabación",
+      "salida": "Guion con gancho y retención marcada + título y miniatura lintados + SEO, capítulos y lista de edición",
+      "opcional": false,
+      "nota": "La suite encadena yt-plan → yt-script → yt-package → yt-edit → yt-seo → yt-chapters"
+    },
+    {
+      "paso": 2,
+      "skill": "legal-marketing",
+      "entrada": "El vídeo terminado: contenido, patrocinios e imágenes de terceros usadas",
+      "salida": "Revisión legal: etiquetado de patrocinios, música con licencia, derechos de imagen",
+      "opcional": false
+    },
+    {
+      "paso": 3,
+      "skill": "suite-youtube",
+      "entrada": "El vídeo publicado y su transcripción",
+      "salida": "Recortes a Shorts validados desde el vídeo largo + revisión de retención",
+      "opcional": true,
+      "nota": "Tras publicar: extraer Shorts y leer la curva de retención para el siguiente vídeo"
+    }
+  ]
+}

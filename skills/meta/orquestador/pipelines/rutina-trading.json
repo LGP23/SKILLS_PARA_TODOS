@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "nombre": "rutina-trading",
+  "descripcion": {
+    "ES": "Rutina diaria/semanal del arsenal de trading del socio: contexto del día (calendario y noticias), números reales de las posiciones (SEC), análisis técnico del chart, régimen macro, y de ahí a decisiones filtradas por el gate de disciplina con registro en el diario de tesis. Cada paso deja su salida escrita para el siguiente.",
+    "EN": "Daily/weekly trading arsenal routine: day context (calendar and news), real numbers from SEC filings, chart analysis, macro regime, then decisions filtered by the discipline gate and logged in the thesis journal."
+  },
+  "disparadores": [
+    "rutina de trading",
+    "prepara mi día de mercado",
+    "revisión de trading",
+    "informe matinal del mercado"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "economic-calendar-fetcher",
+      "entrada": "Rango de fechas a cubrir (7 días por defecto) y clave FMP en el entorno",
+      "salida": "Informe de eventos económicos con evaluación de impacto por indicador",
+      "opcional": true,
+      "nota": "Requiere clave FMP configurada; si falta, continúa sin este contexto"
+    },
+    {
+      "paso": 2,
+      "skill": "trader-news",
+      "entrada": "Lista de valores en cartera o en seguimiento (trader/prices.json)",
+      "salida": "Novedades desde la última revisión: titulares + formularios 8-K, marcadas por impacto",
+      "opcional": false
+    },
+    {
+      "paso": 3,
+      "skill": "trader-analyst",
+      "entrada": "Tickers a analizar y su fichero de métricas previo si existe",
+      "salida": "Resumen de resultados desde SEC EDGAR + métricas actualizadas para el screener",
+      "opcional": true,
+      "nota": "Al empezar la semana o tras resultados; no hace falta cada día"
+    },
+    {
+      "paso": 4,
+      "skill": "chart-analysis",
+      "entrada": "Chart de TradingView con el símbolo y temporalidad de trabajo",
+      "salida": "Análisis técnico del chart: niveles, tendencia y escenarios",
+      "opcional": false,
+      "nota": "Requiere TradingView Desktop con el MCP conectado"
+    },
+    {
+      "paso": 5,
+      "skill": "macro-regime-detector",
+      "entrada": "Contexto de ratios cross-asset del momento",
+      "salida": "Clasificación de régimen macro y sus implicaciones de asignación",
+      "opcional": true,
+      "nota": "Semanal o al trompo de mercado, no cada día"
+    },
+    {
+      "paso": 6,
+      "skill": "edge-strategy-reviewer",
+      "entrada": "Borradores de estrategia (*.yaml) del periodo",
+      "salida": "Veredicto PASS/REVISE/REJECT con confianza por borrador",
+      "opcional": true,
+      "nota": "Solo cuando hay estrategias nuevas en revisión"
+    },
+    {
+      "paso": 7,
+      "skill": "position-sizer",
+      "entrada": "Idea a entrar: ticker, stop previsto y riesgo por operación",
+      "salida": "Tamaño de posición calculado con su razonamiento",
+      "opcional": true,
+      "nota": "Solo si hoy toca entrar en algo"
+    },
+    {
+      "paso": 8,
+      "skill": "pre-trade-discipline-gate",
+      "entrada": "La entrada propuesta con su dimensionado",
+      "salida": "Veredicto PASA/BLOQUEA + decisión registrada en el diario",
+      "opcional": false,
+      "nota": "Siempre antes de cualquier orden manual — sin excepciones"
+    },
+    {
+      "paso": 9,
+      "skill": "trader-memory-core",
+      "entrada": "Tesis activas y decisiones tomadas en la rutina",
+      "salida": "Diario actualizado: estados, fechas de revisión y postmortems si toca cerrar",
+      "opcional": false
+    }
+  ]
+}
