@@ -30,6 +30,30 @@
     },
     {
       "paso": 3,
+      "skill": "hiopos-presupuesto",
+      "entrada": "Datos del levantamiento: tipo de local, puestos, módulos y artículos",
+      "salida": "Presupuesto HIOPOS con tarifa canónica: entrada + cuota mensual + instalación",
+      "opcional": true,
+      "nota": "Solo para proyectos TPV/HIOPOS; el presupuesto se genera desde el repo HIPOS_FERROL"
+    },
+    {
+      "paso": 4,
+      "skill": "eu-ai-act-quick-assessment",
+      "entrada": "Las funcionalidades de IA incluidas en la propuesta",
+      "salida": "Clasificación preliminar del Reglamento Europeo de IA y si obliga a más",
+      "opcional": true,
+      "nota": "Obligatorio en la propuesta cuando hay IA involucrada"
+    },
+    {
+      "paso": 5,
+      "skill": "nis2-navigator",
+      "entrada": "Sector y tamaño del cliente",
+      "salida": "Encuadre NIS2: ámbito, madurez art. 21 y hoja de ruta",
+      "opcional": true,
+      "nota": "Solo si el sector está regulado o el cliente pregunta por NIS2"
+    },
+    {
+      "paso": 6,
       "skill": "analisis-dependencias",
       "entrada": "Proyecto (o candidatas) del que se van a instalar o actualizar dependencias",
       "salida": "Informe de vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras",
@@ -37,14 +61,14 @@
       "nota": "Obligarlo siempre antes de añadir dependencias a un proyecto de cliente"
     },
     {
-      "paso": 4,
+      "paso": 7,
       "skill": "despliegue-web",
       "entrada": "Web construida (estática o Node) lista para producción, dominio del cliente",
       "salida": "Web en producción con dominio, DNS y SSL verificados; guía de rollback",
       "opcional": false
     },
     {
-      "paso": 5,
+      "paso": 8,
       "skill": "security-audit",
       "entrada": "Proyecto desplegado y su repositorio",
       "salida": "Informe de auditoría de seguridad de solo lectura",
@@ -52,14 +76,14 @@
       "nota": "Nunca entregar a producción sin esta pasada"
     },
     {
-      "paso": 6,
+      "paso": 9,
       "skill": "informe-seguridad-cliente",
-      "entrada": "El informe técnico de auditoría del paso 5",
+      "entrada": "El informe técnico de auditoría del paso 8",
       "salida": "Informe comercial en español claro para el cliente: riesgos, recomendaciones y siguiente paso",
       "opcional": false
     },
     {
-      "paso": 7,
+      "paso": 10,
       "skill": "vision-pymes",
       "entrada": "Necesidad del cliente con cámaras: contar personas, aforo, colas, aparcamiento",
       "salida": "Diseño del servicio: receta mínima, hardware honesto y checklist RGPD/AEPD",

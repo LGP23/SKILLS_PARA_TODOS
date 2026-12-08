@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "nombre": "redes-semana",
+  "descripcion": {
+    "ES": "La semana de redes sociales de un cliente, unificada: produce el contenido de Instagram con su suite, el vídeo de YouTube con la suya, pasa la revisión legal de TODO de una pasada y cierra con la medición cruzada del ciclo. La publicación unificada de Facebook, Telegram y WhatsApp entra cuando se audite e integre el programador autoalojado en cola (Postiz); la bandeja de mensajes ya va unificada por Chatwoot (pipeline atencion-mensajes). Una persona aprueba todo antes de publicar.",
+    "EN": "The client's unified social week: Instagram content via its suite, YouTube via its own, one legal review pass for everything, and cross-channel cycle measurement. Facebook/Telegram/WhatsApp unified publishing enters once the queued self-hosted scheduler (Postiz) is audited and integrated; the message inbox is already unified by Chatwoot (atencion-mensajes pipeline). A human approves everything before publishing."
+  },
+  "disparadores": [
+    "semana de redes del cliente",
+    "gestión unificada de redes sociales",
+    "contenido para todas las redes",
+    "planifica instagram y youtube juntas"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "suite-instagram",
+      "entrada": "Cuenta del cliente, insights de la semana pasada y banco de ideas",
+      "salida": "Contenido de Instagram de la semana producido y humanizado, listo para aprobar",
+      "opcional": false
+    },
+    {
+      "paso": 2,
+      "skill": "suite-youtube",
+      "entrada": "Tema del vídeo de la semana y capacidad real de grabación",
+      "salida": "Guion + título/miniatura + SEO y capítulos, y recortes a Shorts para las demás redes",
+      "opcional": true,
+      "nota": "Solo si el cliente tiene canal activo; el vídeo alimenta a las demás plataformas"
+    },
+    {
+      "paso": 3,
+      "skill": "legal-marketing",
+      "entrada": "TODO el contenido de la semana de todas las plataformas",
+      "salida": "Revisión legal cruzada: etiquetado, sorteos, derechos, RGPD — una pasada para todo",
+      "opcional": false
+    },
+    {
+      "paso": 4,
+      "skill": "medicion-ciclo",
+      "entrada": "Resultados del periodo en todas las redes y objetivos del plan",
+      "salida": "Informe cruzado: qué funcionó por plataforma y realimentación al plan",
+      "opcional": false
+    }
+  ]
+}

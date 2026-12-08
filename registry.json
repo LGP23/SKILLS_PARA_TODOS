@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 133,
+  "total": 134,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -314,6 +314,14 @@
       "version": "0.2.0",
       "estado": "beta",
       "description": "[ES] Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc"
+    },
+    {
+      "name": "chatwoot-unificado",
+      "ruta": "skills/herramientas/chatwoot-unificado",
+      "categoria": "herramientas",
+      "version": "1.0.0",
+      "estado": "beta",
+      "description": "[ES] Bandeja de mensajería UNIFICADA de clientes con Chatwoot, autoalojada: reúne WhatsApp, Messenger, Instagram DM, Telegram y chat web en una sola bandeja con asignación a personas, notas internas y"
     },
     {
       "name": "coleccion-3d-web",

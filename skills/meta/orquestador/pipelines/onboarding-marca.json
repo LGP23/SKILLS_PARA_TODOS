@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "nombre": "onboarding-marca",
+  "descripcion": {
+    "ES": "Cliente nuevo que arranca marca: diagnóstico del negocio, estrategia de marca propia (documento vivo con voz y posicionamiento), brief de identidad visual que lo traduce a decisión estética, y construcción del logo con pruebas de uso real. Termina con el kit de marca completo.",
+    "EN": "New client starting a brand: business diagnostic, own brand strategy document, visual identity brief, and logo construction with real-use tests. Ends with the complete brand kit."
+  },
+  "disparadores": [
+    "marca nueva para un cliente",
+    "onboarding de marca",
+    "crea la identidad del cliente",
+    "logo y marca desde cero"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "diagnostico-marketing",
+      "entrada": "Cliente nuevo: qué vende, a quién, diferencial y presupuesto",
+      "salida": "marketing/diagnostico.md — puntuación por ejes, prioridades y hueco detectado",
+      "opcional": false
+    },
+    {
+      "paso": 2,
+      "skill": "marca-pyme",
+      "entrada": "El diagnóstico del paso 1",
+      "salida": "Documento vivo de marca: posicionamiento, voz, naming verificado y fundamentos",
+      "opcional": false
+    },
+    {
+      "paso": 3,
+      "skill": "brand-identity",
+      "entrada": "El documento de marca del paso 2",
+      "salida": "Brief de identidad visual: dirección de logo, paleta justificada, tipografía y estilo de imagen",
+      "opcional": false
+    },
+    {
+      "paso": 4,
+      "skill": "logo-design",
+      "entrada": "El brief de identidad del paso 3",
+      "salida": "Kit de marca: SVG final con variantes, pruebas de uso (16px, monocolor, invertido) y guía mínima",
+      "opcional": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "nombre": "revision-web",
+  "descripcion": {
+    "ES": "Revisión periódica de una web ya publicada (plan de mantenimiento mensual del cliente): QA real en navegador, cumplimiento de las guías de interfaz, limpieza de defectos de diseño por IA, auditoría de preparación de producción y análisis de dependencias. Sale un informe con veredicto y lista priorizada — es el entregable que justifica el mantenimiento.",
+    "EN": "Periodic review of an already-published site (monthly maintenance plan): real browser QA, interface guidelines compliance, AI-design defect cleanup, production-readiness audit and dependency analysis. Deliverable: a report with verdict and prioritized list."
+  },
+  "disparadores": [
+    "revisión mensual de la web",
+    "plan de mantenimiento de la web",
+    "revisa la web del cliente",
+    "¿en qué estado está nuestra web?"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "browser-qa",
+      "entrada": "URL de la web publicada y flujos críticos (contacto, compra, reservas)",
+      "salida": "Informe de QA con veredicto SHIP/NO PUBLICAR y capturas en tres anchos",
+      "opcional": false
+    },
+    {
+      "paso": 2,
+      "skill": "web-design-guidelines",
+      "entrada": "El código de la web (repo del proyecto)",
+      "salida": "Informe de cumplimiento de interfaz: accesibilidad, foco, estados, jerarquía",
+      "opcional": false
+    },
+    {
+      "paso": 3,
+      "skill": "no-ai-design-slop",
+      "entrada": "Las páginas y componentes revisados",
+      "salida": "Lista de defectos de diseño con correcciones aplicadas sin cambiar la identidad",
+      "opcional": true,
+      "nota": "Más importante cuanto más generada haya sido la web"
+    },
+    {
+      "paso": 4,
+      "skill": "production-audit",
+      "entrada": "El despliegue y su configuración",
+      "salida": "Auditoría de preparación de producción con hallazgos por gravedad",
+      "opcional": false
+    },
+    {
+      "paso": 5,
+      "skill": "analisis-dependencias",
+      "entrada": "El proyecto de la web y sus dependencias actuales",
+      "salida": "Vulnerabilidades conocidas, licencias problemáticas y actualizaciones seguras",
+      "opcional": false
+    }
+  ]
+}

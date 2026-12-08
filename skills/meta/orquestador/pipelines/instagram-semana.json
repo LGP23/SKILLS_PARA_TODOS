@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "nombre": "instagram-semana",
+  "descripcion": {
+    "ES": "Operación semanal de Instagram de un cliente con la suite completa: auditar lo publicado, encontrar lo que funciona en el nicho, planificar, producir el reel y el contenido, humanizar cada texto, y cerrar con la revisión legal y la medición del ciclo. La publicación la aprueba una persona.",
+    "EN": "Weekly Instagram operation for a client with the full suite: audit what was published, find what works in the niche, plan, produce reel and content, humanize every text, close with legal review and cycle measurement. A human approves publishing."
+  },
+  "disparadores": [
+    "semana de instagram del cliente",
+    "operación de instagram",
+    "planifica y produce instagram",
+    "qué publicar esta semana en instagram"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "suite-instagram",
+      "entrada": "Cuenta del cliente, insights de la semana pasada y banco de ideas",
+      "salida": "Plan de la semana: auditoría previa, plan por días, reel producido y textos humanizados listos para aprobar",
+      "opcional": false,
+      "nota": "La suite encadena ig-audit → ig-viral → ig-plan → ig-reel → ig-human internamente"
+    },
+    {
+      "paso": 2,
+      "skill": "legal-marketing",
+      "entrada": "El contenido de la semana ya aprobado en borrador",
+      "salida": "Revisión legal: etiquetado de publicidad, sorteos, imágenes de terceros, RGPD",
+      "opcional": false,
+      "nota": "Ninguna pieza se publica sin esta pasada"
+    },
+    {
+      "paso": 3,
+      "skill": "medicion-ciclo",
+      "entrada": "Resultados de la semana en Instagram (insights) y objetivos del plan",
+      "salida": "Qué funcionó y qué no, realimentación para el plan de la semana siguiente",
+      "opcional": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "nombre": "atencion-mensajes",
+  "descripcion": {
+    "ES": "Atención al cliente unificada con la bandeja Chatwoot: WhatsApp, Messenger, Instagram DM, Telegram y chat web en una sola bandeja con asignación por persona. Rutina diaria del negocio: revisar lo pendiente, asegurar que nadie queda sin respuesta y medir los tiempos. Los borradores de respuesta los prepara el agente; el envío lo hace una persona.",
+    "EN": "Unified customer care with the Chatwoot inbox: WhatsApp, Messenger, Instagram DM, Telegram and web chat in one inbox with assignment. Daily routine: review pending, ensure no one is left unanswered, measure response times. Draft replies by the agent; a person sends them."
+  },
+  "disparadores": [
+    "bandeja unificada del cliente",
+    "revisión de mensajes pendientes",
+    "atención al cliente de la semana",
+    "quién no ha respondido aún"
+  ],
+  "eslabones": [
+    {
+      "paso": 1,
+      "skill": "chatwoot-unificado",
+      "entrada": "La bandeja del negocio con los canales configurados",
+      "salida": "Resumen del estado: pendientes por canal y por persona, tiempos de primera respuesta, borradores de respuesta preparados",
+      "opcional": false,
+      "nota": "Patrón propio verificado en producción (LPE Petit Can). El envío de respuestas lo hace una persona"
+    },
+    {
+      "paso": 2,
+      "skill": "medicion-ciclo",
+      "entrada": "Los tiempos de respuesta y el volumen de conversaciones del periodo",
+      "salida": "La atención integrada en el informe mensual del plan de marketing",
+      "opcional": true,
+      "nota": "Mensual: para que la atención cuente en la medición del ciclo"
+    }
+  ]
+}
