@@ -125,6 +125,21 @@
     "macro-regime-detector": ["analizar-mercados"],
     "position-sizer": ["analizar-mercados", "proteger-el-proyecto"],
     "pre-trade-discipline-gate": ["analizar-mercados", "proteger-el-proyecto"],
-    "trader-memory-core": ["analizar-mercados"]
+    "trader-memory-core": ["analizar-mercados"],
+    "agent-reach": ["gobernar-el-trabajo"],
+    "reverse-api-engineer": ["gobernar-el-trabajo"],
+    "brand-identity": ["hacer-marketing"],
+    "design-taste-frontend": ["publicar-una-web"],
+    "web-design-guidelines": ["publicar-una-web", "probar-que-funciona"],
+    "economic-calendar-fetcher": ["analizar-mercados"],
+    "edge-strategy-reviewer": ["analizar-mercados", "proteger-el-proyecto"],
+    "huashu-motion": ["hacer-marketing"],
+    "suite-instagram": ["hacer-marketing"],
+    "suite-youtube": ["hacer-marketing"],
+    "eu-ai-act-quick-assessment": ["proteger-el-proyecto", "preparar-propuestas"],
+    "eu-ai-act-role-determination": ["proteger-el-proyecto"],
+    "eu-ai-act-obligations-mapper": ["proteger-el-proyecto"],
+    "eu-ai-act-transparency-assessor": ["proteger-el-proyecto", "hacer-marketing"],
+    "nis2-navigator": ["proteger-el-proyecto", "preparar-propuestas"]
   }
 }
