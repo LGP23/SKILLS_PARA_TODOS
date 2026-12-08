@@ -121,6 +121,10 @@
     "coleccion-juegos-web": ["hacer-marketing"],
     "coleccion-ilustracion-svg": ["publicar-una-web", "hacer-marketing"],
     "coleccion-diseno-animacion-web": ["publicar-una-web"],
-    "coleccion-flujo-agentes": ["gobernar-el-trabajo", "probar-que-funciona"]
+    "coleccion-flujo-agentes": ["gobernar-el-trabajo", "probar-que-funciona"],
+    "macro-regime-detector": ["analizar-mercados"],
+    "position-sizer": ["analizar-mercados", "proteger-el-proyecto"],
+    "pre-trade-discipline-gate": ["analizar-mercados", "proteger-el-proyecto"],
+    "trader-memory-core": ["analizar-mercados"]
   }
 }
