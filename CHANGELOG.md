@@ -4,6 +4,8 @@
 
 ## 2026-12-08
 
+- `nueva(skill)`: 15 fichas de las skills de `~\.agents\skills` (cierra la brecha del "216 activas" vs catálogo): 8 individuales (`agent-reach`, `reverse-api-engineer`, `brand-identity`, `design-taste-frontend`, `web-design-guidelines`, `economic-calendar-fetcher`, `edge-strategy-reviewer`, `huashu-motion`), 2 índices de suite (`suite-instagram` ≈18, `suite-youtube` ≈16) y 5 de legal/IA (`eu-ai-act-quick-assessment`, `eu-ai-act-role-determination`, `eu-ai-act-obligations-mapper`, `eu-ai-act-transparency-assessor`, `nis2-navigator`). Con esto CADA skill instalada en el PC tiene representación en el catálogo. 133 skills en el catálogo. Estado beta.
+
 - `nueva(skill)`: 3 fichas del arsenal local — `rune-framework` (apps de escritorio nativas Rust con autoverificación --snap/--tree/--script/--video; instalación verificada: Rust 1.99.1 + MSVC, commit upstream fijado), `stirling-pdf` (PDFs de clientes en local, arranque pendiente tras reinicio) y `lemo-opuscar` (en cola de evaluación, SIN instalar — la ficha lo declara).
 - `docs(reglas)`: regla nueva en GOBERNANZA (Seguridad del repo, punto 8) — toda instalación local de framework/herramienta nueva genera ficha y PR en el mismo turno: la web informa, no distribuye.
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 118,
+  "total": 133,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -76,6 +76,14 @@
       "description": "[ES] Ficha de referencia de la skill externa click-path-audit (origen: comunidad): traza el recorrido completo de cada botón o punto de contacto de una interfaz a través de su secuencia de cambios de "
     },
     {
+      "name": "design-taste-frontend",
+      "ruta": "skills/desarrollo/design-taste-frontend",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa design-taste-frontend (\"tasteskill\", origen: comunidad): construye webs de empresa al nivel de figma.com o x.ai — texto propio y con voz, un sistema, una s"
+    },
+    {
       "name": "despliegue-web",
       "ruta": "skills/desarrollo/despliegue-web",
       "categoria": "desarrollo",
@@ -90,6 +98,38 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Ficha de referencia de la skill externa error-handling (origen: ECC, MIT): patrones de manejo robusto de errores en TypeScript, Python y Go — errores tipados, límites de error, reintentos, cortac"
+    },
+    {
+      "name": "eu-ai-act-obligations-mapper",
+      "ruta": "skills/desarrollo/eu-ai-act-obligations-mapper",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa eu-ai-act-obligations-mapper-oliver- schmidt-prietz: mapea TODAS las obligaciones legales del Reglamento Europeo de IA según rol + nivel de riesgo, produci"
+    },
+    {
+      "name": "eu-ai-act-quick-assessment",
+      "ruta": "skills/desarrollo/eu-ai-act-quick-assessment",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa eu-ai-act-quick-assessment-oliver- schmidt-prietz (instalada en ~\\.agents\\skills): triaje rápido de 15-25 minutos para la clasificación preliminar y evalua"
+    },
+    {
+      "name": "eu-ai-act-role-determination",
+      "ruta": "skills/desarrollo/eu-ai-act-role-determination",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa eu-ai-act-role-determination-oliver- schmidt-prietz: determina el rol de la organización según el Reglamento Europeo de IA (proveedor, desplegador, importa"
+    },
+    {
+      "name": "eu-ai-act-transparency-assessor",
+      "ruta": "skills/desarrollo/eu-ai-act-transparency-assessor",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa eu-ai-act-transparency-assessor-oliver- schmidt-prietz: evalúa qué obligaciones de TRANSPARENCIA del Reglamento Europeo de IA (arts. 50(1)-(5)) aplican a u"
     },
     {
       "name": "git-workflow",
@@ -130,6 +170,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Limpia equipos de pymes cliente (bloatware, programas tozuegos, restos de desinstalaciones) con Bulk Crap Uninstaller (BCU, open source Apache-2.0) siguiendo el procedimiento seguro de la asociac"
+    },
+    {
+      "name": "nis2-navigator",
+      "ruta": "skills/desarrollo/nis2-navigator",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa nis2-navigator-oliver-schmidt-prietz: navegador de cumplimiento NIS2 — clasificación de ámbito, análisis de brechas del art. 21 (madurez 0-4) y hoja de rut"
     },
     {
       "name": "pine-script",
@@ -220,12 +268,28 @@
       "description": "[ES] Diseña servicios de visión por computador para pymes con el stack abierto (supervision + YOLO) — contador de clientes, ocupación por zonas, tiempo de cola, aparcamiento — con receta mínima, requi"
     },
     {
+      "name": "web-design-guidelines",
+      "ruta": "skills/desarrollo/web-design-guidelines",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa web-design-guidelines (origen: comunidad): revisa el código de interfaz contra las Web Interface Guidelines — accesibilidad, UX, foco de teclado, estados, "
+    },
+    {
       "name": "url-tricks",
       "ruta": "skills/github/url-tricks",
       "categoria": "github",
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Trucos de URL de GitHub — transforma cualquier repo público cambiando el dominio: gitdiagram.com (diagrama de arquitectura), gitingest.com (repo entero en texto para LLMs), gitreverse.com (prompt"
+    },
+    {
+      "name": "agent-reach",
+      "ruta": "skills/herramientas/agent-reach",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa agent-reach (instalada en ~\\.agents\\skills): lectura SOLO-LECTURA de contenido de plataformas — buscar y leer posts, comentarios, subtítulos, cotizaciones "
     },
     {
       "name": "analisis-trading-multiagente",
@@ -316,6 +380,14 @@
       "description": "[ES] Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…)"
     },
     {
+      "name": "economic-calendar-fetcher",
+      "ruta": "skills/herramientas/economic-calendar-fetcher",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa economic-calendar-fetcher (origen: comunidad): obtiene los eventos y publicaciones económicas próximas con la API de FMP — decisiones de bancos centrales, "
+    },
+    {
       "name": "emulador-android-pc",
       "ruta": "skills/herramientas/emulador-android-pc",
       "categoria": "herramientas",
@@ -346,6 +418,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos. Convierte PDF, Word (docx), Excel (xlsx), PowerPoint (pptx), HTML, C"
+    },
+    {
+      "name": "reverse-api-engineer",
+      "ruta": "skills/herramientas/reverse-api-engineer",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa reverse-api-engineer (instalada en ~\\.agents\\skills): ingeniería inversa de la API HTTP privada de una web para construir un cliente tipado y ejecutable (P"
     },
     {
       "name": "rune-framework",
@@ -444,6 +524,14 @@
       "description": "[ES] Ficha de referencia de la skill externa trader-tax (pack trader, instalada en proyecto): el Optimizador Fiscal — lleva el coste base por lotes de cada posición (FIFO, coste más alto primero o lot"
     },
     {
+      "name": "brand-identity",
+      "ruta": "skills/marketing/brand-identity",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa brand-identity (instalada en ~\\.agents\\skills): crea un brief de identidad visual de marca — dirección de logo, paleta de color, tipografía, estilo de imag"
+    },
+    {
       "name": "campania-pyme",
       "ruta": "skills/marketing/campania-pyme",
       "categoria": "marketing",
@@ -514,6 +602,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Ficha de referencia de la skill externa html-reel (origen: comunidad, colección Fil): convierte un post, vídeo o landing en un reel vertical 9:16 (Instagram Reels, TikTok, Shorts) que dice lo mis"
+    },
+    {
+      "name": "huashu-motion",
+      "ruta": "skills/marketing/huashu-motion",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa huashu-motion (origen: comunidad): motion graphics, vídeos de lanzamiento y explicativos como código editable — un director elige el lenguaje de movimiento"
     },
     {
       "name": "landing-page",
@@ -602,6 +698,22 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Recrea el estilo de un reel o video de referencia (ritmo de montaje, planos, transiciones, color) en una animación 2D o motion graphics ORIGINAL, con la app local ReelMimic guiada por agentes de "
+    },
+    {
+      "name": "suite-instagram",
+      "ruta": "skills/marketing/suite-instagram",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de una SUITE externa de 18 skills de Instagram (instalada en ~\\.agents\\skills): auditoría de lo publicado (ig-audit), plan de semana (ig-plan), escritura de reel (ig-reel), ca"
+    },
+    {
+      "name": "suite-youtube",
+      "ruta": "skills/marketing/suite-youtube",
+      "categoria": "marketing",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de una SUITE externa de 16 skills de YouTube (instalada en ~\\.agents\\skills): guion (yt-script), gancho y primeros 15 segundos, título y miniatura (yt-package), SEO (yt-seo), "
     },
     {
       "name": "unsplash-asset-images",
@@ -874,6 +986,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar. Usar cuando se pida analizar un gráfico, leer indi"
+    },
+    {
+      "name": "edge-strategy-reviewer",
+      "ruta": "skills/tradingview/edge-strategy-reviewer",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa edge-strategy-reviewer (origen: comunidad): revisa con criterio los borradores de estrategia del edge-strategy- designer — plausibilidad del edge, riesgo d"
     },
     {
       "name": "macro-regime-detector",
