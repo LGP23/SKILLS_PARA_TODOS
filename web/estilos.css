@@ -275,6 +275,33 @@ section { margin: 64px 0; }
 
 .volver { margin: 44px 0 64px; }
 
+/* ---- pestañas de pipelines ---- */
+
+.sin-margen { margin-top: 48px; }
+
+.pestanas {
+  position: sticky; top: 58px; z-index: 8;
+  background: rgba(250, 248, 243, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--linea-fuerte); border-radius: 8px;
+  padding: 10px; margin: 20px 0 0;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+
+.pestana {
+  font-family: var(--mono); font-size: 0.74rem;
+  background: var(--superficie); color: var(--tinta);
+  border: 1px solid var(--linea); border-radius: 999px;
+  padding: 5px 12px; cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+.pestana:hover { background: var(--acento-suave); }
+.pestana.activo { background: var(--tinta); color: var(--papel); border-color: var(--linea-fuerte); }
+
+.panel.oculto { display: none; }
+
+.paso-opcional { margin-left: 8px; color: var(--tinta-suave); text-transform: uppercase; }
+
 /* ---- pipelines ---- */
 
 .pipeline {

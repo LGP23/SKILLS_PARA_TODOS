@@ -285,6 +285,7 @@ def plantilla(titulo: str, cuerpo: str, profundo: bool = False, descripcion: str
   </div>
 </footer>
 <script src="{p}buscar.js" defer></script>
+<script src="{p}pestanas.js" defer></script>
 </body>
 </html>"""
 
@@ -447,25 +448,31 @@ def pagina_skill(s: dict) -> str:
 
 def pagina_pipelines() -> str:
     bloques = []
-    for ruta in sorted(PIPELINES.glob("*.json")):
+    fichas_nav = []
+    for idx, ruta in enumerate(sorted(PIPELINES.glob("*.json"))):
         p = json.loads(leer(ruta))
         nombre = p.get("nombre", ruta.stem)
+        identificador = "pipeline-" + escapar(nombre)
+        activo = " activo" if idx == 0 else ""
+        fichas_nav.append(f'<button class="pestana{activo}" data-panel="{identificador}">{escapar(nombre)}</button>')
         desc = p.get("descripcion", {})
         eslabones = p.get("eslabones", p.get("pasos", []))
         disparadores = "".join(f'<span class="chip mono">{escapar(d)}</span>' for d in p.get("disparadores", []))
         pasos = []
         for e in eslabones:
             skill = escapar(e.get("skill", ""))
+            opcional = " · opcional" if e.get("opcional") else ""
             pasos.append(f"""<li class="eslabon">
   <span class="paso-num mono">{escapar(f"{e.get('paso', '?'):02d}")}</span>
   <div>
-    <p class="paso-skill"><a href="skills/{skill}/index.html">{skill}</a></p>
+    <p class="paso-skill"><a href="skills/{skill}/index.html">{skill}</a><span class="mono paso-opcional">{escapar(opcional)}</span></p>
     <p class="paso-io"><span class="mono">entrada</span> {escapar(e.get('entrada', '—'))}</p>
     <p class="paso-io"><span class="mono">salida</span> {escapar(e.get('salida', '—'))}</p>
   </div>
 </li>""")
+        visible = "" if idx == 0 else " oculto"
         bloques.append(f"""
-<article class="pipeline">
+<article class="pipeline panel{visible}" id="{identificador}" data-panel="{identificador}">
   <h2>{escapar(nombre)}</h2>
   <p>{escapar(desc.get('ES', ''))}</p>
   <p class="hero-en">[EN] {escapar(desc.get('EN', ''))}</p>
@@ -474,7 +481,7 @@ def pagina_pipelines() -> str:
   <ol class="cadena">{''.join(pasos)}</ol>
 </article>""")
     cuerpo = f"""
-<section>
+<section class="sin-margen">
   <p class="mono etiqueta-seccion">01 · Pipelines</p>
   <h1>Rutas completas de trabajo</h1>
   <p>Un pipeline es una cadena de skills donde cada eslabón deja su salida escrita
@@ -482,10 +489,11 @@ def pagina_pipelines() -> str:
   lee la petición, consulta <code>registry.json</code> y activa el primer eslabón
   no completado. Nunca salta pasos ni repite pasos ya hechos.</p>
   <p class="hero-en">[EN] A pipeline is a chain of skills where each link writes its output and the next one reads it. The router picks the right chain and resumes where it left off.</p>
+  <nav class="pestanas" id="pestanas-pipelines" aria-label="Pipelines">{''.join(fichas_nav)}</nav>
 </section>
 {''.join(bloques)}
 """
-    return plantilla("Pipelines", cuerpo, descripcion="Pipelines del orquestador: negocio-pyme, marketing-universo y clonado-app, paso a paso.")
+    return plantilla("Pipelines", cuerpo, descripcion="Pipelines del orquestador: negocio-pyme, marketing-universo, clonado-app y las rutinas de redes, trading y mantenimiento — una pestaña por pipeline.")
 
 
 def pagina_gobernanza() -> str:
@@ -637,6 +645,7 @@ def main():
 
     shutil.copy(WEB / "estilos.css", DIST / "estilos.css")
     shutil.copy(WEB / "buscar.js", DIST / "buscar.js")
+    shutil.copy(WEB / "pestanas.js", DIST / "pestanas.js")
 
     print(f"OK: {len(paginas)} páginas escritas en web/dist/")
     if args.sin_escanear:
