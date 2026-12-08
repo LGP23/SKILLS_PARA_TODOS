@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 111,
+  "total": 115,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -852,6 +852,14 @@
       "description": "[ES] Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar. Usar cuando se pida analizar un gráfico, leer indi"
     },
     {
+      "name": "macro-regime-detector",
+      "ruta": "skills/tradingview/macro-regime-detector",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa macro-regime-detector (instalada en ~\\.agents\\skills): detector de transiciones estructurales de régimen macro (horizonte 1-2 años) mediante análisis de ra"
+    },
+    {
       "name": "mcp-connect",
       "ruta": "skills/tradingview/mcp-connect",
       "categoria": "tradingview",
@@ -876,6 +884,22 @@
       "description": "[ES] Especialista en Pine Script v6 para TradingView: indicadores, estrategias, alertas, backtesting, gestión de riesgo y detección de repintado. Usar para escribir, revisar o validar scripts antes de"
     },
     {
+      "name": "position-sizer",
+      "ruta": "skills/tradingview/position-sizer",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa position-sizer (instalada en ~\\.agents\\skills): calcula tamaños de posición basados en riesgo para operaciones largas en acciones — cuántas acciones compra"
+    },
+    {
+      "name": "pre-trade-discipline-gate",
+      "ruta": "skills/tradingview/pre-trade-discipline-gate",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa pre-trade-discipline-gate (instalada en ~\\.agents\\skills): evalúa una lista de verificación previa a la entrada manual de órdenes, BLOQUEANDO entradas sin "
+    },
+    {
       "name": "replay-practice",
       "ruta": "skills/tradingview/replay-practice",
       "categoria": "tradingview",
@@ -890,6 +914,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Genera un informe completo de rendimiento de estrategia: métricas, análisis de operaciones, curva de equidad y recomendaciones accionables a partir del Strategy Tester. Usar al terminar un backte"
+    },
+    {
+      "name": "trader-memory-core",
+      "ruta": "skills/tradingview/trader-memory-core",
+      "categoria": "tradingview",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de referencia de la skill externa trader-memory-core (instalada en ~\\.agents\\skills): sigue las tesis de inversión a lo largo de su ciclo de vida — de idea en el rastreo a posición cerrada "
     }
   ]
 }

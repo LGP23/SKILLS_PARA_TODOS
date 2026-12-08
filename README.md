@@ -101,7 +101,8 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (111)
+
+## Catálogo de skills propias (115)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
@@ -211,11 +212,15 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | vibe-wise-learn | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa vibe-wise-learn (VibeWise): desarrollo de software orientado a aprendizaje con puntos de control de Build, Diseño e Implementación |
 | vibe-wise-reset | toolkits | 0.1.0 | beta | Ficha de referencia de la skill externa vibe-wise-reset (VibeWise): reinicia con seguridad las notas de aprendizaje de VibeWise, con previsualización, confirmación explícita y copia de respaldo |
 | chart-analysis | tradingview | 0.1.0 | beta | Análisis técnico de un chart TradingView: configurar símbolo/timeframe, añadir indicadores, navegar a fechas clave, anotar, capturar y reportar |
+| macro-regime-detector | tradingview | 0.1.0 | beta | Ficha de referencia de la skill externa macro-regime-detector (instalada en ~\.agents\skills): detector de transiciones estructurales de régimen macro (horizonte 1-2 años) mediante análisis de ra |
 | mcp-connect | tradingview | 0.1.0 | beta | Conectividad MCP con TradingView Desktop (Fase 1): lectura de chart, quotes, OHLCV, gráficos Pine (líneas, etiquetas, tablas), control del chart y capturas |
 | multi-symbol-scan | tradingview | 0.1.0 | beta | Escanea varios símbolos buscando configuraciones, patrones o rendimiento de estrategias |
 | pinescript-trading-bot | tradingview | 0.1.0 | beta | Especialista en Pine Script v6 para TradingView: indicadores, estrategias, alertas, backtesting, gestión de riesgo y detección de repintado |
+| position-sizer | tradingview | 0.1.0 | beta | Ficha de referencia de la skill externa position-sizer (instalada en ~\.agents\skills): calcula tamaños de posición basados en riesgo para operaciones largas en acciones — cuántas acciones compra |
+| pre-trade-discipline-gate | tradingview | 0.1.0 | beta | Ficha de referencia de la skill externa pre-trade-discipline-gate (instalada en ~\.agents\skills): evalúa una lista de verificación previa a la entrada manual de órdenes, BLOQUEANDO entradas sin |
 | replay-practice | tradingview | 0.1.0 | beta | Modo replay de TradingView para practicar trading bar a bar: iniciar replay, avanzar barras, ejecutar operaciones simuladas y revisar resultados sin riesgo |
 | strategy-report | tradingview | 0.1.0 | beta | Genera un informe completo de rendimiento de estrategia: métricas, análisis de operaciones, curva de equidad y recomendaciones accionables a partir del Strategy Tester |
+| trader-memory-core | tradingview | 0.1.0 | beta | Ficha de referencia de la skill externa trader-memory-core (instalada en ~\.agents\skills): sigue las tesis de inversión a lo largo de su ciclo de vida — de idea en el rastreo a posición cerrada |
 
 > Catálogo derivado de `registry.json` (generado por el validador). Para regenerar: `python tests/generar_catalogo_readme.py`.
 
@@ -324,6 +329,22 @@ opencode mcp add vibe-trading        # o la entrada "mcp" de la config global
 ```
 
 El circuito completo: `macro-regime-detector` → análisis con TradingView MCP (chart en vivo) + Vibe-Trading (datos/backtest) → `pre-trade-discipline-gate` → `position-sizer` → `trader-memory-core`.
+
+## Motores de trading auditados — los cinco grandes
+
+Cinco motores open source de backtesting/trading, **clonados solo después de pasar auditoría estática** con `auditoria-repo-github` (informes en [`auditorias/auditoria-*-2026-12-08.md`](auditorias/), clones con commit fijado en `../REPOS_TRADING_AUDITADOS/` + índice en su README). Cada uno juega un papel distinto: no compiten, se apoyan.
+
+| Motor | Rol | Licencia | Veredicto de auditoría |
+|---|---|---|---|
+| [backtesting.py](https://github.com/kernc/backtesting.py) (9K+ ⭐) | Backtest rápido y visual de estrategias simples (API minimalista) | AGPL-3.0 | APTO · BAJO |
+| [vectorbt](https://github.com/polakowo/vectorbt) (10K+ ⭐) | Investigación masiva: miles de combinaciones vectorizadas | Apache-2.0 + Commons Clause | APTO CON LIMITACIONES · BAJO |
+| [freqtrade](https://github.com/freqtrade/freqtrade) (57K+ ⭐) | Bot completo de **cripto**: backtest, hyperopt, dry-run | GPL-3.0 | APTO CON LIMITACIONES · MEDIO |
+| [QuantConnect/Lean](https://github.com/QuantConnect/Lean) (23K+ ⭐) | Motor institucional multi-activo (acciones, opciones, futuros, forex, cripto) | Apache-2.0 | APTO · BAJO |
+| [nautilus_trader](https://github.com/nautechsystems/nautilus_trader) (32K+ ⭐) | Motor production-grade event-driven (núcleo Rust) — aún en rc 2.0 | LGPL-3.0 | APTO · BAJO |
+
+**Política de uso (tres niveles):** nivel 1 = backtesting/investigación (los cinco, con datos gratuitos); nivel 2 = dry-run/paper (freqtrade dry-run, testnet/paper de Lean y nautilus); nivel 3 = **live con claves reales — prohibido en máquinas de clientes**, solo decisión del socio con re-auditoría del diff y aprobación humana por orden, igual que con trader-broker. Reglas comunes: clon shallow fijado al commit auditado; cualquier actualización = re-auditoría; nada se instala ni ejecuta sin pasar por la auditoría.
+
+**Encaje con el arsenal:** las estrategias validadas con `pinescript-trading-bot` en Pine Script v6 se portan una vez a Python y se testean en varios motores; Vibe-Trading MCP sirve los datos con provenance; los informes salen por `strategy-report`; `trader-risk` y `trader-budget` siguen siendo la capa de control antes de cualquier orden.
 
 ## Capa de acceso a datos (AgentReach + Reverse API Engineer)
 
