@@ -43,6 +43,20 @@ Usa esta skill cuando el usuario pregunte sobre:
 - Las herramientas de cambio controlado (`chart_set_*`, `chart_manage_indicator`, `indicator_set_inputs`, `pine_*`, `alert_create`, `draw_*`, `replay_*`, `ui_*`) requieren confirmación explícita humana ("sí") antes de llamarlas.
 - Siempre usar `summary: true` en `data_get_ohlcv`.
 - Siempre usar `study_filter` en herramientas de Pine cuando se apunte a un indicador específico.
+
+## Origen y referencias
+
+- Servidor MCP en uso: coincide en herramientas y puerto (CDP 9222) con
+  `tradesdontlie/tradingview-mcp` — acreditado como origen del servidor; confirmar
+  versión exacta del clon local del proyecto de trading.
+- Referencia externa clonada para comparación (2026-12-09): skill
+  `tradingview-mcp` de `digitalleonard/tradingview-mcp` (guía de instalación
+  multiplataforma) en la carpeta TRAPALLADAS del escritorio de proyectos. NO se
+  añade como ficha: duplica la cobertura de las 7 skills propias de esta categoría,
+  que son más granulares y de las que la asociación es autora. Sin licencia
+  declarada en su SKILL.md — no redistribuir.
+- Auditoría del servidor MCP: pendiente de registrar en `auditorias/` (recomendado
+  tras fijar el commit del clon en uso).
 - Nunca usar `verbose: true` en herramientas de Pine salvo que se solicite.
 - Evitar `pine_get_source` en scripts complejos (pueden retornar 200 KB+).
 

@@ -2,6 +2,10 @@
 
 > Una línea por cambio, la más nueva arriba.
 
+## 2026-12-09
+
+- `docs(tradingview)`: revisión de la skill externa `tradingview-mcp` (digitalleonard) clonada hoy en TRAPALLADAS — VEREDICTO: no se añade como ficha (duplica la cobertura de las 7 skills propias de tradingview/, más granulares y con reglas de seguridad más estrictas). Mejora aplicada: `mcp-connect` ahora acredita el origen del servidor MCP (tradesdontlie/tradingview-mcp) y anota la referencia externa con su estado. Auditoría del servidor MCP: pendiente.
+
 ## 2026-12-08
 
 - `mejora(web)`: página de Pipelines con PESTAÑAS — barra pegajosa con un botón por pipeline (13), se muestra solo el pipeline elegido (cero scroll de búsqueda), eslabones opcionales marcados y prueba de comportamiento en `tests/probar_pestanas.mjs` (PR #11).
