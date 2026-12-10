@@ -2,6 +2,11 @@
 
 > Una línea por cambio, la más nueva arriba.
 
+## 2026-12-10
+
+- `mejora(web)`: REDISEÑO Fase 1+2 — nueva página **Herramientas** (directorio propio de 25 herramientas open source/auditadas, descripciones nuestras en español, badges de tipo de gratis open-source/free/freemium, limitaciones a la vista, "reemplaza a" y ordenación A-Z/recomendadas); **favoritos sin registro** con estrella en todas las tarjetas y página propia (localStorage); páginas nuevas **Categorías**, **Índice** (columnas) y **Oficios** (navegación por profesión); **lupa y ★ en la cabecera** de todas las páginas; parámetros URL ?cat=/?objetivo=/?sector=/?tipo=; regla nueva en GOBERNANZA sobre el directorio (referenciar, nunca copiar). PR #14.
+- `docs`: GOBERNANZA amplía la lista blanca con `web/directorio.json` (curada).
+
 ## 2026-12-09
 
 - `docs(tradingview)`: revisión de la skill externa `tradingview-mcp` (digitalleonard) clonada hoy en TRAPALLADAS — VEREDICTO: no se añade como ficha (duplica la cobertura de las 7 skills propias de tradingview/, más granulares y con reglas de seguridad más estrictas). Mejora aplicada: `mcp-connect` ahora acredita el origen del servidor MCP (tradesdontlie/tradingview-mcp) y anota la referencia externa con su estado. Auditoría del servidor MCP: pendiente.
