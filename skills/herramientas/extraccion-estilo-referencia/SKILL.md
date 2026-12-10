@@ -1,6 +1,6 @@
 ---
 name: extraccion-estilo-referencia
-version: 0.1.0
+version: 0.1.1
 estado: beta
 categoria: herramientas
 description: |
@@ -99,9 +99,24 @@ extract-taste": la skill describe su propio flujo (medir → escribir valores �
 
 ## Estado de prueba
 
-`beta` — **pendiente de probar en un caso real** (auditoría estática hecha, uso en
-proyecto sin ejecutar). Pasará a `estable` cuando una extracción completa (URL →
-canvas abierto y verificado con `check`) se haya hecho de principio a fin.
+`beta` — **prueba real superada el 2026-12-10 con `https://linear.app`:**
+
+1. `measure.mjs site` → digest completo (Inter Variable + mono, 10 colores con su
+   proporción, hairlines `rgba(255,255,255,.08)`, radios 9999/6/8, transiciones
+   0.1s y 0.16s) + 8 rebanadas de escritorio, 2 de móvil y 4 pares de hover.
+2. Canvas propio de 11 piezas en `taste/linear/index.html` (Source, Palette, Fonts,
+   Type scale, Signature, Nav, Button, Input, Card, Motion, Application).
+3. `measure.mjs check` → **"No problems"**: cero errores y cero avisos; las 11 piezas
+   se disparan a 1:1 para compararlas con la referencia.
+
+El resultado vive solo en local: la carpeta `taste/` está en `.gitignore` porque
+arrastra `canvas.js` (código de terceros) y `source.png` (captura de la referencia).
+Pasa a `estable` cuando un segundo miembro lo revise con `skill-stocktake`
+(GOBERNANZA → Roles); esa revisión es la que falta, no la prueba técnica.
+
+**Truco aprendido en la prueba:** el verificador confunde `y` + número con una
+coordenada y rompe la build. Escribe `Radio 9999 en botones; 6-8 en superficies`
+en vez de `… botones y 6-8 en superficies`.
 
 ## Referencias
 

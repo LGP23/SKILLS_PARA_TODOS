@@ -105,6 +105,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
+
 ## Catálogo de skills propias (136)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
@@ -159,7 +160,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) |
 | economic-calendar-fetcher | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa economic-calendar-fetcher (origen: comunidad): obtiene los eventos y publicaciones económicas próximas con la API de FMP — decisiones de bancos centrales, |
 | emulador-android-pc | herramientas | 0.1.0 | beta | Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados |
-| extraccion-estilo-referencia | herramientas | 0.1.0 | beta | Ficha de la skill externa `extract-taste` (ibelick): convierte cualquier referencia visual (web, imagen, vídeo, app, PDF) en un "canvas" medible de su estilo — paleta, tipografías, escala tipográ |
+| extraccion-estilo-referencia | herramientas | 0.1.1 | beta | Ficha de la skill externa `extract-taste` (ibelick): convierte cualquier referencia visual (web, imagen, vídeo, app, PDF) en un "canvas" medible de su estilo — paleta, tipografías, escala tipográ |
 | hiopos-presupuesto | herramientas | 1.0.0 | beta | Genera presupuestos profesionales HIOPOS (Excel con fórmulas + PDF con diseño moderno) usando la tarifa canónica del repo HIPOS_FERROL de la asociación |
 | lemo-opuscar | herramientas | 0.1.0 | beta | Ficha de referencia de lemo-opuscar: herramienta candidata del arsenal — REGISTRADA EN COLA, SIN INSTALAR |
 | markitdown | herramientas | 0.1.0 | beta | Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos |
