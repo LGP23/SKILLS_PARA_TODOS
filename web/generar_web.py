@@ -35,7 +35,7 @@ REGISTRY = RAIZ / "registry.json"
 PIPELINES = RAIZ / "skills" / "meta" / "orquestador" / "pipelines"
 OBJETIVOS = json.loads((WEB / "objetivos.json").read_text(encoding="utf-8"))
 DIRECTORIO = json.loads((WEB / "directorio.json").read_text(encoding="utf-8"))
-DOCS = ["NORMA_IDIOMA.md", "GOBERNANZA.md", "AGENTS.md", "SECURITY.md", "README.md"]
+DOCS = ["NORMA_IDIOMA.md", "GOBERNANZA.md", "AGENTS.md", "SECURITY.md", "SEGURIDAD_OPERATIVA.md", "README.md"]
 GITHUB = "https://github.com/LGP23/SKILLS_PARA_TODOS"
 
 # Rutas relativas de los docs para la navegación de gobernanza.html
@@ -44,6 +44,7 @@ DOC_ANCLA = {
     "GOBERNANZA.md": "gobernanza",
     "AGENTS.md": "agents",
     "SECURITY.md": "seguridad",
+    "SEGURIDAD_OPERATIVA.md": "seguridad-operativa",
     "README.md": "readme",
 }
 
