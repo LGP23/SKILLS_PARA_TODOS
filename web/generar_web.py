@@ -295,6 +295,7 @@ def plantilla(titulo: str, cuerpo: str, profundo: bool = False, descripcion: str
 <script src="{p}pestanas.js" defer></script>
 <script src="{p}favoritos.js" defer></script>
 <script src="{p}directorio.js" defer></script>
+<script src="{p}animar.js" defer></script>
 </body>
 </html>"""
 
