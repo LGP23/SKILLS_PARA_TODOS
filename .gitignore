@@ -20,6 +20,11 @@ node_modules/
 .agents/
 skills-lock.json
 
+# Lienzos de prueba de extract-taste (skills/herramientas/extraccion-estilo-referencia):
+# arrastran canvas.js de terceros y source.png de la referencia â€” se prueban en local,
+# el resultado queda documentado en la ficha. [EN] Local-only test canvases.
+taste/
+
 # Web-catalogo generada: se construye en CI, nunca versionada
 # [EN] Generated catalog web: built in CI, never committed
 web/dist/
@@ -30,6 +35,6 @@ __pycache__/
 *.pyc
 
 
-# Espacios de trabajo piloto internos (auditorías con datos reales de clientes) - NUNCA versionar
+# Espacios de trabajo piloto internos (auditorï¿½as con datos reales de clientes) - NUNCA versionar
 # [EN] Internal pilot workspaces (audits with real client data) - never commit
 pilotos/

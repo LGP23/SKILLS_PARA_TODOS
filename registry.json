@@ -407,7 +407,7 @@
       "name": "extraccion-estilo-referencia",
       "ruta": "skills/herramientas/extraccion-estilo-referencia",
       "categoria": "herramientas",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "estado": "beta",
       "description": "[ES] Ficha de la skill externa `extract-taste` (ibelick): convierte cualquier referencia visual (web, imagen, vídeo, app, PDF) en un \"canvas\" medible de su estilo — paleta, tipografías, escala tipográ"
     },
