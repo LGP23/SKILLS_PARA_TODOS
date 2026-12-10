@@ -1004,6 +1004,7 @@ def main():
     shutil.copy(WEB / "pestanas.js", DIST / "pestanas.js")
     shutil.copy(WEB / "favoritos.js", DIST / "favoritos.js")
     shutil.copy(WEB / "directorio.js", DIST / "directorio.js")
+    shutil.copy(WEB / "animar.js", DIST / "animar.js")
 
     print(f"OK: {len(paginas)} páginas escritas en web/dist/")
     if args.sin_escanear:
