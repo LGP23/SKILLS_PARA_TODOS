@@ -46,6 +46,7 @@ class Escaner:
         self.media = [(p["id"], p["nombre"], re.compile(p["regex"])) for p in cfg["gravedad_media"]]
         self.permisos = cfg.get("permisos", {})
         self.excluir = cfg.get("excluir_rutas", {}).get("patrones", [])
+        self.prohibidas = cfg.get("rutas_prohibidas", {}).get("patrones", [])
 
     def ruta_excluida(self, ruta: str) -> bool:
         r = ruta.replace("\\", "/").lstrip("./")
@@ -80,6 +81,15 @@ class Escaner:
         etiqueta = etiqueta or str(ruta.relative_to(RAIZ)).replace("\\", "/")
         if self.ruta_excluida(etiqueta):
             return []
+        for patron in self.prohibidas:
+            if fnmatch.fnmatch(etiqueta, patron) or etiqueta.startswith(patron):
+                return [{
+                    "gravedad": "alta",
+                    "id": "ruta-prohibida",
+                    "nombre": "Carpeta interna con datos de cliente preparada para commit",
+                    "donde": f"{etiqueta}",
+                    "fragmento": patron,
+                }]
         try:
             data = ruta.read_bytes()
         except OSError:

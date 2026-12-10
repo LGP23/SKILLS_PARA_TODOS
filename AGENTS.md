@@ -45,6 +45,13 @@ npx skills add LGP23/SKILLS_PARA_TODOS -g    # global en la máquina
    este catálogo se instala en las máquinas de los clientes y un PR malicioso
    es un ataque de supply chain. [EN] No external PR merges without human
    review; run `auditoria-repo-github` on any third-party repo/PR first.
+10. **Lee y sigue `SEGURIDAD_OPERATIVA.md`**: las 10 reglas de sesión (nada de
+   `git add -A`, datos de cliente solo en la zona interna
+   `Documents\INTERNO\`, versiona en el mismo turno, solo tus rutas). El hook
+   de pre-commit y el escáner bloquean lo que se cuele — el 2026-12-10
+   bloquearon un secreto real de cliente. [EN] Follow
+   `SEGURIDAD_OPERATIVA.md`: the 10 session rules. The pre-commit hook
+   already blocked a real client secret once.
 
 ## Eficiencia de tokens
 

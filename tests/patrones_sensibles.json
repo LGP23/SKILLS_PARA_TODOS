@@ -113,5 +113,14 @@
       "web/dist/",
       "web/generar_web.py"
     ]
+  },
+  "rutas_prohibidas": {
+    "nota": "Carpetas que NO deben existir versionadas: trabajo interno con datos reales de clientes (ver SEGURIDAD_OPERATIVA.md). Si aparecen preparadas para commit, es un ERROR de gravedad alta. [EN] Folders that must never be committed: internal workspaces with real client data.",
+    "patrones": [
+      "pilotos/",
+      "INTERNO/",
+      "piloto-*/",
+      "*-piloto/"
+    ]
   }
 }

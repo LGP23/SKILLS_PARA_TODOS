@@ -4,8 +4,8 @@
 
 ## 2026-12-10
 
-## 2026-12-10
-
+- `seguridad`: **Plan de seguridad operativa completo** (`SEGURIDAD_OPERATIVA.md`) — tres zonas de datos (pública/interna/cliente), las 10 reglas de sesión, ciclo de vida de secretos, capas técnicas, protocolo de convivencia de sesiones paralelas, protocolo de fuga y drill mensual de 10 minutos. Origen: el hook bloqueó un secreto real de Firebase de LPE Petit Can arrastrado por `git add -A` desde `pilotos/`.
+- `seguridad`: escáner con **rutas prohibidas** (`pilotos/`, zonas internas) — si se preparan para commit, error de gravedad alta, el hook lo bloquea. `pilotos/` movido físicamente a `Documents\INTERNO\` (fuera de todo árbol git). Regla 10 en AGENTS.md apuntando al playbook.
 - `publica`: el trabajo de la otra sesión que quedó sin commitear — fichas `extraccion-estilo-referencia` y `thinking-orbs` (136 skills en el catálogo) + sus 2 auditorías de 2026-12-10 + `tests/pr_json.py` (creador de PRs con JSON).
 - `mejora(web)`: la ficha de `thinking-orbs` incluye una **demo en vivo** de los orbes dibujada con canvas 2D (traducción de la librería React a nuestra web sin build): los dos tamaños afinados (64 avatar / 20 en línea), 5 estados semánticos seleccionables, tema automático claro/oscuro, pausa fuera de pantalla y respeto a `prefers-reduced-motion`.
 
