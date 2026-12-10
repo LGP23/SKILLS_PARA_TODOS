@@ -34,6 +34,7 @@ DIST = WEB / "dist"
 REGISTRY = RAIZ / "registry.json"
 PIPELINES = RAIZ / "skills" / "meta" / "orquestador" / "pipelines"
 OBJETIVOS = json.loads((WEB / "objetivos.json").read_text(encoding="utf-8"))
+DIRECTORIO = json.loads((WEB / "directorio.json").read_text(encoding="utf-8"))
 DOCS = ["NORMA_IDIOMA.md", "GOBERNANZA.md", "AGENTS.md", "SECURITY.md", "README.md"]
 GITHUB = "https://github.com/LGP23/SKILLS_PARA_TODOS"
 
@@ -266,10 +267,15 @@ def plantilla(titulo: str, cuerpo: str, profundo: bool = False, descripcion: str
     <a class="logo" href="{p}index.html">SKILLS<span class="logo-sep">/</span>PARA<span class="logo-sep">/</span>TODOS</a>
     <nav class="nav">
       <a href="{p}index.html#catalogo">Catálogo</a>
+      <a href="{p}herramientas.html">Herramientas</a>
       <a href="{p}pipelines.html">Pipelines</a>
       <a href="{p}proyectos.html">Proyectos</a>
+      <a href="{p}indice.html">Índice</a>
+      <a href="{p}oficios.html">Oficios</a>
       <a href="{p}gobernanza.html">Gobernanza</a>
       <a href="{p}como-funciona.html">Cómo funciona</a>
+      <a href="{p}favoritos.html" class="nav-favoritos" title="Tus favoritos">★</a>
+      <a href="{p}index.html#catalogo" class="lupa" title="Buscar">🔍</a>
       <a class="nav-ext" href="{GITHUB}" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -286,6 +292,8 @@ def plantilla(titulo: str, cuerpo: str, profundo: bool = False, descripcion: str
 </footer>
 <script src="{p}buscar.js" defer></script>
 <script src="{p}pestanas.js" defer></script>
+<script src="{p}favoritos.js" defer></script>
+<script src="{p}directorio.js" defer></script>
 </body>
 </html>"""
 
@@ -303,17 +311,25 @@ def etiquetas_uso(nombre: str) -> str:
     return " · ".join(o["etiqueta"] for o in OBJETIVOS.get("objetivos", []) if o["id"] in usos)
 
 
-def tarjeta_skill(s: dict) -> str:
-    usos = " ".join(usos_de(s["name"]))
+def _card_skill(s: dict) -> str:
     return f"""<a class="tarjeta" href="skills/{escapar(s['name'])}/index.html"
      data-cat="{escapar(s['categoria'])}"
-     data-usos="{escapar(usos)}"
+     data-usos="{escapar(' '.join(usos_de(s['name'])))}"
      data-busca="{escapar((s['name'] + ' ' + s['categoria'] + ' ' + s.get('resumen', '')).lower())}">
   <p class="tarjeta-cat mono">{escapar(CATEGORIAS.get(s['categoria'], s['categoria']))}</p>
   <h3>{escapar(s['name'])}</h3>
   <p class="tarjeta-desc">{escapar(s['resumen'])}</p>
   <p class="tarjeta-meta mono">v{escapar(s['version'])} {badge_estado(s['estado'])}</p>
 </a>"""
+
+
+def tarjeta_skill(s: dict) -> str:
+    """Tarjeta de skill con estrella de favoritos (para el catálogo)."""
+    fid = "skill:" + escapar(s['name'])
+    return f"""<div class="celda" data-fav="{fid}">
+  <button class="estrella" data-fav="{fid}" title="Añadir a favoritos" aria-label="Favorito">★</button>
+  {_card_skill(s)}
+</div>"""
 
 
 # --------------------------------------------------------------------- catálogo
@@ -550,6 +566,218 @@ def pagina_proyectos() -> str:
     return plantilla("Proyectos", cuerpo, descripcion="Repositorios públicos de la asociación en GitHub.")
 
 
+def _card_tool(h: dict) -> str:
+    """Artículo de herramienta del directorio (sin envoltorio ni estrella)."""
+    tipos = {t["id"]: t for t in DIRECTORIO.get("tipos_gratis", [])}
+    tipo = tipos.get(h.get("tipo_gratis", ""), {})
+    icono = h.get("icono", "")
+    inicial = escapar(h["nombre"][0].upper())
+    img = (f'<img class="tool-icono" alt="" loading="lazy" '
+           f'src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/{escapar(icono)}.svg" '
+           f'onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">'
+           if icono else '<span class="tool-icono tool-icono-vacio"></span>')
+    fallback = f'<span class="tool-fallback" style="display:none">{inicial}</span>'
+    badges = f'<span class="badge tipo {tipo.get("clase", "")}">{escapar(tipo.get("etiqueta", ""))}</span>'
+    if h.get("recomendada"):
+        badges += '<span class="badge recomendada">Recomendada</span>'
+    sectores = " ".join(h.get("sectores", []))
+    plat = " · ".join(h.get("plataforma", []))
+    sustituye = f'<p class="tarjeta-sustituye mono">Reemplaza a: {escapar(h["sustituye_a"])}</p>' if h.get("sustituye_a") else ""
+    limitaciones = f'<p class="tarjeta-limitaciones">{escapar(h["limitaciones"])}</p>' if h.get("limitaciones") else ""
+    auditoria = (f'<a class="tarjeta-auditoria mono" href="{escapar(h["auditada"])}">Informe de auditoría ↗</a>'
+                 if h.get("auditada") else "")
+    return f"""<article class="tarjeta tarjeta-tool" data-tipo="{escapar(h.get('tipo_gratis', ''))}"
+     data-sector="{escapar(sectores)}"
+     data-nombre="{escapar(h['nombre'].lower())}">
+    <div class="tool-cabecera">{img}{fallback}{badges}</div>
+    <h3>{escapar(h['nombre'])}</h3>
+    <p class="tarjeta-desc">{escapar(h['descripcion'])}</p>
+    {sustituye}
+    {limitaciones}
+    {f'<p class="tarjeta-meta mono">{escapar(plat)}</p>' if plat else ''}
+    <p class="tarjeta-pie">
+      <a class="visitar mono" href="{escapar(h['url'])}" rel="noopener" target="_blank">Visitar sitio ↗</a>
+      {auditoria}
+    </p>
+</article>"""
+
+
+def tarjeta_herramienta(h: dict, favorito: bool = False) -> str:
+    """Tarjeta de herramienta con estrella de favoritos."""
+    fid = "tool:" + escapar(h['nombre'])
+    activa = " activo" if favorito else ""
+    return f"""<div class="celda" data-fav="{fid}">
+  <button class="estrella{activa}" data-fav="{fid}" title="Añadir a favoritos" aria-label="Favorito">★</button>
+  {_card_tool(h)}
+</div>"""
+
+
+def pagina_herramientas() -> str:
+    herramientas = DIRECTORIO.get("herramientas", [])
+    tipos = DIRECTORIO.get("tipos_gratis", [])
+    sectores = DIRECTORIO.get("sectores", [])
+    chips_tipo = '<button class="chip mono activo" data-filtro-tipo="todos">Todas</button>' + "".join(
+        f'<button class="chip mono" data-filtro-tipo="{escapar(t["id"])}">{escapar(t["etiqueta"])}</button>'
+        for t in tipos)
+    chips_sector = '<button class="chip mono activo" data-filtro-sector="todas">Todos</button>' + "".join(
+        f'<button class="chip mono" data-filtro-sector="{escapar(s["id"])}">{escapar(s["etiqueta"])}</button>'
+        for s in sectores)
+    tarjetas = "".join(tarjeta_herramienta(h) for h in herramientas)
+    cuerpo = f"""
+<section>
+  <p class="mono etiqueta-seccion">01 · Herramientas</p>
+  <h1>Herramientas gratuitas para pymes</h1>
+  <p>Curadas y redactadas por la asociación: cada entrada está auditada o lleva su
+  estado honesto, con las <strong>limitaciones a la vista</strong> y a qué software de
+  pago sustituye. Empieza por las de código abierto si quieres control total.</p>
+  <p class="hero-en">[EN] Free tools for SMEs, curated and audited by the association.</p>
+  <p class="mono">Fuentes de descubrimiento citadas por entrada. Las herramientas de pago se auditan antes de entrar.</p>
+</section>
+<section>
+  <p class="mono etiqueta-seccion">02 · {len(herramientas)} herramientas</p>
+  <div class="controles">
+    <input id="buscar-herramienta" type="search" placeholder="Buscar herramienta…" autocomplete="off" aria-label="Buscar herramienta">
+    <p class="mono etiqueta-seccion" style="border:none;padding:0;margin:10px 0 4px">Tipo de gratis</p>
+    <div class="chips" id="chips-tipo" role="group" aria-label="Filtrar por tipo">{chips_tipo}</div>
+    <p class="mono etiqueta-seccion" style="border:none;padding:0;margin:10px 0 4px">Sector</p>
+    <div class="chips" id="chips-sector" role="group" aria-label="Filtrar por sector">{chips_sector}</div>
+    <p class="mono etiqueta-seccion" style="border:none;padding:0;margin:10px 0 4px">Ordenar</p>
+    <div class="chips" id="chips-orden" role="group" aria-label="Ordenar">
+      <button class="chip mono activo" data-orden="az">A-Z</button>
+      <button class="chip mono" data-orden="rec">Recomendadas primero</button>
+    </div>
+  </div>
+  <p class="mono" id="contador-herramientas" aria-live="polite">{len(herramientas)} herramientas</p>
+  <p id="sin-herramientas" class="sin-resultados oculta">No hay coincidencias — prueba con menos filtros.</p>
+  <div class="grid" id="grid-herramientas">{tarjetas}</div>
+</section>
+"""
+    return plantilla("Herramientas", cuerpo, descripcion="Directorio propio de herramientas gratuitas para pymes, auditadas y con sus limitaciones a la vista.")
+
+
+def pagina_categorias() -> str:
+    por_balda: dict[str, list] = {}
+    for s in cargar_catalogo():
+        por_balda.setdefault(s["categoria"], []).append(s)
+    tarjetas_balda = "".join(
+        f'<a class="tarjeta" href="index.html?cat={escapar(c)}">'
+        f'<p class="tarjeta-cat mono">Skills</p><h3>{escapar(CATEGORIAS.get(c, c))}</h3>'
+        f'<p class="tarjeta-desc">{len(v)} procedimientos y referencias de esta balda.</p></a>'
+        for c, v in sorted(por_balda.items(), key=lambda kv: -len(kv[1])))
+    tarjetas_sector = "".join(
+        f'<a class="tarjeta" href="herramientas.html?sector={escapar(s["id"])}">'
+        f'<p class="tarjeta-cat mono">Herramientas</p><h3>{escapar(s["etiqueta"])}</h3>'
+        f'<p class="tarjeta-desc">Herramientas gratuitas para este tipo de negocio.</p></a>'
+        for s in DIRECTORIO.get("sectores", []))
+    cuerpo = f"""
+<section>
+  <p class="mono etiqueta-seccion">01 · Categorías</p>
+  <h1>Categorías</h1>
+  <p>Todo el pañol organizado: las baldas de skills y los sectores de herramientas.</p>
+</section>
+<section>
+  <p class="mono etiqueta-seccion">Baldas de skills</p>
+  <div class="grid">{tarjetas_balda}</div>
+</section>
+<section>
+  <p class="mono etiqueta-seccion">Sectores de herramientas</p>
+  <div class="grid">{tarjetas_sector}</div>
+</section>
+"""
+    return plantilla("Categorías", cuerpo, descripcion="Categorías del catálogo y del directorio de herramientas.")
+
+
+def pagina_indice() -> str:
+    por_balda: dict[str, list] = {}
+    for s in cargar_catalogo():
+        por_balda.setdefault(s["categoria"], []).append(s)
+    columnas_skills = "".join(
+        f"""<div class="col-indice">
+  <p class="mono etiqueta-seccion">{escapar(CATEGORIAS.get(c, c))}</p>
+  <ul>{''.join(f'<li><a href="skills/{escapar(s["name"])}/index.html">{escapar(s["name"])}</a></li>' for s in sorted(v, key=lambda x: x['name']))}</ul>
+</div>""" for c, v in sorted(por_balda.items()))
+    herramientas = sorted(DIRECTORIO.get("herramientas", []), key=lambda h: h["nombre"].lower())
+    col_herramientas = f"""<div class="col-indice">
+  <p class="mono etiqueta-seccion">Herramientas</p>
+  <ul>{''.join(f'<li><a href="herramientas.html">{escapar(h["nombre"])}</a></li>' for h in herramientas)}</ul>
+</div>"""
+    cuerpo = f"""
+<section>
+  <p class="mono etiqueta-seccion">01 · Índice</p>
+  <h1>Índice completo</h1>
+  <p>Todo el catálogo y el directorio en una página, en columnas.</p>
+</section>
+<div class="grid-indice">{columnas_skills}{col_herramientas}</div>
+"""
+    return plantilla("Índice", cuerpo, descripcion="Índice completo de skills y herramientas.")
+
+
+def pagina_oficios() -> str:
+    oficios = [
+        ("Emprendedor / Gestor", "gestion", "preparar-propuestas", "Del plan de negocio a las herramientas de gestión: CRM, facturación, tareas y nube propia."),
+        ("Hostelería y comercio", "hosteleria", "hacer-marketing", "TPV, mensajería unificada, redes y lo que vende el día a día del local."),
+        ("Diseño y marketing", "creativo", "hacer-marketing", "Imágenes, vídeo, audio y las herramientas de publicación del contenido."),
+        ("Inversor / Trading", "tecnico", "analizar-mercados", "El arsenal completo: datos, backtesting, disciplina y diario de tesis."),
+        ("Técnico IT", "tecnico", "proteger-el-proyecto", "Backups, escritorio remoto, contraseñas y la seguridad del equipo."),
+        ("Buscando empleo", "gestion", "publicar-una-web", "Currículums, ofimática y organización para dar el salto profesional."),
+    ]
+    tarjetas = "".join(f"""<a class="tarjeta" href="index.html?objetivo={escapar(objetivo)}">
+  <p class="tarjeta-cat mono">Oficio</p>
+  <h3>{escapar(nombre)}</h3>
+  <p class="tarjeta-desc">{escapar(desc)}</p>
+  <p class="tarjeta-meta mono">→ ver skills y herramientas</p>
+</a>
+<a class="tarjeta" href="herramientas.html?sector={escapar(sector)}">
+  <p class="tarjeta-cat mono">Herramientas del oficio</p>
+  <h3>{escapar(nombre)}</h3>
+  <p class="tarjeta-desc">Herramientas gratuitas de este oficio.</p>
+</a>""" for nombre, sector, objetivo, desc in oficios)
+    cuerpo = f"""
+<section>
+  <p class="mono etiqueta-seccion">01 · Oficios</p>
+  <h1>¿Cuál es tu oficio?</h1>
+  <p>Elige quién eres y te llevamos a las skills y herramientas de tu día a día.</p>
+  <p class="hero-en">[EN] Pick your trade and we take you to your skills and tools.</p>
+</section>
+<section>
+  <div class="grid">{tarjetas}</div>
+</section>
+"""
+    return plantilla("Oficios", cuerpo, descripcion="Navegación por oficio: las skills y herramientas de cada profesión.")
+
+
+def pagina_favoritos(cat: list[dict]) -> str:
+    tarjetas_skills = "".join(f"""<div class="celda oculto" data-fav="skill:{escapar(s['name'])}">
+  <button class="estrella activo" data-fav="skill:{escapar(s['name'])}" title="Quitar de favoritos" aria-label="Quitar favorito">★</button>
+  {_card_skill(s)}
+</div>""" for s in cat)
+    tarjetas_tools = "".join(f"""<div class="celda oculto" data-fav="tool:{escapar(h['nombre'])}">
+  <button class="estrella activo" data-fav="tool:{escapar(h['nombre'])}" title="Quitar de favoritos" aria-label="Quitar favorito">★</button>
+  {_card_tool(h)}
+</div>""" for h in DIRECTORIO.get("herramientas", []))
+    cuerpo = f"""
+<section>
+  <p class="mono etiqueta-seccion">01 · Favoritos</p>
+  <h1>Tus favoritos</h1>
+  <p>Se guardan en este navegador, sin cuentas ni registro. Pulsa la estrella de
+  cualquier tarjeta del catálogo o del directorio para añadirla aquí.</p>
+  <p class="hero-en">[EN] Your favorites, stored in this browser — no accounts.</p>
+</section>
+<section>
+  <p id="vacio-favoritos" class="sin-resultados">Aún no has marcado favoritos —
+  pulsa la ★ en cualquier tarjeta del <a href="index.html#catalogo">catálogo</a> o
+  del <a href="herramientas.html">directorio</a>.</p>
+  <div class="grid" id="grid-favoritos">
+  <p class="mono etiqueta-seccion">Skills favoritas</p>
+  {tarjetas_skills}
+  <p class="mono etiqueta-seccion">Herramientas favoritas</p>
+  {tarjetas_tools}
+  </div>
+</section>
+"""
+    return plantilla("Favoritos", cuerpo, descripcion="Tus favoritos guardados en este navegador.")
+
+
 def pagina_como_funciona(cat: list[dict]) -> str:
     por_cat: dict[str, list] = {}
     for s in cat:
@@ -629,6 +857,11 @@ def main():
 
     paginas = {
         "index.html": pagina_index(cat),
+        "herramientas.html": pagina_herramientas(),
+        "categorias.html": pagina_categorias(),
+        "indice.html": pagina_indice(),
+        "oficios.html": pagina_oficios(),
+        "favoritos.html": pagina_favoritos(cat),
         "pipelines.html": pagina_pipelines(),
         "proyectos.html": pagina_proyectos(),
         "gobernanza.html": pagina_gobernanza(),
@@ -646,6 +879,8 @@ def main():
     shutil.copy(WEB / "estilos.css", DIST / "estilos.css")
     shutil.copy(WEB / "buscar.js", DIST / "buscar.js")
     shutil.copy(WEB / "pestanas.js", DIST / "pestanas.js")
+    shutil.copy(WEB / "favoritos.js", DIST / "favoritos.js")
+    shutil.copy(WEB / "directorio.js", DIST / "directorio.js")
 
     print(f"OK: {len(paginas)} páginas escritas en web/dist/")
     if args.sin_escanear:

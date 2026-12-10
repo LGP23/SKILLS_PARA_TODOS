@@ -106,6 +106,15 @@ These rules are protocol, not advice.
    omisión y eso es un bug de proceso. [EN] Rule: every local install of a new
    framework/tool produces its ficha and a PR in the same turn; the web informs, it
    does not distribute.
+9. **Regla del directorio de herramientas (2026-12-10):** las herramientas de
+   `web/directorio.json` entran SOLO auditadas (o con estado honesto si están en
+   cola), redactadas por nosotros en español y citando la fuente de
+   descubrimiento cuando aplique (Mr. Free Tools, skills.sh, GitHub). Los
+   servicios de descubrimiento se REFERENCIAN (enlaces), nunca se copia su
+   contenido: atribuir no es permiso. [EN] Rule: directory tools enter only
+   audited (or with honest queued status), written by us in Spanish, citing the
+   discovery source; discovery services are referenced, never copied —
+   attribution is not permission.
 
 ### Protocolo de fuga (si pese a todo se publica algo sensible)
 
