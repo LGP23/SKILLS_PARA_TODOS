@@ -14,6 +14,12 @@ node_modules/
 # viven en la máquina, NUNCA se suben al repo (solo skills propias)
 .opencode/
 
+# El instalador de skills.sh crea estas dos rutas en el proyecto: también contienen
+# (o apuntan a) skills de terceros, así que no se versionan — solo se versionan la
+# ficha y la auditoría nuestras. [EN] skills.sh installer outputs: never committed.
+.agents/
+skills-lock.json
+
 # Web-catalogo generada: se construye en CI, nunca versionada
 # [EN] Generated catalog web: built in CI, never committed
 web/dist/
@@ -23,3 +29,7 @@ web/dist/
 __pycache__/
 *.pyc
 
+
+# Espacios de trabajo piloto internos (auditor�as con datos reales de clientes) - NUNCA versionar
+# [EN] Internal pilot workspaces (audits with real client data) - never commit
+pilotos/

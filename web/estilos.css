@@ -372,6 +372,19 @@ section { margin: 64px 0; }
   .paso-num { min-width: 32px; font-size: 1.1rem; }
 }
 
+/* ---- demo de thinking-orbs en su ficha ---- */
+
+.ficha-demo {
+  border: 1px solid var(--linea-fuerte); border-radius: 8px;
+  background: var(--superficie); padding: 20px 24px; margin: 30px 0;
+}
+.orbes-demo { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 14px; }
+.orbe-caja { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.orbe-caja canvas { background: transparent; }
+.orbe-estados { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.orbe-estados .pestana { border-radius: 6px; }
+.orbe-estado { color: var(--tinta-suave); margin: 0; width: 100%; }
+
 /* ---- celda envoltorio + estrella de favoritos ---- */
 
 .celda { display: flex; position: relative; }
@@ -441,7 +454,7 @@ section { margin: 64px 0; }
 .tarjeta-auditoria { color: var(--tinta-suave); text-decoration: none; }
 .tarjeta-auditoria:hover { color: var(--acento); }
 
-/* ---- índice en columnas ---- */
+/* ---- ï¿½ndice en columnas ---- */
 
 .grid-indice {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
