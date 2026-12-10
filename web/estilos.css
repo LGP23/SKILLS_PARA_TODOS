@@ -403,6 +403,18 @@ section { margin: 64px 0; }
 .hero { position: relative; }
 .hero > *:not(.particulas-hero) { position: relative; z-index: 1; }
 
+/* ---- palabras del título del hero ---- */
+
+.palabra-revelada {
+  display: inline-block;
+  opacity: 0; transform: translateY(0.45em);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+.palabra-revelada.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .palabra-revelada { opacity: 1; transform: none; transition: none; }
+}
+
 /* ---- celda envoltorio + estrella de favoritos ---- */
 
 .celda { display: flex; position: relative; }

@@ -84,4 +84,41 @@
     requestAnimationFrame(cuadro);
   }
   requestAnimationFrame(cuadro);
+  // 3) los números de la portada cuentan al entrar en vista (patrón scroll-scrubbed)
+  var cifras = Array.prototype.slice.call(document.querySelectorAll(".cifra-num"));
+  function contar(el) {
+    var destino = parseInt((el.textContent || "").replace(/\D/g, ""), 10) || 0;
+    if (!destino || reducido) return;
+    var paso = 0;
+    var pasos = 28;
+    var reloj = setInterval(function () {
+      paso++;
+      el.textContent = String(Math.round(destino * (paso / pasos)));
+      if (paso >= pasos) { el.textContent = String(destino); clearInterval(reloj); }
+    }, 26);
+    el.dataset.contado = "1";
+  }
+  if (cifras.length && "IntersectionObserver" in window && !reducido) {
+    var obsCifra = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting && !e.target.dataset.contado) {
+          contar(e.target);
+          obsCifra.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    cifras.forEach(function (c) { obsCifra.observe(c); });
+  }
+
+  // 4) el título del hero entra palabra a palabra (patrón staggered-word-reveal)
+  var titulo = document.querySelector(".hero h1");
+  if (titulo && !reducido) {
+    var palabras = titulo.textContent.split(/\s+/);
+    titulo.innerHTML = palabras.map(function (p, i) {
+      return '<span class="palabra-revelada" style="transition-delay:' + i * 55 + 'ms">' + p + '</span>';
+    }).join(" ");
+    setTimeout(function () {
+      titulo.querySelectorAll(".palabra-revelada").forEach(function (s) { s.classList.add("visible"); });
+    }, 120);
+  }
 })();
