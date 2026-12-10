@@ -43,14 +43,14 @@
     canvas.width = hero.clientWidth;
     canvas.height = hero.clientHeight;
     puntos = [];
-    var n = Math.min(26, Math.round(canvas.width / 42));
+    var n = Math.min(44, Math.round(canvas.width / 26));
     for (var i = 0; i < n; i++) {
       puntos.push({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 1.2 + Math.random() * 2.4,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.16,
+        r: 1.8 + Math.random() * 3.4,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.24,
         fase: Math.random() * Math.PI * 2,
       });
     }
@@ -72,7 +72,7 @@
         if (p.x > canvas.width + 10) p.x = -10;
         if (p.y < -10) p.y = canvas.height + 10;
         if (p.y > canvas.height + 10) p.y = -10;
-        var alpha = 0.10 + 0.08 * (0.5 + 0.5 * Math.sin(t / 1600 + p.fase));
+        var alpha = 0.24 + 0.22 * (0.5 + 0.5 * Math.sin(t / 1600 + p.fase));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = "#B4462B";
