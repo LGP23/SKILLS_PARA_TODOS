@@ -104,7 +104,8 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (133)
+
+## Catálogo de skills propias (136)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
@@ -147,6 +148,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | analisis-trading-multiagente | herramientas | 0.1.1 | beta | Ficha para instalar y usar TradingAgents (Tauric Research): framework open source en Python con agentes LLM que simula una mesa de trading (analistas fundamental, técnico y de sentimiento, debate |
 | apkstart | herramientas | 0.1.0 | beta | Referencia de ApkStart (RoutineMiku/apkstart): ejecutor de apps Android en Windows con runtime QEMU autocontenido — doble clic en un APK y la app corre en ventana independiente con icono de escri |
 | apps-libres-pyme | herramientas | 0.2.0 | beta | Referencia de HeyPuter/everything: catálogo open source (MIT) de ~40 apps web que sustituyen SaaS de pago — hoja de cálculo (Excel), documentos (Word), presentaciones (PowerPoint), CRM (Salesforc |
+| chatwoot-unificado | herramientas | 1.0.0 | beta | Bandeja de mensajería UNIFICADA de clientes con Chatwoot, autoalojada: reúne WhatsApp, Messenger, Instagram DM, Telegram y chat web en una sola bandeja con asignación a personas, notas internas y |
 | coleccion-3d-web | herramientas | 0.1.0 | beta | Ficha de referencia de una COLECCIÓN externa de ~53 skills de 3D y efectos para la web (Three.js/WebGL): materiales hiperrealistas (madera, metal, tela, papel, agua), entornos (cielo, niebla, esc |
 | coleccion-diseno-animacion-web | herramientas | 0.1.0 | beta | Ficha de referencia de una COLECCIÓN externa de ≈54 skills de diseño y animación web: sistemas de diseño completos (temas light/dark, agencia, editorial, técnico, skeuomórfico...), micro-interacc |
 | coleccion-flujo-agentes | herramientas | 0.1.0 | beta | Ficha de referencia de una COLECCIÓN externa de ≈33 skills de flujo de trabajo y calidad para agentes: verificación y entrega (workflow-verify/ship/threads/score, iterate-until-verified, publish- |
@@ -157,12 +159,14 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | descarga-redes-sociales | herramientas | 0.1.0 | beta | Referencia de cobalt (cobalt.tools): descargador open source de vídeo, audio, fotos y GIFs desde redes sociales y plataformas de vídeo (YouTube, TikTok, X/Twitter, Instagram, Reddit, SoundCloud…) |
 | economic-calendar-fetcher | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa economic-calendar-fetcher (origen: comunidad): obtiene los eventos y publicaciones económicas próximas con la API de FMP — decisiones de bancos centrales, |
 | emulador-android-pc | herramientas | 0.1.0 | beta | Ficha de emuladores de Android para PC: Androidbox (open source, sin anuncios) como recomendación principal, con BlueStacks, Waydroid y el emulador de Google comparados |
+| extraccion-estilo-referencia | herramientas | 0.1.0 | beta | Ficha de la skill externa `extract-taste` (ibelick): convierte cualquier referencia visual (web, imagen, vídeo, app, PDF) en un "canvas" medible de su estilo — paleta, tipografías, escala tipográ |
 | hiopos-presupuesto | herramientas | 1.0.0 | beta | Genera presupuestos profesionales HIOPOS (Excel con fórmulas + PDF con diseño moderno) usando la tarifa canónica del repo HIPOS_FERROL de la asociación |
 | lemo-opuscar | herramientas | 0.1.0 | beta | Ficha de referencia de lemo-opuscar: herramienta candidata del arsenal — REGISTRADA EN COLA, SIN INSTALAR |
 | markitdown | herramientas | 0.1.0 | beta | Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos |
 | reverse-api-engineer | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa reverse-api-engineer (instalada en ~\.agents\skills): ingeniería inversa de la API HTTP privada de una web para construir un cliente tipado y ejecutable (P |
 | rune-framework | herramientas | 0.1.0 | beta | Ficha de referencia del framework Rune (anomalyco/rune, clon local auditado): apps de escritorio NATIVAS en Rust con GPU — sin Electron — donde la app se verifica a sí misma: captura de pantalla |
 | stirling-pdf | herramientas | 0.1.0 | beta | Ficha de referencia de Stirling-PDF (suite PDF de código abierto, autoalojada): manipulación completa de PDF en local — dividir, fusionar, convertir, comprimir, OCR, firmar, proteger y editar — s |
+| thinking-orbs | herramientas | 0.1.0 | beta | Ficha de referencia del paquete npm thinking-orbs (Jakubantalik, MIT, auditado APTO/riesgo BAJO): nueve orbes punteados de "pensando" para interfaces de IA y agentes — estados animados working, s |
 | trader-alerts | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-alerts (pack trader, instalada en proyecto): avisos de precio que suenan una sola vez — objetivo de precio, stop o campanada de apertura del NYSE — |
 | trader-analyst | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-analyst (pack trader, instalada en proyecto): el Analista de Resultados — lee los números reportados de una empresa directamente de SEC EDGAR (hecho |
 | trader-budget | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa trader-budget (pack trader, instalada en proyecto): el Gestor de Presupuesto — dimensiona cada posición a tu presupuesto antes de comprar nada: guarda un c |

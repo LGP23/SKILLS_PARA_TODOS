@@ -453,6 +453,7 @@ def pagina_skill(s: dict) -> str:
   {f'<p class="mono sirve-para">Sirve para: {escapar(etiquetas_uso(s["name"]))}</p>' if etiquetas_uso(s['name']) else ''}
   {f'<div class="disparadores"><p class="mono etiqueta-seccion">Cómo invocarla</p><p>{escapar(disparadores_desc or disparadores_m.group(1) if disparadores_m else "")}</p></div>' if (disparadores_desc or disparadores_m) else ''}
 </section>
+{DEMO_ORBES if s['name'] == 'thinking-orbs' else ''}
 <section class="ficha-cuerpo">
   <p class="mono etiqueta-seccion">Ficha completa / Full spec</p>
   {md_render(s['cuerpo'], docs_map={k: f'../../gobernanza.html#{v}' for k, v in DOC_ANCLA.items()}, github_blob=GITHUB + "/blob/main/" + s["ruta"] + "/")}
@@ -460,6 +461,126 @@ def pagina_skill(s: dict) -> str:
 <p class="volver mono"><a href="../../index.html#catalogo">← Volver al catálogo</a></p>
 """
     return plantilla(s["name"], cuerpo, profundo=True, descripcion=s["desc_es"][:150])
+
+
+DEMO_ORBES = """
+<section class="ficha-demo">
+  <p class="mono etiqueta-seccion">Demo en vivo · los orbes funcionando</p>
+  <p>La web misma lo demuestra: los orbes de la librería, dibujados aquí con
+  canvas 2D — mismos dos tamaños afinados, tema automático y pausa cuando no
+  se ven o se prefiere menos movimiento.</p>
+  <div class="orbes-demo">
+    <div class="orbe-caja">
+      <canvas class="orbe" data-orbe="64" width="64" height="64" aria-hidden="true"></canvas>
+      <p class="mono">64 · avatar</p>
+    </div>
+    <div class="orbe-caja">
+      <canvas class="orbe" data-orbe="20" width="20" height="20" aria-hidden="true"></canvas>
+      <p class="mono">20 · en línea</p>
+    </div>
+    <div class="orbe-estados" role="group" aria-label="Estado del agente">
+      <button class="pestana activo" data-estado="working">working</button>
+      <button class="pestana" data-estado="searching">searching</button>
+      <button class="pestana" data-estado="composing">composing</button>
+      <button class="pestana" data-estado="solving">solving</button>
+      <button class="pestana" data-estado="shaping">shaping</button>
+    </div>
+    <p class="orbe-estado mono" aria-live="polite">working — el agente está trabajando</p>
+  </div>
+</section>
+<script>
+(function () {
+  var lienzos = Array.prototype.slice.call(document.querySelectorAll("canvas.orbe"));
+  if (!lienzos.length) return;
+  var estados = { working: { v: 1.0, anillos: 2 }, searching: { v: 1.8, anillos: 3 },
+    composing: { v: 0.7, anillos: 1 }, solving: { v: 1.3, anillos: 2 },
+    shaping: { v: 1.1, anillos: 4 } };
+  var estado = "working";
+  var reducido = false;
+  try { reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  var lienzo_visible = true;
+
+  function Orbe(canvas) {
+    var ctx = canvas.getContext("2d");
+    var lado = parseInt(canvas.dataset.orbe, 10);
+    var dpr = window.devicePixelRatio || 1;
+    canvas.width = lado * dpr; canvas.height = lado * dpr;
+    canvas.style.width = lado + "px"; canvas.style.height = lado + "px";
+    ctx.scale(dpr, dpr);
+    var t = 0;
+    return {
+      dibujar: function (color) {
+        ctx.clearRect(0, 0, lado, lado);
+        var conf = estados[estado] || estados.working;
+        var centro = lado / 2;
+        var anillos = conf.anillos;
+        for (var a = 0; a < anillos; a++) {
+          var radio = lado * (0.16 + 0.13 * a);
+          var puntos = 9 - a * 2;
+          var velocidad = conf.v * (a % 2 === 0 ? 1 : -0.6);
+          var tam = Math.max(1, lado * (0.035 - a * 0.008));
+          for (var i = 0; i < puntos; i++) {
+            var angulo = t * velocidad + (i * Math.PI * 2) / puntos + a;
+            var brillo = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * conf.v * 2 + i * 1.7 + a * 2.1));
+            ctx.beginPath();
+            ctx.arc(centro + Math.cos(angulo) * radio, centro + Math.sin(angulo) * radio,
+                    tam * (0.6 + 0.4 * brillo), 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.globalAlpha = brillo;
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+      },
+      tick: function () { t += 0.016; },
+      lienzo: canvas,
+    };
+  }
+  var orbes = lienzos.map(Orbe);
+  var visibles = lienzos.map(function () { return true; });
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        var i = lienzos.indexOf(e.target);
+        if (i !== -1) visibles[i] = e.isIntersecting;
+      });
+    }, { threshold: 0.01 });
+    lienzos.forEach(function (c) { obs.observe(c); });
+  }
+  function color() {
+    var oscuro = false;
+    try { oscuro = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) {}
+    return oscuro ? "#F7F3EA" : "#1C1A15";
+  }
+  var cuadro = 0;
+  function animar() {
+    cuadro++;
+    var alguien = visibles.some(function (v) { return v; });
+    if (alguien) orbes.forEach(function (o) { o.dibujar(color()); });
+    orbes.forEach(function (o) { o.tick(); });
+    requestAnimationFrame(animar);
+  }
+  if (reducido) {
+    orbes.forEach(function (o) { o.dibujar(color()); }); // un solo cuadro estático
+  } else {
+    animar();
+  }
+  var botones = document.querySelectorAll("[data-estado]");
+  var etiqueta = document.querySelector(".orbe-estado");
+  var textos = { working: "el agente está trabajando", searching: "buscando en el catálogo",
+    composing: "redactando la respuesta", solving: "resolviendo el problema",
+    shaping: "dando forma al resultado" };
+  botones.forEach(function (b) {
+    b.addEventListener("click", function () {
+      estado = b.dataset.estado;
+      botones.forEach(function (o) { o.classList.toggle("activo", o === b); });
+      if (etiqueta) etiqueta.textContent = estado + " — " + (textos[estado] || "");
+      if (reducido) orbes.forEach(function (o) { o.dibujar(color()); });
+    });
+  });
+})();
+</script>
+"""
 
 
 def pagina_pipelines() -> str:
