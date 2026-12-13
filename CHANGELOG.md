@@ -2,6 +2,10 @@
 
 > Una línea por cambio, la más nueva arriba.
 
+## 2026-12-13
+
+- `nueva(skill)`: `herramientas/observacion-continua-skills` v0.1.0 — ficha propia (beta) de la skill externa `task-observer` de rebelytics ("One Skill to Rule Them All"): meta-skill que registra correcciones y flujos repetidos de las sesiones en un log y propone mejoras de skills con aprobación del usuario. Instalada SOLO en local (`.opencode/skills/task-observer`, gitignored) con commit upstream fijado `407f624`; código de terceros no versionado (regla 4 AGENTS.md). Auditoría propia versionada: `auditorias/auditoria-rebelytics-task-observer-2026-12-13.md` — **APTO CON LIMITACIONES, riesgo MEDIO** (cero dependencias, scripts sin red ni eval, Socket/Agent Trust Hub Pass; Snyk Fail: E004 receta Windows que escapa del sandbox con `-EncodedCommand`, W011 feedback channels, W013 hooks). **Límites duros en la ficha (seguridad primero):** nunca la receta "far-side" de `environments.md`, sin canales de feedback ajenos, `skill-observations/` como zona interna si hay datos de cliente, sin hooks hasta leerlos, coste ~10K tokens/sesión y atribución CC BY 4.0 obligatoria.
+
 ## 2026-12-10
 
 - `mejora(web)`: gráficos animados con las técnicas del propio catálogo — entrada de secciones al hacer scroll (patrón animation-on-scroll) y partículas ambientales en la portada (patrón ambient-section-particles), en canvas 2D puro con puntos tono terracota. Sobrio: respeta `prefers-reduced-motion`, se pausa fuera de vista y no añade dependencias (PR #18).

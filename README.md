@@ -106,7 +106,8 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 
 
 
-## Catálogo de skills propias (136)
+
+## Catálogo de skills propias (137)
 
 | Skill | Categoría | Versión | Estado | Qué hace |
 |---|---|---|---|---|
@@ -164,6 +165,7 @@ python tests/validar_skills.py --generar-registry   # regenerar el manifiesto
 | hiopos-presupuesto | herramientas | 1.0.0 | beta | Genera presupuestos profesionales HIOPOS (Excel con fórmulas + PDF con diseño moderno) usando la tarifa canónica del repo HIPOS_FERROL de la asociación |
 | lemo-opuscar | herramientas | 0.1.0 | beta | Ficha de referencia de lemo-opuscar: herramienta candidata del arsenal — REGISTRADA EN COLA, SIN INSTALAR |
 | markitdown | herramientas | 0.1.0 | beta | Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos |
+| observacion-continua-skills | herramientas | 0.1.0 | beta | Ficha de la skill externa `task-observer` (rebelytics, "One Skill to Rule Them All"): meta-skill que observa las sesiones de trabajo, registra correcciones, decisiones y flujos repetidos en un lo |
 | reverse-api-engineer | herramientas | 0.1.0 | beta | Ficha de referencia de la skill externa reverse-api-engineer (instalada en ~\.agents\skills): ingeniería inversa de la API HTTP privada de una web para construir un cliente tipado y ejecutable (P |
 | rune-framework | herramientas | 0.1.0 | beta | Ficha de referencia del framework Rune (anomalyco/rune, clon local auditado): apps de escritorio NATIVAS en Rust con GPU — sin Electron — donde la app se verifica a sí misma: captura de pantalla |
 | stirling-pdf | herramientas | 0.1.0 | beta | Ficha de referencia de Stirling-PDF (suite PDF de código abierto, autoalojada): manipulación completa de PDF en local — dividir, fusionar, convertir, comprimir, OCR, firmar, proteger y editar — s |

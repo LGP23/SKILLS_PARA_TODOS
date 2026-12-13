@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 136,
+  "total": 137,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -434,6 +434,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Referencia de Microsoft MarkItDown: conversor de archivos y documentos de oficina a Markdown para que el agente pueda leerlos. Convierte PDF, Word (docx), Excel (xlsx), PowerPoint (pptx), HTML, C"
+    },
+    {
+      "name": "observacion-continua-skills",
+      "ruta": "skills/herramientas/observacion-continua-skills",
+      "categoria": "herramientas",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Ficha de la skill externa `task-observer` (rebelytics, \"One Skill to Rule Them All\"): meta-skill que observa las sesiones de trabajo, registra correcciones, decisiones y flujos repetidos en un lo"
     },
     {
       "name": "reverse-api-engineer",
