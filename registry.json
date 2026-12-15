@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "nota": "Generado por tests/validar_skills.py --generar-registry. No editar a mano.",
-  "total": 137,
+  "total": 138,
   "skills": [
     {
       "name": "ai-regression-testing",
@@ -50,6 +50,14 @@
       "version": "0.1.0",
       "estado": "beta",
       "description": "[ES] Ficha de referencia de la skill externa architecture-decision-records (origen: ECC, MIT): captura las decisiones de arquitectura como fichas numeradas en docs/adr/ con contexto, alternativas cons"
+    },
+    {
+      "name": "auditoria-proyecto",
+      "ruta": "skills/desarrollo/auditoria-proyecto",
+      "categoria": "desarrollo",
+      "version": "0.1.0",
+      "estado": "beta",
+      "description": "[ES] Skill propia de auditoría de proyectos de principio a fin, en cinco fases: estructura y contexto, verificación mecánica, lentes de riesgo, bugs por causa raíz y informe puntuado para el cliente. "
     },
     {
       "name": "auditoria-red-wiretap",
